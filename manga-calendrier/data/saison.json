@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-27T12:23:07.807Z",
+ "generatedAt": "2026-11-28T11:46:24.703Z",
  "seasons": [
   {
    "season": "FALL",
@@ -133,6 +133,26 @@
      ]
     },
     {
+     "id": 191656,
+     "t": "Even the Student Council Has Its Holes!",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 12,
+     "d": [
+      2026,
+      10,
+      4
+     ],
+     "u": "https://anilist.co/anime/191656",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191656-xFHtxM8SUTdU.png",
+     "g": [
+      "Comedy",
+      "Ecchi",
+      "Slice of Life"
+     ],
+     "s": []
+    },
+    {
      "id": 159042,
      "t": "Reincarnated as a Sword Season 2",
      "f": "ONA",
@@ -156,26 +176,6 @@
        "u": "https://www.amazon.com/gp/video/detail/B0HLCHQS6T"
       }
      ]
-    },
-    {
-     "id": 191656,
-     "t": "Even the Student Council Has Its Holes!",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 12,
-     "d": [
-      2026,
-      10,
-      4
-     ],
-     "u": "https://anilist.co/anime/191656",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191656-xFHtxM8SUTdU.png",
-     "g": [
-      "Comedy",
-      "Ecchi",
-      "Slice of Life"
-     ],
-     "s": []
     },
     {
      "id": 207329,
@@ -407,6 +407,25 @@
      ]
     },
     {
+     "id": 206949,
+     "t": "Nia Liston: The Merciless Maiden",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 25,
+     "d": [
+      2026,
+      10,
+      6
+     ],
+     "u": "https://anilist.co/anime/206949",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206949-4HYI3YuP0eLI.png",
+     "g": [
+      "Action",
+      "Fantasy"
+     ],
+     "s": []
+    },
+    {
      "id": 200929,
      "t": "The Apothecary Diaries: The Late Lady’s Treasure",
      "f": "MOVIE",
@@ -426,23 +445,29 @@
      "s": []
     },
     {
-     "id": 206949,
-     "t": "Nia Liston: The Merciless Maiden",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 25,
+     "id": 213457,
+     "t": "Fool Night",
+     "f": "ONA",
+     "st": "FINISHED",
+     "n": 12,
      "d": [
       2026,
-      10,
-      6
+      11,
+      26
      ],
-     "u": "https://anilist.co/anime/206949",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206949-4HYI3YuP0eLI.png",
+     "u": "https://anilist.co/anime/213457",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213457-gN5p1GZjK3zi.jpg",
      "g": [
-      "Action",
-      "Fantasy"
+      "Drama",
+      "Psychological",
+      "Sci-Fi"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/81991076"
+      }
+     ]
     },
     {
      "id": 206814,
@@ -539,31 +564,6 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GG5H5XQMD/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world"
-      }
-     ]
-    },
-    {
-     "id": 213457,
-     "t": "Fool Night",
-     "f": "ONA",
-     "st": "FINISHED",
-     "n": 12,
-     "d": [
-      2026,
-      11,
-      26
-     ],
-     "u": "https://anilist.co/anime/213457",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213457-gN5p1GZjK3zi.jpg",
-     "g": [
-      "Drama",
-      "Psychological",
-      "Sci-Fi"
-     ],
-     "s": [
-      {
-       "n": "Netflix",
-       "u": "https://www.netflix.com/title/81991076"
       }
      ]
     },
@@ -1248,10 +1248,10 @@
      "d": [
       2027,
       1,
-      0
+      6
      ],
      "u": "https://anilist.co/anime/188892",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188892-KpzXYChwPxyT.jpg",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188892-Ri32v0CZDL3z.png",
      "g": [
       "Comedy",
       "Romance"
@@ -1474,7 +1474,7 @@
     },
     {
      "id": 207251,
-     "t": "Mairimashita! Iruma-kun: If Episode of Mafia",
+     "t": "Mairimashita! Iruma-kun: if Episode of Mafia",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 12,
@@ -1747,22 +1747,22 @@
      "s": []
     },
     {
-     "id": 194030,
-     "t": "Gacha wo Mawashite Nakama wo Fuyasu: Saikyou no Bishoujo Gundan wo Tsukuriagero",
+     "id": 197095,
+     "t": "Kaketa Tsuki no Mercedes",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
      "d": [
       2027,
       1,
-      0
+      10
      ],
-     "u": "https://anilist.co/anime/194030",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx194030-vUznQtK7kodY.jpg",
+     "u": "https://anilist.co/anime/197095",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197095-DkwWaBqiNTlY.jpg",
      "g": [
       "Action",
       "Adventure",
-      "Comedy"
+      "Drama"
      ],
      "s": []
     }
