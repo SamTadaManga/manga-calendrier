@@ -1994,4 +1994,15 @@
 {"k":"black-clover","n":"Black clover","e":"Crunchyroll","t":"1","isbn":"9782820301680","y":2026,"src":"bnf","statut":"ok"},
 {"k":"platinum-end","n":"Platinum end","e":"Kazé","t":"1","isbn":"9782820302601","y":2026,"src":"bnf","statut":"ok"},
 {"k":"inseparables","n":"Inséparables","e":"Panini Manga","t":"","isbn":"9782211352239","y":2026,"src":"bnf","statut":"ok"},
-{"k":"attrape-moi-si-tu-peux","n":"Attrape-moi si tu peux","e":"Akata","t":"","isbn":"9782749966960","y":2026,"src":"bnf","statut":"ok"}]}
+{"k":"attrape-moi-si-tu-peux","n":"Attrape-moi si tu peux","e":"Akata","t":"","isbn":"9782749966960","y":2026,"src":"bnf","statut":"ok"},
+{"k":"constellations-cruelles","n":"Constellations Cruelles","e":"Akata","t":"4","isbn":"9782386160646","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"constellations-cruelles","n":"Constellations Cruelles","e":"Akata","t":"5","isbn":"9782386160769","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"go-for-it-nakamura","n":"Go for it, Nakamura!","e":"Akata","t":"2","isbn":"9782385693572","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"hima-ten","n":"Hima-Ten !","e":"Panini Manga","t":"3","isbn":"9791070250204","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"hima-ten","n":"Hima-Ten !","e":"Panini Manga","t":"4","isbn":"9791070250563","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"hima-ten","n":"Hima-Ten !","e":"Panini Manga","t":"5","isbn":"9791070250860","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"le-destin-de-la-princesse-sirene","n":"Le destin de la princesse sirène","e":"Nobi Nobi !","t":"3","isbn":"9782384961511","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"le-destin-de-la-princesse-sirene","n":"Le destin de la princesse sirène","e":"Nobi Nobi !","t":"4","isbn":"9782384961528","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"le-destin-de-la-princesse-sirene","n":"Le destin de la princesse sirène","e":"Nobi Nobi !","t":"5","isbn":"9782384961573","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"my-ex-husband-s-mad-dog","n":"My Ex-husband's Mad Dog","e":"Pika","t":"7","isbn":"9791043309298","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"salaryman-z","n":"Salaryman Z","e":"Panini Manga","t":"7","isbn":"9791070250778","y":0,"src":"ludum","motif":"suite","statut":"ok"}]}
