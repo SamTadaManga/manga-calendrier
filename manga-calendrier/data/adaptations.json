@@ -373,7 +373,7 @@
    "i": null
   },
   "bless": {
-   "c": "2026-11-23",
+   "c": "2026-11-30",
    "a": [
     {
      "id": 208766,
@@ -529,7 +529,7 @@
    }
   },
   "craque-pour-moi-medaka": {
-   "c": "2026-11-23",
+   "c": "2026-11-30",
    "a": [
     {
      "id": 188892,
@@ -571,7 +571,8 @@
     "st": "RELEASING",
     "y": 2021,
     "v": 2
-   }
+   },
+   "cat": 1
   },
   "crows": {
    "c": "2026-11-16",
@@ -712,7 +713,7 @@
    }
   },
   "fall-in-love-false-angels": {
-   "c": "2026-11-23",
+   "c": "2026-11-30",
    "a": [
     {
      "id": 213131,
@@ -783,7 +784,7 @@
    "cat": 1
   },
   "fungus-and-iron": {
-   "c": "2026-11-23",
+   "c": "2026-11-30",
    "a": [
     {
      "id": 208610,
@@ -978,7 +979,7 @@
    }
   },
   "kagurabachi": {
-   "c": "2026-11-23",
+   "c": "2026-11-30",
    "a": [
     {
      "id": 211496,
@@ -1310,7 +1311,7 @@
    }
   },
   "mission-yozakura-family": {
-   "c": "2026-11-23",
+   "c": "2026-11-30",
    "a": [
     {
      "id": 213657,
@@ -1907,7 +1908,7 @@
    "i": null
   },
   "sss-class-revival-hunter": {
-   "c": "2026-11-23",
+   "c": "2026-11-30",
    "a": [
     {
      "id": 216624,
@@ -2366,7 +2367,7 @@
    }
   },
   "wistoria-wand-and-sword": {
-   "c": "2026-11-23",
+   "c": "2026-11-30",
    "a": [
     {
      "id": 213656,
@@ -32001,7 +32002,154 @@
    "a": [],
    "i": null,
    "cat": 1
+  },
+  "hanma-baki-son-of-ogre": {
+   "c": "2026-11-30",
+   "a": [],
+   "i": null
+  },
+  "i-m-the-evil-lord-of-an-intergalactic-empire": {
+   "c": "2026-11-30",
+   "a": [],
+   "i": {
+    "au": [
+     "Yomu Mishima",
+     "Kai Nakashima"
+    ],
+    "sc": [
+     "Kai Nakashima"
+    ],
+    "ar": [
+     "Kai Nakashima"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Ecchi",
+     "Fantasy"
+    ],
+    "st": "RELEASING",
+    "y": 2021,
+    "v": 2
+   }
+  },
+  "jungle-juice-saison-2": {
+   "c": "2026-11-30",
+   "a": [],
+   "i": null
+  },
+  "tenpuru": {
+   "c": "2026-11-30",
+   "a": [
+    {
+     "id": 160447,
+     "t": "TenPuru",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/160447",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/G4PH0WJWQ/tenpuru"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Kimitake Yoshioka"
+    ],
+    "sc": [
+     "Kimitake Yoshioka"
+    ],
+    "ar": [
+     "Kimitake Yoshioka"
+    ],
+    "g": [
+     "Comedy",
+     "Drama",
+     "Ecchi",
+     "Romance",
+     "Slice of Life"
+    ],
+    "st": "RELEASING",
+    "y": 2018,
+    "v": 2
+   }
+  },
+  "the-one-within-the-villainess": {
+   "c": "2026-11-30",
+   "a": [],
+   "i": {
+    "au": [
+     "Nazuna Shiraume",
+     "Makiburo"
+    ],
+    "sc": [
+     "Nazuna Shiraume"
+    ],
+    "ar": [
+     "Nazuna Shiraume"
+    ],
+    "g": [
+     "Drama",
+     "Fantasy"
+    ],
+    "st": "FINISHED",
+    "y": 2021,
+    "v": 2
+   }
+  },
+  "the-reincarnation-of-the-strongest-exorcist-in-another-world": {
+   "c": "2026-11-30",
+   "a": [],
+   "i": {
+    "au": [
+     "Toshinori Okazaki",
+     "Kosuzu Kiichi"
+    ],
+    "sc": [
+     "Toshinori Okazaki"
+    ],
+    "ar": [
+     "Toshinori Okazaki"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy",
+     "Romance",
+     "Supernatural"
+    ],
+    "st": "RELEASING",
+    "y": 2020,
+    "v": 2
+   }
+  },
+  "yattara": {
+   "c": "2026-11-30",
+   "a": [],
+   "i": {
+    "au": [
+     "Ooyamada"
+    ],
+    "sc": [
+     "Ooyamada"
+    ],
+    "ar": [
+     "Ooyamada"
+    ],
+    "g": [
+     "Drama",
+     "Horror",
+     "Supernatural"
+    ],
+    "st": "FINISHED",
+    "y": 2024,
+    "v": 2
+   }
   }
  },
- "generatedAt": "2026-11-29T11:57:30.018Z"
+ "generatedAt": "2026-11-30T13:42:24.787Z"
 }
