@@ -12,6 +12,14 @@ Des séries dont l'histoire est terminée au Japon, donc sans suite de scénario
 
 Kana · Fumiyo Kouno · depuis 1997
 
+## [Thunder 3](/serie/thunder-3/)
+
+Pika · aventure, drame, science-fiction · Hiroya Oku · depuis 2022
+
+## [Whisper it in the Night](/serie/whisper-it-in-the-night/)
+
+Kana · romance · Yuri Nakagawa · depuis 2023
+
 ## [Les Noces des lucioles](/serie/les-noces-des-lucioles/)
 
 Glénat · drame, romance · Oreco Tachibana et Finn K · depuis 2023
@@ -20,14 +28,6 @@ Glénat · drame, romance · Oreco Tachibana et Finn K · depuis 2023
 
 Akata · comédie, tranche de vie · Akiko Higashimura · depuis 2007
 
-## [Untouchable Lady](/serie/untouchable-lady/)
+## [Viral Hit](/serie/viral-hit/)
 
-Delcourt · drame, fantasy, romance · Kin et Du-Sik Yong · depuis 2021
-
-## [Show-ha Shoten](/serie/show-ha-shoten/)
-
-Kana · comédie, drame, tranche de vie · Takeshi Obata et Akinari Asakura · depuis 2021
-
-## [Qui a vu le paon danser ?](/serie/qui-a-vu-le-paon-danser/)
-
-Akata · mystère · Rito Asami et Tom Bertrand · depuis 2022
+Pika · action, comédie · Jeong-Hyeon Kim et Tae-Jun Park · depuis 2019

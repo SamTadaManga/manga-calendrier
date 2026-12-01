@@ -54,7 +54,7 @@
    "i": null
   },
   "alice-au-dela-des-etoiles": {
-   "c": "2026-10-26",
+   "c": "2026-12-01",
    "a": [],
    "i": null
   },
@@ -363,7 +363,7 @@
    }
   },
   "bleach-deluxe": {
-   "c": "2026-10-26",
+   "c": "2026-12-01",
    "a": [],
    "i": null
   },
@@ -657,7 +657,7 @@
    "i": null
   },
   "elle-et-moi-dans-l-open-space": {
-   "c": "2026-10-26",
+   "c": "2026-12-01",
    "a": [],
    "i": null
   },
@@ -1084,7 +1084,7 @@
    }
   },
   "kujo-l-implacable": {
-   "c": "2026-10-26",
+   "c": "2026-12-01",
    "a": [],
    "i": null
   },
@@ -1155,12 +1155,12 @@
    "i": null
   },
   "l-epouse-damnee-et-le-chasseur-de-demons": {
-   "c": "2026-10-26",
+   "c": "2026-12-01",
    "a": [],
    "i": null
   },
   "l-ete-qu-on-n-a-jamais-quitte": {
-   "c": "2026-10-26",
+   "c": "2026-12-01",
    "a": [],
    "i": null
   },
@@ -2419,7 +2419,7 @@
    }
   },
   "x-clamp": {
-   "c": "2026-10-26",
+   "c": "2026-12-01",
    "a": [],
    "i": null
   },
@@ -2826,7 +2826,7 @@
    "cat": 1
   },
   "whisper-it-in-the-night": {
-   "c": "2026-10-26",
+   "c": "2026-12-01",
    "a": [],
    "i": {
     "au": [
@@ -3560,7 +3560,7 @@
    }
   },
   "zange": {
-   "c": "2026-10-26",
+   "c": "2026-12-01",
    "a": [],
    "i": {
     "au": [
@@ -5326,7 +5326,7 @@
    "i": null
   },
   "alt": {
-   "c": "2026-11-01",
+   "c": "2026-12-01",
    "a": [],
    "i": {
     "au": [
@@ -21837,7 +21837,7 @@
    "cat": 1
   },
   "magic-knight-rayearth": {
-   "c": "2026-11-20",
+   "c": "2026-12-01",
    "a": [
     {
      "id": 178868,
@@ -21891,8 +21891,7 @@
     "st": "FINISHED",
     "y": 1993,
     "v": 2
-   },
-   "cat": 1
+   }
   },
   "make-me-up": {
    "c": "2026-11-20",
@@ -32149,7 +32148,347 @@
     "y": 2024,
     "v": 2
    }
+  },
+  "apollodore": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": null
+  },
+  "astro-royale": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": {
+    "au": [
+     "Ken Wakui"
+    ],
+    "sc": [
+     "Ken Wakui"
+    ],
+    "ar": [
+     "Ken Wakui"
+    ],
+    "g": [
+     "Action",
+     "Supernatural"
+    ],
+    "st": "FINISHED",
+    "y": 2024,
+    "v": 2
+   }
+  },
+  "black-sheep-paranormal-intelligence-unit": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": null
+  },
+  "ceska": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": null
+  },
+  "deep-insanity-nirvana": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": {
+    "au": [
+     "Etorouji Shiono",
+     "Makoto Fukami",
+     "Norimitsu Kaihou"
+    ],
+    "sc": [
+     "Makoto Fukami",
+     "Norimitsu Kaihou"
+    ],
+    "ar": [
+     "Etorouji Shiono"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Horror",
+     "Mystery"
+    ],
+    "st": "FINISHED",
+    "y": 2020,
+    "v": 2
+   }
+  },
+  "demoiselle-lapine-et-le-grand-mechant-leopard": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": null
+  },
+  "l-imperatrice-remariee": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": null
+  },
+  "la-revanche-du-limier-des-baskerville": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": {
+    "au": [
+     "San-Chaek Lee",
+     "Seol Arang",
+     "Lego Balbasseo"
+    ],
+    "sc": [
+     "San-Chaek Lee"
+    ],
+    "ar": [
+     "Seol Arang"
+    ],
+    "g": [
+     "Action",
+     "Fantasy"
+    ],
+    "st": "RELEASING",
+    "y": 2023,
+    "v": 2
+   }
+  },
+  "le-dernier-ecrivain": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": null
+  },
+  "les-yeux-tournes-vers-toi": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": null
+  },
+  "level-e": {
+   "c": "2026-12-01",
+   "a": [
+    {
+     "id": 9834,
+     "t": "Level E",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/9834",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Yoshihiro Togashi",
+     "Kunio Ajino"
+    ],
+    "sc": [
+     "Yoshihiro Togashi"
+    ],
+    "ar": [
+     "Yoshihiro Togashi"
+    ],
+    "g": [
+     "Comedy",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 1995,
+    "v": 2
+   }
+  },
+  "overgeared": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": {
+    "au": [
+     "Sae-Nal Park",
+     "Jun Yoon",
+     "Sung-Maek"
+    ],
+    "sc": [
+     "Jun Yoon"
+    ],
+    "ar": [
+     "Sung-Maek"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 2014,
+    "v": 2
+   }
+  },
+  "red-river": {
+   "c": "2026-12-01",
+   "a": [
+    {
+     "id": 207809,
+     "t": "Red River",
+     "st": "RELEASING",
+     "f": "TV",
+     "u": "https://anilist.co/anime/207809",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00378099/red-river"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Chie Shinohara",
+     "Mark McMurray"
+    ],
+    "sc": [
+     "Chie Shinohara"
+    ],
+    "ar": [
+     "Chie Shinohara"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Romance"
+    ],
+    "st": "FINISHED",
+    "y": 1995,
+    "v": 2
+   }
+  },
+  "shin-tokyo": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": {
+    "au": [
+     "Kenji Sakaki"
+    ],
+    "sc": [
+     "Kenji Sakaki"
+    ],
+    "ar": [
+     "Kenji Sakaki"
+    ],
+    "g": [
+     "Horror",
+     "Mystery"
+    ],
+    "st": "FINISHED",
+    "y": 2022,
+    "v": 2
+   }
+  },
+  "the-infinite-mage": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": {
+    "au": [
+     "Themis",
+     "Chi-U Kim",
+     "kiraz"
+    ],
+    "sc": [
+     "kiraz"
+    ],
+    "ar": [
+     "Themis"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Fantasy"
+    ],
+    "st": "RELEASING",
+    "y": 2022,
+    "v": 2
+   }
+  },
+  "thunder-3": {
+   "c": "2026-12-01",
+   "a": [
+    {
+     "id": 217595,
+     "t": "Thunder 3 SEASON 2",
+     "st": "NOT_YET_RELEASED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/217595",
+     "s": []
+    },
+    {
+     "id": 207254,
+     "t": "Thunder 3",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/207254",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/82736186"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Hiroya Oku"
+    ],
+    "sc": [
+     "Hiroya Oku"
+    ],
+    "ar": [
+     "Hiroya Oku"
+    ],
+    "g": [
+     "Adventure",
+     "Drama",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 2022,
+    "v": 2
+   }
+  },
+  "to-end-this-love-game": {
+   "c": "2026-12-01",
+   "a": [
+    {
+     "id": 194393,
+     "t": "I Want to End this Love Game",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/194393",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00371779"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Yuuki Doumoto"
+    ],
+    "sc": [
+     "Yuuki Doumoto"
+    ],
+    "ar": [
+     "Yuuki Doumoto"
+    ],
+    "g": [
+     "Comedy",
+     "Romance"
+    ],
+    "st": "RELEASING",
+    "y": 2021,
+    "v": 2
+   }
+  },
+  "tokyo-cannabis": {
+   "c": "2026-12-01",
+   "a": [],
+   "i": null
   }
  },
- "generatedAt": "2026-11-30T13:42:24.787Z"
+ "generatedAt": "2026-12-01T21:06:58.523Z"
 }
