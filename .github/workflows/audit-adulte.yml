@@ -1,6 +1,6 @@
 name: Audit du contenu adulte
 # Lancement manuel. Interroge AniList et MangaUpdates (et MyAnimeList si demandé) pour chaque série du site, croise avec le résumé, les couvertures et l'éditeur,
-# puis écrit manga-calendrier/audit-adulte/audit-adulte.csv (séries à relire, la plus suspecte en premier), audit-adulte-complet.csv et editeurs.csv.
+# puis écrit manga-calendrier/audit-adulte/audit-adulte.csv (séries à relire, la plus suspecte en premier), audit-adulte-propose.csv (même liste avec les décisions proposées), audit-adulte-complet.csv et editeurs.csv.
 # Les résultats des bases sont gardés dans data/audit-adulte-cache.json : un nouveau lancement ne redemande que ce qui manque.
 # Rien n'est retiré du site par ce workflow : tu remplis la colonne « decision » (retirer / conserver), puis « node scripts/adulte-audit.mjs appliquer » prépare les ajouts à data/contenu-adulte.json.
 on:
@@ -17,6 +17,10 @@ on:
         default: 'anilist,mangaupdates'
       refaire:
         description: "Tout redemander, même ce qui est déjà en mémoire"
+        type: boolean
+        default: false
+      signales:
+        description: "Ne redemander que les séries déjà signalées (vérification de l'année de début, environ 20 min)"
         type: boolean
         default: false
 permissions:
@@ -42,11 +46,12 @@ jobs:
           IN_MINUTES: ${{ inputs.minutes }}
           IN_SOURCES: ${{ inputs.sources }}
           IN_REFAIRE: ${{ inputs.refaire }}
+          IN_SIGNALES: ${{ inputs.signales }}
         run: |
           case "$IN_LIMITE" in ''|*[!0-9]*) echo "Limite refusée."; exit 1;; esac
           case "$IN_MINUTES" in ''|*[!0-9]*) echo "Durée refusée."; exit 1;; esac
           case "$IN_SOURCES" in ''|*[!a-z,]*) echo "Bases refusées."; exit 1;; esac
-          EXTRA=""; [ "$IN_REFAIRE" = "true" ] && EXTRA="--refaire"
+          EXTRA=""; [ "$IN_REFAIRE" = "true" ] && EXTRA="--refaire"; [ "$IN_SIGNALES" = "true" ] && EXTRA="$EXTRA --signales"
           node scripts/adulte-audit.mjs auditer --limite="$IN_LIMITE" --minutes="$IN_MINUTES" --sources="$IN_SOURCES" $EXTRA | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:

@@ -1798,12 +1798,21 @@ test('Audit du contenu adulte : ressemblance, jugement, CSV, reprise, décisions
   const adulte = { sim: 1, titre: 'X', adulte: true, genres: ['Hentai'], tags: [], url: 'https://anilist.co/manga/1' };
   assert.equal(a.juger({ a: adulte }).niveau, 'porno');
   assert.equal(a.juger({ m: { sim: 1, genres: ['Adult', 'Smut'], tags: [] } }).niveau, 'erotique');
+  assert.equal(a.juger({ m: { sim: 1, genres: ['Adult'], tags: [] } }).niveau, 'a-verifier', 'genre Adult seul : séries violentes grand public aussi');
   assert.equal(a.juger({ a: { sim: 0.6, adulte: true, genres: ['Hentai'], tags: [] } }).niveau, 'inconnu', 'correspondance douteuse : pas de verdict');
   assert.equal(a.juger({ a: { sim: 1, genres: ['Ecchi'], tags: [] } }).niveau, 'suggestif');
   assert.equal(a.juger({ a: { sim: 1, genres: ['Action'], tags: [] } }).niveau, 'ras');
   assert.equal(a.juger({}, { exclure: '', revoir: ['erotique'] }).niveau, 'a-verifier');
   assert.equal(a.juger({}, { exclure: '', revoir: [] }, [0.1, 0.9]).niveau, 'a-verifier', 'couverture très suggestive');
   assert.equal(a.juger({ a: { sim: 1, genres: ['Action'], tags: ['Nudity', 'Rape'] } }).niveau, 'erotique');
+  // homonymie : la fiche trouvée a démarré en 2015, notre première édition date de 2010 → ignorée
+  assert.equal(a.juger({ a: { ...adulte, an: 2015 } }, undefined, null, false, { nom: 'Reflection', an1: 2010 }).niveau, 'inconnu');
+  assert.equal(a.juger({ a: { ...adulte, an: 2008 } }, undefined, null, false, { nom: 'Reflection', an1: 2010 }).niveau, 'porno');
+  // titre court trouvé par une seule base : confiance moyenne (pas de décision préremplie) ; titre long ou deux bases : haute
+  assert.equal(a.juger({ a: adulte }, undefined, null, false, { nom: 'Reflection', an1: 2010 }).confiance, 'moyenne');
+  assert.equal(a.juger({ a: { ...adulte, an: 2009 } }, undefined, null, false, { nom: 'Reflection', an1: 2010 }).confiance, 'haute', 'année concordante');
+  assert.equal(a.juger({ a: adulte }, undefined, null, false, { nom: 'On se voit à l\'hôtel plus tard', an1: 2022 }).confiance, 'haute');
+  assert.equal(a.juger({ a: adulte, m: { sim: 1, genres: ['Hentai'], tags: [] } }, undefined, null, false, { nom: 'Reflection' }).confiance, 'haute');
   // CSV : séparateur ; guillemets doublés, retour à la ligne, lecture inverse
   const csv = a.versCsv(['x', 'y'], [{ x: 'a;b', y: 'dit "oui"\nlà' }]);
   assert.deepEqual(a.lireCsv(csv), [{ x: 'a;b', y: 'dit "oui"\nlà' }]);

@@ -1,6 +1,6 @@
 // Audit du contenu érotique ou pornographique : interroge des bases publiques sur CHAQUE série du site, croise avec nos autres signaux, écrit un CSV à relire.
 //
-//   node scripts/adulte-audit.mjs auditer [--limite=2500] [--minutes=300] [--sources=anilist,mangaupdates,jikan] [--refaire] [--serie=adresse]
+//   node scripts/adulte-audit.mjs auditer [--limite=2500] [--minutes=300] [--sources=anilist,mangaupdates,jikan] [--refaire] [--signales] [--serie=adresse]
 //        Interroge les bases (reprend là où le passage précédent s'est arrêté : les résultats sont gardés dans data/audit-adulte-cache.json), puis écrit les CSV.
 //   node scripts/adulte-audit.mjs csv
 //        Réécrit seulement les CSV à partir des résultats déjà obtenus (sans internet).
@@ -58,24 +58,24 @@ async function appeler(hote, url, options, f = fetch) {
   return null;
 }
 
-const Q_ANILIST = 'query($s:String){Page(perPage:6){media(search:$s,type:MANGA,sort:SEARCH_MATCH){id siteUrl isAdult format genres title{romaji english native} synonyms tags{name rank}}}}';
+const Q_ANILIST = 'query($s:String){Page(perPage:6){media(search:$s,type:MANGA,sort:SEARCH_MATCH){id siteUrl isAdult format startDate{year} genres title{romaji english native} synonyms tags{name rank}}}}';
 
 /** Un candidat normalisé : { src, id, url, titres, adulte, genres, tags } */
 export const lecteurs = {
   anilist: async (nom, f) => {
     const j = await appeler('anilist', 'https://graphql.anilist.co', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: Q_ANILIST, variables: { s: nom } }) }, f);
     if (!j) return undefined;
-    return (j.data?.Page?.media || []).map((m) => ({ src: 'anilist', id: m.id, url: m.siteUrl, titres: [m.title?.romaji, m.title?.english, m.title?.native, ...(m.synonyms || [])].filter(Boolean), adulte: Boolean(m.isAdult), genres: m.genres || [], tags: (m.tags || []).filter((t) => t.rank >= 50).map((t) => t.name) }));
+    return (j.data?.Page?.media || []).map((m) => ({ src: 'anilist', id: m.id, url: m.siteUrl, titres: [m.title?.romaji, m.title?.english, m.title?.native, ...(m.synonyms || [])].filter(Boolean), adulte: Boolean(m.isAdult), an: m.startDate?.year || 0, genres: m.genres || [], tags: (m.tags || []).filter((t) => t.rank >= 50).map((t) => t.name) }));
   },
   mangaupdates: async (nom, f) => {
     const j = await appeler('mangaupdates', 'https://api.mangaupdates.com/v1/series/search', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ search: nom, stype: 'title', per_page: 6 }) }, f);
     if (!j) return undefined;
-    return (j.results || []).map((x) => ({ src: 'mangaupdates', id: x.record?.series_id, url: x.record?.url, titres: [x.record?.title, x.hit_title].filter(Boolean), adulte: false, genres: (x.record?.genres || []).map((g) => g.genre || g).filter(Boolean), tags: [] }));
+    return (j.results || []).map((x) => ({ src: 'mangaupdates', id: x.record?.series_id, url: x.record?.url, titres: [x.record?.title, x.hit_title].filter(Boolean), adulte: false, an: Number(x.record?.year) || 0, genres: (x.record?.genres || []).map((g) => g.genre || g).filter(Boolean), tags: [] }));
   },
   jikan: async (nom, f) => {
     const j = await appeler('jikan', `https://api.jikan.moe/v4/manga?q=${encodeURIComponent(nom)}&limit=6&sfw=false`, {}, f);
     if (!j) return undefined;
-    return (j.data || []).map((m) => ({ src: 'jikan', id: m.mal_id, url: m.url, titres: [m.title, m.title_english, m.title_japanese, ...(m.titles || []).map((t) => t.title)].filter(Boolean), adulte: (m.explicit_genres || []).some((g) => /hentai/i.test(g.name)), genres: [...(m.genres || []), ...(m.explicit_genres || []), ...(m.themes || [])].map((g) => g.name), tags: [] }));
+    return (j.data || []).map((m) => ({ src: 'jikan', id: m.mal_id, url: m.url, titres: [m.title, m.title_english, m.title_japanese, ...(m.titles || []).map((t) => t.title)].filter(Boolean), adulte: (m.explicit_genres || []).some((g) => /hentai/i.test(g.name)), an: m.published?.prop?.from?.year || 0, genres: [...(m.genres || []), ...(m.explicit_genres || []), ...(m.themes || [])].map((g) => g.name), tags: [] }));
   },
 };
 
@@ -91,32 +91,37 @@ export function resume(nom, candidats) {
   const b = meilleur(nom, candidats);
   if (!b || b.sim < 0.5) return null;
   const { c } = b;
-  return { id: c.id, url: c.url, titre: c.titres[0], sim: Math.round(b.sim * 100) / 100, adulte: c.adulte, genres: c.genres, tags: c.tags };
+  return { id: c.id, url: c.url, titre: c.titres[0], sim: Math.round(b.sim * 100) / 100, an: c.an || 0, adulte: c.adulte, genres: c.genres, tags: c.tags };
 }
 
 /* -------------------------------------------------------------------------- jugement */
 
 const aGenre = (r, re) => (r?.genres || []).some((g) => re.test(g));
 const sur = (r) => r && r.sim >= SEUIL_TITRE; // correspondance de titre assez sûre pour s'appuyer sur la fiche
+/** Une édition française ne peut pas précéder l'œuvre japonaise : si la fiche trouvée a démarré bien après notre première édition, c'est une autre œuvre au même titre. */
+const incoherent = (r, an1) => Boolean(r && r.an && an1 && an1 < r.an - 1);
+/** Année concordante : la fiche démarre peu avant notre première édition (au plus 12 ans), ce qui rend une homonymie peu probable. */
+const concordante = (r, an1) => Boolean(r && r.an && an1 && an1 >= r.an - 1 && an1 - r.an <= 12);
 
 /**
  * Jugement à partir de tout ce qu'on sait. e : { a, m, j } (résumés par source), texte : résultat d'analyserTexte, img : [r18, r15] | null, editeurSuspect : booléen.
  * Renvoie { niveau, priorite, signaux, confiance }. Niveaux : porno, erotique, a-verifier, suggestif (ecchi), ras, inconnu.
  */
-export function juger(e = {}, texte = { exclure: '', revoir: [] }, img = null, editeurSuspect = false) {
-  const signaux = []; const sources = { porno: new Set(), erotique: new Set(), ecchi: new Set() };
+export function juger(e = {}, texte = { exclure: '', revoir: [] }, img = null, editeurSuspect = false, ctx = {}) {
+  const signaux = []; const sources = { porno: new Set(), erotique: new Set(), ecchi: new Set(), adulte: new Set() };
   const noter = (n, src, msg) => { sources[n].add(src); signaux.push(`${src} : ${msg}`); };
   for (const [src, r] of [['AniList', e.a], ['MangaUpdates', e.m], ['MyAnimeList', e.j]]) {
     if (!sur(r)) continue;
+    if (incoherent(r, ctx.an1)) { signaux.push(`${src} : fiche ignorée (démarrée en ${r.an}, notre première édition date de ${ctx.an1})`); continue; }
     if (r.adulte) noter('porno', src, 'classé adulte');
     if (aGenre(r, /^hentai$/i)) noter('porno', src, 'genre Hentai');
     if (aGenre(r, /^(smut|erotica)$/i)) noter('erotique', src, 'genre Smut/Erotica');
-    if (src === 'MangaUpdates' && aGenre(r, /^adult$/i)) noter('erotique', src, 'genre Adult');
+    if (src === 'MangaUpdates' && aGenre(r, /^adult$/i)) noter('adulte', src, 'genre Adult (public adulte : violence ou sexe)'); // seul, ce genre désigne aussi des séries violentes grand public : à relire, pas retiré d'office
     const tags = (r.tags || []).filter((t) => TAGS_EXPLICITES.includes(String(t).toLowerCase()));
     if (tags.length >= 2) noter('erotique', src, `étiquettes : ${tags.slice(0, 4).join(', ')}`);
     if (aGenre(r, /^ecchi$/i)) noter('ecchi', src, 'genre Ecchi');
   }
-  const trouves = [e.a, e.m, e.j].filter(sur).length;
+  const trouves = [e.a, e.m, e.j].filter((r) => sur(r) && !incoherent(r, ctx.an1)).length;
   if (texte.exclure) signaux.push(`résumé : ${texte.exclure}`);
   if (texte.revoir?.length) signaux.push(`résumé : ${texte.revoir.join(', ')}`);
   const r18 = Array.isArray(img) ? Number(img[0]) || 0 : 0, r15 = Array.isArray(img) ? Number(img[1]) || 0 : 0;
@@ -126,13 +131,18 @@ export function juger(e = {}, texte = { exclure: '', revoir: [] }, img = null, e
   let niveau, priorite;
   if (sources.porno.size || texte.exclure) { niveau = 'porno'; priorite = 100 + 10 * (sources.porno.size - 1); }
   else if (sources.erotique.size) { niveau = 'erotique'; priorite = 70 + 10 * (sources.erotique.size - 1); }
+  else if (sources.adulte.size) { niveau = 'a-verifier'; priorite = 40; }
   else if (texte.revoir?.length || r18 >= 0.2 || r15 >= 0.6 || editeurSuspect) { niveau = 'a-verifier'; priorite = 30; }
   else if (sources.ecchi.size) { niveau = 'suggestif'; priorite = 20; }
   else niveau = trouves ? 'ras' : 'inconnu', priorite = 0;
   if (niveau !== 'ras' && niveau !== 'inconnu') {
     priorite += 8 * (texte.revoir?.length || 0) + Math.round(r18 * 30) + Math.round(r15 * 10) + (editeurSuspect ? 12 : 0) + (sources.ecchi.size && niveau !== 'suggestif' ? 5 : 0);
   }
-  const confiance = niveau === 'ras' || niveau === 'inconnu' ? '' : (sources.porno.size + sources.erotique.size >= 2 || [e.a, e.m, e.j].filter((r) => r && r.sim >= 0.99).length >= 1 ? 'haute' : 'moyenne');
+  // Confiance haute : au moins deux bases concordent, ou le titre est assez long pour qu'une homonymie soit improbable (3 mots ou plus), ou l'année de début de la fiche concorde avec notre première édition, ou l'éditeur est un label adulte.
+  const mots = flat(ctx.nom || '').split(' ').filter(Boolean).length;
+  const concordent = new Set([...sources.porno, ...sources.erotique]).size >= 2;
+  const anneeOk = [e.a, e.m, e.j].some((r) => sur(r) && concordante(r, ctx.an1));
+  const confiance = niveau === 'ras' || niveau === 'inconnu' ? '' : (concordent || mots >= 3 || ctx.labelAdulte || anneeOk || ['a-verifier', 'suggestif'].includes(niveau) ? 'haute' : 'moyenne');
   return { niveau, priorite: Math.min(priorite, 200), signaux, confiance, trouves };
 }
 
@@ -166,7 +176,7 @@ export function seriesDuSite(dir = DATA) {
   const bnf = loadBnf(dir);
   const resumes = lire(path.join(dir, 'resumes-catalogue.json'), {}).resumes || {};
   const out = new Map();
-  for (const s of bnf.series) { const [a, b] = yearsOf(s); out.set(s.k, { k: s.k, n: s.n, e: s.e || '', tomes: s.v.length, annees: a ? (a === b ? String(a) : `${a}-${b}`) : '', texte: resumes[s.k]?.t || '' }); }
+  for (const s of bnf.series) { const [a, b] = yearsOf(s); out.set(s.k, { k: s.k, n: s.n, e: s.e || '', tomes: s.v.length, an1: a, annees: a ? (a === b ? String(a) : `${a}-${b}`) : '', texte: resumes[s.k]?.t || '' }); }
   try { for (const r of loadAllManga(dir)) { const k = slugify(r.serie); if (!k || out.has(k)) continue; out.set(k, { k, n: r.serie, e: r.editeur || '', tomes: 0, annees: '', texte: '' }); } } catch { /* calendrier absent */ }
   return [...out.values()];
 }
@@ -193,9 +203,11 @@ function ligneCsv({ s, e, img, j }, base) {
 /** Construit les lignes (triées par priorité) et la liste des éditeurs à forte part de séries signalées. */
 export function construire(series, cache, vus = {}) {
   const base = lire(path.join(ICI, '..', 'site.config.json'), {}).siteUrl || 'https://prochaintome.fr';
-  const pre = series.map((s) => { const c = cache[s.k] || {}; const e = { a: c.anilist || undefined, m: c.mangaupdates || undefined, j: c.jikan || undefined }; const tx = analyserTexte(s.n, s.texte || ''); const img = vus[`series/${s.k}`] || null; return { s, e, tx, img, j: juger(e, tx, img, false) }; });
+  const label = chargerAdulte('').editeurs;
+  const ctx = (s) => ({ nom: s.n, an1: s.an1 || 0, labelAdulte: label.has(flat(s.e)) });
+  const pre = series.map((s) => { const c = cache[s.k] || {}; const e = { a: c.anilist || undefined, m: c.mangaupdates || undefined, j: c.jikan || undefined }; const tx = analyserTexte(s.n, s.texte || ''); const img = vus[`series/${s.k}`] || null; return { s, e, tx, img, j: juger(e, tx, img, false, ctx(s)) }; });
   const susp = new Set(editeursSuspects(pre.map((p) => ({ e: p.s.e, j: p.j }))).filter(estSuspect).map((x) => x.nom));
-  const lignes = pre.map((p) => ({ s: p.s, e: p.e, img: p.img, j: susp.has(p.s.e) ? juger(p.e, p.tx, p.img, true) : p.j }));
+  const lignes = pre.map((p) => ({ s: p.s, e: p.e, img: p.img, j: susp.has(p.s.e) ? juger(p.e, p.tx, p.img, true, ctx(p.s)) : p.j }));
   const rows = lignes.map((l) => ({ ...ligneCsv(l, base), _p: l.j.priorite }));
   rows.sort((x, y) => y._p - x._p || String(x.serie).localeCompare(String(y.serie), 'fr'));
   return { rows, editeurs: editeursSuspects(lignes.map((l) => ({ e: l.s.e, j: l.j }))).sort((x, y) => y.signalees - x.signalees || y.part - x.part) };
@@ -207,10 +219,12 @@ export function ecrireCsv(series, cache, vus, dir = SORTIE) {
   const aRevoir = rows.filter((r) => !['ras', 'inconnu'].includes(r.niveau));
   writeFileSync(path.join(dir, 'audit-adulte.csv'), versCsv(COLONNES, aRevoir));
   writeFileSync(path.join(dir, 'audit-adulte-complet.csv'), versCsv(COLONNES, rows));
+  // Proposition de décisions : porno et érotique (confiance haute ou moyenne) à retirer ; le reste est laissé vide pour relecture.
+  writeFileSync(path.join(dir, 'audit-adulte-propose.csv'), versCsv(COLONNES, aRevoir.map((r) => ({ ...r, decision: ['porno', 'erotique'].includes(r.niveau) && r.confiance === 'haute' ? 'retirer' : '' }))));
   const ed = editeurs.filter((x) => x.signalees > 0).map((x) => ({ decision: '', editeur: x.nom, series: x.series, signalees: x.signalees, part: `${Math.round(x.part * 100)} %`, note: '' }));
   writeFileSync(path.join(dir, 'editeurs.csv'), versCsv(['decision', 'editeur', 'series', 'signalees', 'part', 'note'], ed));
   const n = (v) => rows.filter((r) => r.niveau === v).length;
-  const resume = { total: rows.length, porno: n('porno'), erotique: n('erotique'), 'a-verifier': n('a-verifier'), suggestif: n('suggestif'), ras: n('ras'), inconnu: n('inconnu') };
+  const resume = { total: rows.length, propose_retirer: rows.filter((r) => ['porno', 'erotique'].includes(r.niveau) && r.confiance === 'haute').length, porno: n('porno'), erotique: n('erotique'), 'a-verifier': n('a-verifier'), suggestif: n('suggestif'), ras: n('ras'), inconnu: n('inconnu') };
   return resume;
 }
 
@@ -230,9 +244,9 @@ export function appliquer(csvSeries, csvEditeurs = '') {
 
 /* -------------------------------------------------------------------------- passage principal */
 
-export async function auditer({ series, cache, sources, limite, fin, refaire = false, f = fetch, journal = console.log, sauver = () => {} }) {
+export async function auditer({ series, cache, sources, limite, fin, refaire = false, seulement = null, f = fetch, journal = console.log, sauver = () => {} }) {
   const desactive = new Set(); const echecs = {}; let faits = 0;
-  const aFaire = series.filter((s) => refaire || sources.some((x) => cache[s.k]?.[x] === undefined));
+  const aFaire = series.filter((s) => (!seulement || seulement.has(s.k)) && (refaire || sources.some((x) => cache[s.k]?.[x] === undefined)));
   journal(`${series.length} séries au total, ${aFaire.length} à interroger, limite ${limite}.`);
   for (const s of aFaire.slice(0, limite)) {
     if (Date.now() > fin) { journal('Durée maximale atteinte : arrêt propre, reprise au prochain passage.'); break; }
@@ -271,7 +285,12 @@ async function main() {
   if (cmd === 'auditer') {
     const sources = arg('sources', 'anilist,mangaupdates').split(',').filter((x) => lecteurs[x]);
     const limite = Number(arg('limite', '2500')) || 2500, minutes = Number(arg('minutes', '300')) || 300;
-    const r = await auditer({ series, cache, sources, limite, fin: Date.now() + minutes * 60000, refaire: process.argv.includes('--refaire'), sauver });
+    let seulement = null, refaire = process.argv.includes('--refaire');
+    if (process.argv.includes('--signales')) { // ne redemande que les séries déjà signalées dont la fiche n'a pas l'année de début (nouvelle vérification de cohérence)
+      const sans = (k) => ['anilist', 'mangaupdates', 'jikan'].some((x) => cache[k]?.[x] && cache[k][x].an === undefined);
+      seulement = new Set(construire(series, cache, vus).rows.filter((r) => !['ras', 'inconnu'].includes(r.niveau) && sans(r.adresse)).map((r) => r.adresse)); refaire = true;
+    }
+    const r = await auditer({ series, cache, sources, limite, fin: Date.now() + minutes * 60000, refaire, seulement, sauver });
     console.log(`${r.faits} séries interrogées${r.desactive.length ? ` (sources ignorées : ${r.desactive.join(', ')})` : ''}.`);
   }
   const res = ecrireCsv(series, cache, vus);
