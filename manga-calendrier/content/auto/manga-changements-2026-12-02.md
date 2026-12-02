@@ -1,7 +1,7 @@
 ---
-title: "Manga : 18 changements dans les plannings du mercredi 2 décembre 2026"
+title: "Manga : 51 changements dans les plannings du mercredi 2 décembre 2026"
 date: 2026-12-02
-description: "18 tomes reportés, avancés, annoncés ou retirés des plannings le mercredi 2 décembre 2026."
+description: "51 tomes reportés, avancés, annoncés ou retirés des plannings le mercredi 2 décembre 2026."
 auto: true
 draft: false
 ---
@@ -12,9 +12,13 @@ Voici ce qui a bougé dans les plannings manga des éditeurs le mercredi 2 déce
 
 - **Alt** (Akata) : du mer. 3 févr. au mer. 17 févr. ([fiche éditeur](https://www.akata.fr/publications/les-filles-dawajima-t4))
   → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
+- **Alt** (Akata) : du mer. 3 févr. au mer. 17 févr. ([fiche éditeur](https://www.akata.fr/publications/les-filles-dawajima-t4))
+  → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 
 ## Avancés
 
+- **Alt** (Akata) : du mer. 17 févr. au mer. 3 févr. ([fiche éditeur](https://www.akata.fr/publications/lights-drag-action-t2))
+  → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 - **Alt** (Akata) : du mer. 17 févr. au mer. 3 févr. ([fiche éditeur](https://www.akata.fr/publications/lights-drag-action-t2))
   → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 
@@ -44,5 +48,45 @@ Voici ce qui a bougé dans les plannings manga des éditeurs le mercredi 2 déce
 - **The Condemned Villainess Goes Back in Time tome 4** (Meian) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 30 déc.) ([fiche éditeur](https://www.bdbase.fr/manga/the-condemned-villainess-goes-back-in-time-4))
 - **The Fed-Up Office Lady Wants to Serve the Villainess tome 4** (Meian) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 30 déc.) ([fiche éditeur](https://www.bdbase.fr/manga/the-fed-up-office-lady-wants-to-serve-the-villainess-4))
 - **Tsukimichi - Moonlit Fantasy tome 10** (Meian) : n'apparaît plus au planning de l'éditeur (était prévu le jeu. 31 déc.) ([fiche éditeur](https://www.bdbase.fr/manga/tsukimichi-moonlit-fantasy-10))
+- **Animal Crossing : New Horizons - Le Journal de l'île tome 13** (Soleil) : n'apparaît plus au planning de l'éditeur (était prévu le jeu. 21 janv.) ([fiche éditeur](https://www.editions-soleil.fr/mangas/series/serie-animal-crossing-new-horizons-le-journal-de-l-ile/album-animal-crossing-new-horizons-le-journal-de-l-ile-t13))
+- **One Piece - Édition originale tome 114** (Glénat) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.glenat.com/glenat-manga/one-piece-edition-originale-tome-114-9782344071137/))
+- **Baptism - Édition originale tome 2** (Glénat) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.glenat.com/glenat-manga/baptism-edition-originale-tome-02-9782344075258/))
+  → [Page de la série](/serie/baptism-edition-originale/) · [Calendrier manga](/manga/)
+- **SSS Class Revival Hunter tome 2** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/sss-class-revival-hunter-t02-9782811682019/))
+- **Nodame Cantabile tome 13** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/nodame-cantabile-t13-9782811684488/))
+- **A Villainess for the Tyrant tome 3** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/villainess-tyrant-t03-9782811688813/))
+- **Angel Sanctuary tome 4** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/angel-sanctuary-t04-9782811698362/))
+- **Air Gear Unlimited tome 10** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/air-gear-unlimited-t10-9791043301148/))
+  → [Page de la série](/serie/air-gear-unlimited/) · [Calendrier manga](/manga/)
+- **Galaxias tome 3** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/galaxias-t03-9791043308659/))
+- **Shimazaki in the Land of Peace tome 6** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/shimazaki-land-peace-t06-9791043308697/))
+- **Marriage of Convenience tome 6** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/marriage-convenience-t06-9791043309151/))
+- **Nano Machine tome 5** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/nano-machine-t05-9791043309236/))
+- **Fungus and Iron tome 2** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/fungus-and-iron-t02-9791043310751/))
+- **Fall in Love, False Angels tome 5** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/fall-love-false-angels-t05-9791043310836/))
+- **How I Married an Amagami Sister tome 22** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/how-i-married-amagami-sister-t22-9791043311253/))
+- **Blue Lock tome 36** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/blue-lock-t36-9791043311277/))
+- **Dead Rock tome 6** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/dead-rock-t06-9791043311291/))
+- **Anyway, I'm falling in love with you tome 12** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/anyway-im-falling-love-you-t12-9791043311376/))
+  → [Page de la série](/serie/anyway-i-m-falling-in-love-with-you/) · [Calendrier manga](/manga/)
+- **Komi cherche ses mots tome 28** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/komi-cherche-ses-mots-t28-9791043311482/))
+  → [Page de la série](/serie/komi-cherche-ses-mots/) · [Calendrier manga](/manga/)
+- **Bless tome 8** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/bless-t08-9791043311642/))
+- **You're my soulmate tome 8** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/youre-my-soulmate-t08-9791043311789/))
+- **Wind Breaker tome 25** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/wind-breaker-t25-9791043311802/))
+  → [Page de la série](/serie/wind-breaker/) · [Calendrier manga](/manga/)
+- **Angel Sanctuary tome 4** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/angel-sanctuary-t04-tokyo-chronos-9791043311901/))
+- **Fairy Tail - 100 Years Quest tome 23** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/fairy-tail-100-years-quest-t23-9791043312014/))
+- **Miss Fantasmes tome 8** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/miss-fantasmes-t08-9791043312205/))
+- **Kaijin Fugeki - Kindled Spirits tome 8** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/kaijin-fugeki-kindled-spirits-t08-9791043312229/))
+- **Versus tome 7** (Pika) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.pika.fr/livre/versus-t07-9791043312267/))
+- **Crows tome 9** (Kana) : n'apparaît plus au planning de l'éditeur (était prévu le ven. 22 janv.) ([fiche éditeur](https://www.kana.fr/produit/crows-t9/))
+  → [Page de la série](/serie/crows/) · [Calendrier manga](/manga/)
+- **Hedgehog** (Kana) : n'apparaît plus au planning de l'éditeur (était prévu le ven. 29 janv.) ([fiche éditeur](https://www.kana.fr/produit/the-hedgehog/))
+  → [Page de la série](/serie/hedgehog/) · [Calendrier manga](/manga/)
+- **Les Héros** (Kana) : n'apparaît plus au planning de l'éditeur (était prévu le ven. 29 janv.) ([fiche éditeur](https://www.kana.fr/produit/yuusha-tachi/))
+  → [Page de la série](/serie/les-heros/) · [Calendrier manga](/manga/)
+- **Slam Dunk deluxe tome 18** (Kana) : n'apparaît plus au planning de l'éditeur (était prévu le ven. 22 janv.) ([fiche éditeur](https://www.kana.fr/produit/slam-dunk-deluxe-t18/))
+  → [Page de la série](/serie/slam-dunk-deluxe/) · [Calendrier manga](/manga/)
 
 Les éditeurs peuvent corriger leurs dates à tout moment : la fiche de chaque tome fait foi.
