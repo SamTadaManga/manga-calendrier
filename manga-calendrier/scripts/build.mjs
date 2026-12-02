@@ -13,6 +13,7 @@ import {
   esc, slugify, weekdayOfKey, markdown, buildICS, isFirstVolume, mangaSlugOf, loadManga, parseCSV,
 } from './lib.mjs';
 import { readStatus } from './status.mjs';
+import { construireApi } from './api.mjs';
 import { loadBnf, yearsOf } from './catalogue-bnf.mjs';
 import { gapsOf, loadExceptions } from './trous.mjs';
 
@@ -880,6 +881,40 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
     const since = changes.since ? ` Le suivi des changements a commencé le ${esc(frDate(changes.since))}.` : '';
     return `<details class="history"><summary>Historique des dates${evs.length ? ` (${evs.length})` : ''}</summary>${evs.length ? `<ul class="hist">${evs.map((e) => `<li><time class="muted" datetime="${esc(e.day)}">${esc(frShort(e.day))}</time> ${line(e)}</li>`).join('')}</ul>` : '<p class="muted">Aucun changement de date constaté pour cette série.</p>'}<p class="muted">${since.trim()} Les dates « estimées » viennent du planning de l'éditeur ; elles passent en « confirmées » après vérification.</p></details>`;
   };
+  /* ---------------- API publique (lecture seule) : fichiers JSON dans dist/_api/, servis par le Worker sous /api/v1/ */
+  if (siteUrlOk && !isPrivate) {
+    const fichiers = construireApi({
+      series: seriesList.map((S) => ({ k: S.k, name: S.name, editeur: S.editeur, rows: S.rows, sortis: S.cat ? etatCat(S).sortis : [] })),
+      catalogue: catOnly.map((c) => ({ k: c.k, n: c.n, e: c.e, sortis: enAttente(c.v).sortis })),
+      eps, base, today, genere: updatedIso, siteName: config.siteName,
+    });
+    for (const [chemin, contenu] of fichiers) write(chemin, contenu);
+    page('/api-publique/', {
+      title: 'API publique : sorties manga en France (JSON)',
+      description: "API gratuite et sans clé : dates de sortie des tomes de manga en France, catalogue des séries par ISBN, éditeurs et épisodes d'anime, au format JSON.",
+      body: `<h1>API publique de ${esc(config.siteName)}</h1>
+<p class="lead">Les dates de sortie des mangas publiés en France, accessibles par n'importe quel programme : bot Discord, application, tableur, site de fans. Gratuite, sans clé, sans inscription, en lecture seule.</p>
+<h2>Utilisation</h2>
+<p>Toutes les adresses commencent par <code>${esc(base)}/api/v1</code>. Les réponses sont en JSON (UTF-8), avec CORS ouvert : elles peuvent être appelées depuis un navigateur. Le cache dure une heure, les données sont régénérées chaque nuit.</p>
+<pre><code>curl "${esc(base)}/api/v1/sorties?du=2026-12-01&amp;au=2026-12-31&amp;editeur=Kana"</code></pre>
+<h2>Points d'accès</h2>
+<ul>
+<li><code>/api/v1/sorties</code> : sorties de tomes, triées par date. Paramètres : <code>du</code>, <code>au</code> (AAAA-MM-JJ), <code>editeur</code>, <code>serie</code> (identifiant), <code>statut</code> (<code>confirme</code>, <code>estime</code> ou <code>paru</code>), <code>limite</code> (200 maximum), <code>page</code>.</li>
+<li><code>/api/v1/series</code> : les séries publiées en France. Paramètres : <code>q</code> (recherche), <code>editeur</code>, <code>limite</code>, <code>page</code>.</li>
+<li><code>/api/v1/series/{identifiant}</code> : une série, son prochain tome et tous ses tomes. L'identifiant est celui de l'adresse de la page, par exemple <code>one-piece</code>.</li>
+<li><code>/api/v1/tomes/{isbn13}</code> : un tome à partir de son ISBN-13.</li>
+<li><code>/api/v1/editeurs</code> : les éditeurs et leur nombre de séries.</li>
+<li><code>/api/v1/anime</code> : les épisodes d'anime de la semaine (heure de Paris), avec la série manga d'origine. Paramètre : <code>jour</code>.</li>
+</ul>
+<h2>Sens des champs</h2>
+<p><code>statut</code> vaut <code>confirme</code> quand la date est publiée par l'éditeur sur la fiche du livre, <code>estime</code> quand elle vient de son planning et peut encore bouger, <code>paru</code> pour un tome déjà sorti. Les tomes anciens du catalogue n'ont qu'une année, sans jour précis.</p>
+<h2>Conditions</h2>
+<p>Les données (titres, numéros de tomes, éditeurs, dates, ISBN, prix) sont libres de réutilisation, à condition de citer la source : ${esc(config.siteName)} (<a href="${esc(base)}/">${esc(base)}/</a>). Les couvertures et les résumés ne sont pas fournis. Merci de rester raisonnable : quelques requêtes par seconde au plus, et de mettre les réponses en cache chez toi. Une erreur dans les données ? Utilise le lien de signalement en bas des pages.</p>
+<p>Voir aussi : <a href="/sorties.json">sorties.json</a>, <a href="/manga.ics">agenda manga (.ics)</a>, <a href="/feed.xml">flux RSS</a>.</p>`,
+    });
+    SEO_URLS.push('/api-publique/');
+  }
+
   for (const S of seriesList) {
     const upcoming = S.rows.filter((r) => r.date >= today);
     const past = S.rows.filter((r) => r.date < today).reverse();
@@ -1662,7 +1697,7 @@ write('404.html', layout({
   body: '<h1>Page introuvable</h1><p>Cette page n\'existe pas. <a href="/">Retour à l\'accueil</a>.</p>',
 }));
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'Amazonbot', 'meta-externalagent', 'MistralAI-User', 'cohere-ai'];
-write('robots.txt', isPrivate ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\n# Assistants et moteurs IA : bienvenue, les données du site sont faites pour être citées (voir /llms.txt)\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}\n${siteUrlOk ? `Sitemap: ${base}/sitemap.xml\n` : ''}`);
+write('robots.txt', isPrivate ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /_api/\n\n# Assistants et moteurs IA : bienvenue, les données du site sont faites pour être citées (voir /llms.txt)\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}\n${siteUrlOk ? `Sitemap: ${base}/sitemap.xml\n` : ''}`);
 if (siteUrlOk && !isPrivate) {
   const rel = manga.filter((r) => r.statut !== 'annule' && r.date && r.date >= addDays(today, -14)).sort((a, b) => a.date.localeCompare(b.date) || a.serie.localeCompare(b.serie, 'fr'));
   write('sorties.json', JSON.stringify({
@@ -1682,6 +1717,7 @@ Une date « confirmée » est publiée par l'éditeur sur la fiche du livre ; un
 - [Calendrier des sorties manga](${base}/manga/): toutes les sorties annoncées, filtrables
 - [Sorties manga par mois](${base}/sorties-manga/): une page par mois
 - [Agenda manga (.ics)](${base}/manga.ics) et [agenda anime (.ics)](${base}/anime.ics)
+- [API publique JSON](${base}/api-publique/): sorties, séries, tomes par ISBN, éditeurs et anime (${base}/api/v1)
 - [Flux RSS](${base}/feed.xml)
 
 ## Pages principales

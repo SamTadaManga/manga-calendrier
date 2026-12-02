@@ -1840,3 +1840,24 @@ test('Audit du contenu adulte : ressemblance, jugement, CSV, reprise, décisions
   const out = a.appliquer(a.versCsv(a.COLONNES, [lignes[0], { ...lignes[0], adresse: 'autre', decision: 'conserver', note: 'faux positif' }, { ...lignes[0], adresse: 'rien', decision: '' }]));
   assert.deepEqual(Object.keys(out.series), ['serie-chaude']); assert.deepEqual(Object.keys(out.conserver), ['autre']);
 });
+
+test('API publique : fichiers générés et routes du Worker', async () => {
+  const { construireApi } = await import('../scripts/api.mjs');
+  const { repondre } = await import('../worker/api.js');
+  const f = construireApi({
+    series: [{ k: 'serie-a', name: 'Série A', editeur: 'Kana', rows: [{ tome: '3', isbn: '9782000000003', date: '2099-01-10', statut: 'confirme', prix: 7.5, editeur: 'Kana' }], sortis: [['1', '9782000000001', 2020], ['2', '9782000000002', 2021]] }],
+    catalogue: [{ k: 'serie-b', n: 'Série B', e: 'Pika', sortis: [['1', '9782000000010', 2019]] }],
+    eps: [], base: 'https://exemple.fr', today: '2026-12-02', genere: '2026-12-02T00:00:00Z', siteName: 'Test',
+  });
+  const env = { ASSETS: { fetch: async (r) => { const c = f.get(new URL(r.url).pathname.slice(1)); return c ? new Response(c) : new Response('', { status: 404 }); } } };
+  const get = async (u) => { const r = await repondre(new Request(`https://exemple.fr${u}`), env); return [r.status, await r.json(), r.headers]; };
+  let [s, j, h] = await get('/api/v1/series/serie-a');
+  assert.equal(s, 200); assert.equal(j.nb_tomes_parus, 2); assert.equal(j.prochain.tome, 3); assert.equal(j.prochain.statut, 'confirme'); assert.equal(h.get('access-control-allow-origin'), '*');
+  [s, j] = await get('/api/v1/series?q=serie b'); assert.equal(j.total, 1); assert.equal(j.resultats[0].slug, 'serie-b');
+  [s, j] = await get('/api/v1/sorties?editeur=kana'); assert.equal(j.total, 1);
+  [s, j] = await get('/api/v1/tomes/9782000000002'); assert.equal(j.nom, 'Série A'); assert.equal(j.tome, 2);
+  [s] = await get('/api/v1/tomes/1234'); assert.equal(s, 404);
+  [s] = await get('/api/v1/series/inconnue'); assert.equal(s, 404);
+  const r = await repondre(new Request('https://exemple.fr/api/v1/sorties', { method: 'POST' }), env); assert.equal(r.status, 405);
+  for (const t of Object.values(JSON.parse(f.get('_api/s/' + (await import('../worker/api-lib.js')).fichierSerie('serie-a').match(/(\d+)\.json/)[1] + '.json') || '{}'))) assert.ok(!('cover' in t));
+});

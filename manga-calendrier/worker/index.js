@@ -6,10 +6,12 @@
 // Mesure d'audience (voir worker/audience.js) :
 // POST /api/vu      : une page vue ({e:'v'}) ou le temps passé dessus ({e:'f'})
 // GET  /api/stats   : statistiques JSON, protégées par STATS_KEY (en-tête X-Cle)
+// GET  /api/v1/...  : API publique en lecture seule (voir worker/api.js et /api-publique/)
 // GET  /api/tableau : tableau de bord privé (la page demande la clé, gardée sur l'appareil)
 
 import { Audience, BOT, cleanEvent, parisParts, shiftDay } from './audience.js';
 import { TABLEAU } from './tableau.js';
+import { repondre as repondreApi } from './api.js';
 
 export { Audience };
 
@@ -124,6 +126,7 @@ export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(declencher(event, env)); },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/v1' || url.pathname.startsWith('/api/v1/')) return repondreApi(request, env);
     if (url.pathname === '/api/vu' && request.method === 'POST') {
       let etat;
       try { etat = await vu(request, env, ctx, url); } catch (err) { etat = 'erreur'; console.error('vu', err && err.message); }

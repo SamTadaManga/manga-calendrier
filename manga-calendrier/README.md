@@ -305,3 +305,7 @@ Les grandes séries du catalogue (≥ `catalogueIndexMin` tomes) affichent le r�
 4. `node scripts/adulte-audit.mjs appliquer audit-adulte/audit-adulte.csv` écrit `audit-adulte/a-ajouter.json`, à fusionner dans `data/contenu-adulte.json` (rubriques `series`, `conserver`, `editeurs`). Le script ne modifie jamais ce fichier.
 
 Les résultats des bases sont gardés dans `data/audit-adulte-cache.json` : un nouveau lancement ne redemande que ce qui manque. Une correspondance de titre incertaine (ressemblance < 0,85) n'est jamais prise comme preuve.
+
+## API publique
+
+Lecture seule, sans clé : `/api/v1/` (sorties, séries, tomes par ISBN, éditeurs, anime). Les fichiers JSON sont générés au build par `scripts/api.mjs` dans `dist/_api/` (découpés en 128 + 64 fichiers) et servis par `worker/api.js` (filtres, pagination, CORS). Documentation publique : `/api-publique/`. Seules des données factuelles sont exposées, ni couvertures ni résumés.
