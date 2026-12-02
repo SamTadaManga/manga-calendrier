@@ -1,7 +1,7 @@
 ---
-title: "Manga : 62 changements dans les plannings du mercredi 2 décembre 2026"
+title: "Manga : 64 changements dans les plannings du mercredi 2 décembre 2026"
 date: 2026-12-02
-description: "62 tomes reportés, avancés, annoncés ou retirés des plannings le mercredi 2 décembre 2026."
+description: "64 tomes reportés, avancés, annoncés ou retirés des plannings le mercredi 2 décembre 2026."
 auto: true
 draft: false
 ---
@@ -16,9 +16,13 @@ Voici ce qui a bougé dans les plannings manga des éditeurs le mercredi 2 déce
   → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 - **Alt** (Akata) : du mer. 3 févr. au mer. 17 févr. ([fiche éditeur](https://www.akata.fr/publications/les-filles-dawajima-t4))
   → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
+- **Alt** (Akata) : du mer. 3 févr. au mer. 17 févr. ([fiche éditeur](https://www.akata.fr/publications/les-filles-dawajima-t4))
+  → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 
 ## Avancés
 
+- **Alt** (Akata) : du mer. 17 févr. au mer. 3 févr. ([fiche éditeur](https://www.akata.fr/publications/lights-drag-action-t2))
+  → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 - **Alt** (Akata) : du mer. 17 févr. au mer. 3 févr. ([fiche éditeur](https://www.akata.fr/publications/lights-drag-action-t2))
   → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 - **Alt** (Akata) : du mer. 17 févr. au mer. 3 févr. ([fiche éditeur](https://www.akata.fr/publications/lights-drag-action-t2))
