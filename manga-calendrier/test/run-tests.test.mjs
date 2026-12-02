@@ -424,6 +424,10 @@ test('catalogue BnF : pages par série, pages par lettre, recherche, couvertures
   const only = rd('serie/catalogue-seul/index.html');
   assert.ok(/Catalogue Seul : tous les tomes/.test(only) && only.includes('Tome 1') && only.includes('Tomes 1 &amp; 2') && only.includes('Aussi publié chez Ki-oon') && !only.includes('&amp;#') && only.includes('ISBN 9782811600006'), 'page catalogue');
   assert.ok(only.includes('https://covers.exemple.test/series/catalogue-seul.webp'), 'couverture R2');
+  // tome référencé par les libraires sans année ni date : « à venir », compté nulle part comme paru, sans bouton d'achat
+  assert.match(only, /À venir : date non annoncée/); assert.ok(only.includes('ISBN 9782811600037'));
+  assert.ok(!/class="scard vcard"[^>]*data-t="3"/.test(only), 'le tome 3 sans date n\'est pas dans la liste des tomes parus');
+  assert.match(only, /compte 3 tomes parus/); assert.match(only, /Le tome 3 de Catalogue Seul est référencé par les libraires/);
   assert.ok(only.includes('amazon.fr') && only.includes('ComicSeries'), "liens d'achat et données structurées");
   // la série déjà au calendrier garde sa page et reçoit les tomes du catalogue
   const alpha = rd('serie/serie-fictive-alpha/index.html');
