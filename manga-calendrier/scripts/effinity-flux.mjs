@@ -132,7 +132,7 @@ async function main() {
   console.log(`Couvertures : ${Object.keys(images).length} ISBN sans couverture ont une image chez BDfugue.`);
 
   // 4. Résumés des grandes séries (pages catalogue indexées)
-  const resumes = resumesCatalogue(produits, bnf, Math.max(1, Number(loadConfig(cheminsSite().config).catalogueIndexMin) || 10));
+  const resumes = resumesCatalogue(produits, bnf, Math.max(1, Number(loadConfig(cheminsSite().config).catalogueIndexMin) || 15));
   console.log(`Résumés : ${Object.keys(resumes).length} séries du catalogue ont un résumé du tome 1.`);
 
   if (essai) { console.log('Essai à blanc : rien écrit.'); return; }

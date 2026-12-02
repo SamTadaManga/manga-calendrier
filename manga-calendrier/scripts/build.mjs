@@ -223,7 +223,7 @@ const page = (pathname, opts) => write(`${pathname.replace(/^\//, '')}index.html
 /* ------------------------------------------------------------- composants */
 const SEO_URLS = [];
 let NB_CAT = 0, NB_SERIES = 0; // renseignés quand le catalogue est chargé, repris par la page « À propos »
-const CAT_MIN = Math.max(1, Number(config.catalogueIndexMin) || 10); // tomes minimum pour qu'une page catalogue seule soit indexée (« catalogueIndexMin » dans site.config.json)
+const CAT_MIN = Math.max(1, Number(config.catalogueIndexMin) || 15); // tomes minimum pour qu'une page catalogue seule soit indexée (« catalogueIndexMin » dans site.config.json)
 const PUBS = { glenat: 'Glénat', kana: 'Kana', pika: 'Pika', 'ki-oon': 'Ki-oon', akata: 'Akata', delcourt: 'Delcourt', soleil: 'Soleil', kaze: 'Kazé', kurokawa: 'Kurokawa', meian: 'Meian', mangetsu: 'Mangetsu', 'panini-manga': 'Panini Manga' };
 const pubKey = (e) => { const k = slugify(e || ''); return k in PUBS ? k : 'autre'; };
 const weekday = (k) => new Intl.DateTimeFormat('fr-FR', { weekday: 'short', timeZone: 'UTC' }).format(new Date(`${k}T12:00:00Z`)).replace('.', '');
@@ -318,6 +318,7 @@ const AFFILIATE_ON = SHOPLIST.some((x) => x.sponsored);
 const CART = '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M1 1.5h2l1.2 6h5.6l1-4H3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="5" cy="10" r="1" fill="currentColor"/><circle cx="9" cy="10" r="1" fill="currentColor"/></svg>';
 const buyBox = (r, size = '') => {
   if (!isIsbn13(r.isbn) || !SHOPLIST.length) return '';
+  if (r.date > addDays(today, 30)) return ''; // pas de lien d'achat sur les sorties lointaines (dates susceptibles de bouger)
   const verb = r.date > today ? 'Précommander' : 'Acheter';
   const sm = size === 'sm';
   const links = SHOPLIST.filter((x) => hasLink(x, r.isbn)).map((x) => `<a class="stream shop${size === 'lg' ? ' stream-lg' : ''} s-${esc(x.id)}" data-sh="${esc(x.id)}" data-k="${esc(slugify(r.serie))}" href="${esc(buyUrl(x, r.isbn))}" rel="${x.sponsored ? 'sponsored ' : ''}nofollow noopener" target="_blank" title="${verb} sur ${esc(x.name)}" aria-label="${verb} ${esc(mangaLabel(r))} sur ${esc(x.name)}">${sm ? esc(x.short || x.name) : `${CART}${esc(x.name)}`}</a>`).join('');
