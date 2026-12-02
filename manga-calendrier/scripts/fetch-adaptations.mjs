@@ -100,7 +100,7 @@ for (const r of loadAllManga(P.dataDir)) {
 // Séries du catalogue seul (BnF) assez longues pour avoir une page indexée : on leur cherche aussi auteur, genres et état de publication
 const catNames = new Map(), catSize = new Map();
 try {
-  const min = Math.max(1, Number(loadConfig(P.config).catalogueIndexMin) || 10);
+  const min = Math.max(1, Number(loadConfig(P.config).catalogueIndexMin) || 15);
   for (const c of loadBnf(P.dataDir).series) {
     const k = slugify(c.n);
     if (k && c.v.length >= min && !names.has(k)) { catNames.set(k, c.n); catSize.set(k, c.v.length); }
