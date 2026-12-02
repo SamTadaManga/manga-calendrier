@@ -1,7 +1,7 @@
 ---
-title: "Manga : 51 changements dans les plannings du mercredi 2 décembre 2026"
+title: "Manga : 62 changements dans les plannings du mercredi 2 décembre 2026"
 date: 2026-12-02
-description: "51 tomes reportés, avancés, annoncés ou retirés des plannings le mercredi 2 décembre 2026."
+description: "62 tomes reportés, avancés, annoncés ou retirés des plannings le mercredi 2 décembre 2026."
 auto: true
 draft: false
 ---
@@ -14,9 +14,13 @@ Voici ce qui a bougé dans les plannings manga des éditeurs le mercredi 2 déce
   → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 - **Alt** (Akata) : du mer. 3 févr. au mer. 17 févr. ([fiche éditeur](https://www.akata.fr/publications/les-filles-dawajima-t4))
   → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
+- **Alt** (Akata) : du mer. 3 févr. au mer. 17 févr. ([fiche éditeur](https://www.akata.fr/publications/les-filles-dawajima-t4))
+  → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 
 ## Avancés
 
+- **Alt** (Akata) : du mer. 17 févr. au mer. 3 févr. ([fiche éditeur](https://www.akata.fr/publications/lights-drag-action-t2))
+  → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 - **Alt** (Akata) : du mer. 17 févr. au mer. 3 févr. ([fiche éditeur](https://www.akata.fr/publications/lights-drag-action-t2))
   → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 - **Alt** (Akata) : du mer. 17 févr. au mer. 3 févr. ([fiche éditeur](https://www.akata.fr/publications/lights-drag-action-t2))
@@ -88,5 +92,17 @@ Voici ce qui a bougé dans les plannings manga des éditeurs le mercredi 2 déce
   → [Page de la série](/serie/les-heros/) · [Calendrier manga](/manga/)
 - **Slam Dunk deluxe tome 18** (Kana) : n'apparaît plus au planning de l'éditeur (était prévu le ven. 22 janv.) ([fiche éditeur](https://www.kana.fr/produit/slam-dunk-deluxe-t18/))
   → [Page de la série](/serie/slam-dunk-deluxe/) · [Calendrier manga](/manga/)
+- **C'est de l'amour, crois-moi ! tome 8** (Kana) : n'apparaît plus au planning de l'éditeur (était prévu le ven. 15 janv.) ([fiche éditeur](https://www.kana.fr/produit/cest-de-lamour-crois-moi-t8/))
+  → [Page de la série](/serie/c-est-de-l-amour-crois-moi/) · [Calendrier manga](/manga/)
+- **Chiruran tome 29** (Mangetsu) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.bdbase.fr/manga/chiruran-29))
+- **L'Arcane de l'aube Volume 5 red edition** (Kazé) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.bdbase.fr/manga/l-arcane-de-l-aube-volume-5-red-edition))
+- **La Bête du Roi tome 5** (Kazé) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.bdbase.fr/manga/la-bete-du-roi-5))
+- **Real tome 17** (Kana) : n'apparaît plus au planning de l'éditeur (était prévu le ven. 22 janv.) ([fiche éditeur](https://www.kana.fr/produit/real-t17/))
+  → [Page de la série](/serie/real/) · [Calendrier manga](/manga/)
+- **Shy tome 31** (Kana) : n'apparaît plus au planning de l'éditeur (était prévu le ven. 8 janv.) ([fiche éditeur](https://www.kana.fr/produit/shy-t31/))
+  → [Page de la série](/serie/shy/) · [Calendrier manga](/manga/)
+- **Smile ! tome 9** (Mangetsu) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.bdbase.fr/manga/smile-9))
+- **Swingin' Dragon & Tiger Boogie Volume tome 6** (Mangetsu) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.bdbase.fr/manga/swingin-dragon-et-tiger-boogie-volume-6))
+- **The lost signal and this communication tome 11** (Mangetsu) : n'apparaît plus au planning de l'éditeur (était prévu le mer. 2 déc.) ([fiche éditeur](https://www.bdbase.fr/manga/the-lost-signal-and-this-communication-11))
 
 Les éditeurs peuvent corriger leurs dates à tout moment : la fiche de chaque tome fait foi.

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T14:36:01.726Z",
+ "generatedAt": "2026-12-02T17:50:07.325Z",
  "seasons": [
   {
    "season": "FALL",
@@ -1080,6 +1080,29 @@
      ]
     },
     {
+     "id": 171630,
+     "t": "THE ONE PIECE",
+     "f": "ONA",
+     "st": "NOT_YET_RELEASED",
+     "n": 7,
+     "d": [
+      2027,
+      2,
+      4
+     ],
+     "u": "https://anilist.co/anime/171630",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171630-JDUHqR6V2prg.jpg",
+     "g": [
+      "Adventure"
+     ],
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/81594317"
+      }
+     ]
+    },
+    {
      "id": 197620,
      "t": "Sekiro: No Defeat",
      "f": "TV",
@@ -1743,26 +1766,6 @@
      "g": [
       "Adventure",
       "Fantasy"
-     ],
-     "s": []
-    },
-    {
-     "id": 197095,
-     "t": "Kaketa Tsuki no Mercedes",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      10
-     ],
-     "u": "https://anilist.co/anime/197095",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197095-DkwWaBqiNTlY.jpg",
-     "g": [
-      "Action",
-      "Adventure",
-      "Drama"
      ],
      "s": []
     }
