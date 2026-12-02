@@ -1,12 +1,12 @@
 ---
 title: "Éditions collector, coffrets et éditions spéciales manga de janvier 2027"
 date: 2027-01-01
-description: "6 éditions spéciales manga annoncées pour janvier 2027 en France, avec prix et dates."
+description: "7 éditions spéciales manga annoncées pour janvier 2027 en France, avec prix et dates."
 auto: true
 draft: false
 ---
 
-6 éditions spéciales sont annoncées pour janvier 2027 : collectors, coffrets, intégrales, artbooks. Les tirages sont souvent limités : la précommande évite de passer à côté. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/janvier-2027/). Pour comprendre les différences, lis notre [guide des éditions collector et coffret](/articles/guide-editions-collector-coffret-manga/).
+7 éditions spéciales sont annoncées pour janvier 2027 : collectors, coffrets, intégrales, artbooks. Les tirages sont souvent limités : la précommande évite de passer à côté. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/janvier-2027/). Pour comprendre les différences, lis notre [guide des éditions collector et coffret](/articles/guide-editions-collector-coffret-manga/).
 
 ## Collectors
 
@@ -25,3 +25,4 @@ draft: false
 
 - **Rave - Édition originale tome 16** (Glénat) : mer. 6 janv. · [la série](/serie/rave-edition-originale/)
 - **Basara (Star Edition) tome 5** (Kana) : ven. 15 janv. · [la série](/serie/basara-star-edition/)
+- **Ultimate Exorcist Kiyoshi tome 5** (Kazé) : mer. 20 janv. · [la série](/serie/ultimate-exorcist-kiyoshi/)

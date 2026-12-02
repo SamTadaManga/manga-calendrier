@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T21:07:04.213Z",
+ "generatedAt": "2026-12-02T14:33:50.626Z",
  "seasons": [
   {
    "season": "FALL",
@@ -318,26 +318,6 @@
      ]
     },
     {
-     "id": 178083,
-     "t": "Tokyo Revengers: War of the Three Titans Arc",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 13,
-     "d": [
-      2026,
-      10,
-      3
-     ],
-     "u": "https://anilist.co/anime/178083",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178083-bg7pg6TCHwtG.jpg",
-     "g": [
-      "Action",
-      "Drama",
-      "Romance"
-     ],
-     "s": []
-    },
-    {
      "id": 213457,
      "t": "Fool Night",
      "f": "ONA",
@@ -361,6 +341,26 @@
        "u": "https://www.netflix.com/title/81991076"
       }
      ]
+    },
+    {
+     "id": 178083,
+     "t": "Tokyo Revengers: War of the Three Titans Arc",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 13,
+     "d": [
+      2026,
+      10,
+      3
+     ],
+     "u": "https://anilist.co/anime/178083",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178083-bg7pg6TCHwtG.jpg",
+     "g": [
+      "Action",
+      "Drama",
+      "Romance"
+     ],
+     "s": []
     },
     {
      "id": 172192,
@@ -739,31 +739,6 @@
      ]
     },
     {
-     "id": 204011,
-     "t": "PSYREN",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 0,
-     "d": [
-      2026,
-      10,
-      5
-     ],
-     "u": "https://anilist.co/anime/204011",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204011-j45RZoqYbdZK.jpg",
-     "g": [
-      "Action",
-      "Adventure",
-      "Sci-Fi"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00371866/psyren"
-      }
-     ]
-    },
-    {
      "id": 209219,
      "t": "So What's Wrong with Getting Reborn as a Goblin?",
      "f": "ONA",
@@ -785,6 +760,31 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00384010/so-whats-wrong-with-getting-reborn-as-a-goblin"
+      }
+     ]
+    },
+    {
+     "id": 204011,
+     "t": "PSYREN",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 0,
+     "d": [
+      2026,
+      10,
+      5
+     ],
+     "u": "https://anilist.co/anime/204011",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204011-j45RZoqYbdZK.jpg",
+     "g": [
+      "Action",
+      "Adventure",
+      "Sci-Fi"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00371866/psyren"
       }
      ]
     },
@@ -985,7 +985,7 @@
      "d": [
       2027,
       1,
-      9
+      10
      ],
      "u": "https://anilist.co/anime/177704",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx177704-f2TBC7j9d7ug.png",
@@ -1063,7 +1063,7 @@
      "d": [
       2027,
       1,
-      0
+      6
      ],
      "u": "https://anilist.co/anime/169579",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169579-KxMH0iq7jlPr.png",
@@ -1108,7 +1108,7 @@
      "d": [
       2027,
       1,
-      0
+      9
      ],
      "u": "https://anilist.co/anime/204747",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204747-INMrngH10Kwq.png",
@@ -1128,7 +1128,7 @@
      "d": [
       2027,
       1,
-      0
+      14
      ],
      "u": "https://anilist.co/anime/181951",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181951-jTcWy5CUkS7L.jpg",
@@ -1148,7 +1148,7 @@
      "d": [
       2027,
       1,
-      0
+      5
      ],
      "u": "https://anilist.co/anime/213752",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213752-UNsERPORVGfJ.jpg",
@@ -1421,7 +1421,7 @@
      "d": [
       2027,
       1,
-      8
+      9
      ],
      "u": "https://anilist.co/anime/205130",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205130-oasZ91IQMhMN.jpg",

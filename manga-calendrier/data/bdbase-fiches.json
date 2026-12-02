@@ -1538,5 +1538,173 @@
    "source": "https://www.bdbase.fr/manga/yattara-2",
    "cover": ""
   }
+ },
+ "/manga/les-noces-veneneuses-4": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2027-01-13",
+   "editeur": "Kazé",
+   "serie": "Les Noces Vénéneuses",
+   "tome": "4",
+   "titre": "",
+   "isbn": "9782820356000",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/les-noces-veneneuses-4",
+   "cover": ""
+  }
+ },
+ "/manga/rappa-furyo-ninjas-3": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2027-01-13",
+   "editeur": "Kazé",
+   "serie": "Rappa - Furyo Ninjas",
+   "tome": "3",
+   "titre": "",
+   "isbn": "9782820304766",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/rappa-furyo-ninjas-3",
+   "cover": ""
+  }
+ },
+ "/manga/backstage-banri-3": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2027-01-20",
+   "editeur": "Kazé",
+   "serie": "Backstage Banri",
+   "tome": "3",
+   "titre": "",
+   "isbn": "9782820306081",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/backstage-banri-3",
+   "cover": ""
+  }
+ },
+ "/manga/ultimate-exorcist-kiyoshi-5": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2027-01-20",
+   "editeur": "Kazé",
+   "serie": "Ultimate Exorcist Kiyoshi",
+   "tome": "5",
+   "titre": "",
+   "isbn": "9782820306050",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/ultimate-exorcist-kiyoshi-5",
+   "cover": ""
+  }
+ },
+ "/manga/centuria-6": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2027-01-14",
+   "editeur": "Kurokawa",
+   "serie": "Centuria",
+   "tome": "6",
+   "titre": "",
+   "isbn": "9791042023249",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/centuria-6",
+   "cover": ""
+  }
+ },
+ "/manga/de-rouille-et-de-carats-vol-2": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2027-01-14",
+   "editeur": "Kurokawa",
+   "serie": "De Rouille et de Carats",
+   "tome": "2",
+   "titre": "De Rouille et de Carats Vol. 2",
+   "isbn": "9791042023614",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/de-rouille-et-de-carats-vol-2",
+   "cover": ""
+  }
+ },
+ "/manga/sword-of-the-demon-hunter-10": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2026-12-09",
+   "editeur": "Panini Manga",
+   "serie": "Sword of the demon hunter",
+   "tome": "10",
+   "titre": "",
+   "isbn": "9791039149600",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/sword-of-the-demon-hunter-10",
+   "cover": ""
+  }
+ },
+ "/manga/hima-ten-4": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2027-01-27",
+   "editeur": "Panini Manga",
+   "serie": "Hima-Ten !",
+   "tome": "4",
+   "titre": "",
+   "isbn": "9791070250563",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/hima-ten-4",
+   "cover": ""
+  }
+ },
+ "/manga/lycoris-recoil-8": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2027-01-27",
+   "editeur": "Panini Manga",
+   "serie": "Lycoris Recoil",
+   "tome": "8",
+   "titre": "",
+   "isbn": "9791039149662",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/lycoris-recoil-8",
+   "cover": ""
+  }
+ },
+ "/manga/please-save-my-earth-panini-7": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2027-01-27",
+   "editeur": "Panini Manga",
+   "serie": "Please Save My Earth",
+   "tome": "7",
+   "titre": "",
+   "isbn": "9791070250549",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/please-save-my-earth-panini-7",
+   "cover": ""
+  }
+ },
+ "/manga/teenager-rampage-3": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2027-01-27",
+   "editeur": "Panini Manga",
+   "serie": "Teenager rampage",
+   "tome": "3",
+   "titre": "",
+   "isbn": "9791070250570",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/teenager-rampage-3",
+   "cover": ""
+  }
+ },
+ "/manga/the-shiunji-family-children-9": {
+  "vu": "2026-12-02",
+  "row": {
+   "date": "2027-01-27",
+   "editeur": "Panini Manga",
+   "serie": "The shiunji family children",
+   "tome": "9",
+   "titre": "",
+   "isbn": "9791070250310",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/the-shiunji-family-children-9",
+   "cover": ""
+  }
  }
 }
