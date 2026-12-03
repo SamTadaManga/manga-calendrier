@@ -6448,7 +6448,7 @@
    }
   },
   "dans-la-peau-de-miwa": {
-   "c": "2026-11-12",
+   "c": "2026-12-03",
    "a": [],
    "i": {
     "au": [
@@ -6562,17 +6562,18 @@
    }
   },
   "ippo-saison-6-the-fighting": {
-   "c": "2026-11-12",
+   "c": "2026-12-03",
    "a": [],
    "i": null
   },
   "les-heros-de-la-galaxie": {
-   "c": "2026-11-12",
+   "c": "2026-12-03",
    "a": [],
-   "i": null
+   "i": null,
+   "cat": 1
   },
   "ma-belle-poupee-est-un-super-darling": {
-   "c": "2026-11-12",
+   "c": "2026-12-03",
    "a": [],
    "i": null
   },
@@ -6582,7 +6583,7 @@
    "i": null
   },
   "oversleeping-takahashi": {
-   "c": "2026-11-12",
+   "c": "2026-12-03",
    "a": [],
    "i": {
     "au": [
@@ -6653,7 +6654,7 @@
    }
   },
   "the-heroic-legend-of-arslan": {
-   "c": "2026-11-12",
+   "c": "2026-12-03",
    "a": [],
    "i": null
   },
@@ -32573,7 +32574,39 @@
     "y": 2022,
     "v": 2
    }
+  },
+  "duo-solo-leveling-ragnarok": {
+   "c": "2026-12-03",
+   "a": [],
+   "i": null
+  },
+  "solo-leveling-ragnarok": {
+   "c": "2026-12-03",
+   "a": [],
+   "i": {
+    "au": [
+     "REDICE",
+     "Daul",
+     "Do Dang",
+     "JIN"
+    ],
+    "sc": [
+     "Do Dang"
+    ],
+    "ar": [
+     "REDICE",
+     "JIN"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "st": "RELEASING",
+    "y": 2024,
+    "v": 2
+   }
   }
  },
- "generatedAt": "2026-12-02T18:02:33.974Z"
+ "generatedAt": "2026-12-03T02:17:40.663Z"
 }
