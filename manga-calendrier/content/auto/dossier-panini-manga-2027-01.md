@@ -1,13 +1,15 @@
 ---
 title: "Panini Manga : les sorties manga de janvier 2027"
 date: 2027-01-01
-description: "5 sorties manga Panini Manga annoncées pour janvier 2027."
+description: "7 sorties manga Panini Manga annoncées pour janvier 2027."
 auto: true
 draft: false
 ---
 
-Panini Manga publie 5 références manga en janvier 2027. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/janvier-2027/).
+Panini Manga publie 7 références manga en janvier 2027. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/janvier-2027/).
 
+- **mer. 6 janv.** · [De neige et d'encre tome 9](/serie/de-neige-et-d-encre/)
+- **mer. 6 janv.** · [The Ogre's bride tome 4](/serie/the-ogre-s-bride/)
 - **mer. 27 janv.** · [Hima-Ten ! tome 4](/serie/hima-ten/)
 - **mer. 27 janv.** · [Lycoris Recoil tome 8](/serie/lycoris-recoil/)
 - **mer. 27 janv.** · [Please Save My Earth tome 7](/serie/please-save-my-earth/)

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T02:17:46.431Z",
+ "generatedAt": "2026-12-04T04:19:39.570Z",
  "seasons": [
   {
    "season": "FALL",
@@ -273,6 +273,31 @@
      "s": []
     },
     {
+     "id": 213457,
+     "t": "Fool Night",
+     "f": "ONA",
+     "st": "FINISHED",
+     "n": 12,
+     "d": [
+      2026,
+      11,
+      26
+     ],
+     "u": "https://anilist.co/anime/213457",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213457-gN5p1GZjK3zi.jpg",
+     "g": [
+      "Drama",
+      "Psychological",
+      "Sci-Fi"
+     ],
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/81991076"
+      }
+     ]
+    },
+    {
      "id": 143103,
      "t": "Witch on the Holy Night",
      "f": "MOVIE",
@@ -318,31 +343,6 @@
      ]
     },
     {
-     "id": 213457,
-     "t": "Fool Night",
-     "f": "ONA",
-     "st": "FINISHED",
-     "n": 12,
-     "d": [
-      2026,
-      11,
-      26
-     ],
-     "u": "https://anilist.co/anime/213457",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213457-gN5p1GZjK3zi.jpg",
-     "g": [
-      "Drama",
-      "Psychological",
-      "Sci-Fi"
-     ],
-     "s": [
-      {
-       "n": "Netflix",
-       "u": "https://www.netflix.com/title/81991076"
-      }
-     ]
-    },
-    {
      "id": 178083,
      "t": "Tokyo Revengers: War of the Three Titans Arc",
      "f": "TV",
@@ -367,7 +367,7 @@
      "t": "A Returner's Magic Should be Special Season 2",
      "f": "TV",
      "st": "RELEASING",
-     "n": 0,
+     "n": 12,
      "d": [
       2026,
       10,
@@ -789,31 +789,6 @@
      ]
     },
     {
-     "id": 212503,
-     "t": "The Iceblade Sorcerer Shall Rule the World II",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 0,
-     "d": [
-      2026,
-      10,
-      9
-     ],
-     "u": "https://anilist.co/anime/212503",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212503-sXBpRZr96c4e.jpg",
-     "g": [
-      "Action",
-      "Adventure",
-      "Fantasy"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GDKHZEP21/the-iceblade-sorcerer-shall-rule-the-world"
-      }
-     ]
-    },
-    {
      "id": 211778,
      "t": "The World's Strongest Witch",
      "f": "TV",
@@ -835,6 +810,31 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00384009/the-worlds-strongest-witch"
+      }
+     ]
+    },
+    {
+     "id": 212503,
+     "t": "The Iceblade Sorcerer Shall Rule the World II",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 0,
+     "d": [
+      2026,
+      10,
+      9
+     ],
+     "u": "https://anilist.co/anime/212503",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212503-sXBpRZr96c4e.jpg",
+     "g": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GDKHZEP21/the-iceblade-sorcerer-shall-rule-the-world"
       }
      ]
     },
@@ -1632,26 +1632,6 @@
      "s": []
     },
     {
-     "id": 213052,
-     "t": "Dengeki Daisy",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      9
-     ],
-     "u": "https://anilist.co/anime/213052",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213052-RzCXgG576ilW.jpg",
-     "g": [
-      "Comedy",
-      "Drama",
-      "Romance"
-     ],
-     "s": []
-    },
-    {
      "id": 202503,
      "t": "Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru",
      "f": "ONA",
@@ -1672,6 +1652,26 @@
      "s": []
     },
     {
+     "id": 213052,
+     "t": "Dengeki Daisy",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      9
+     ],
+     "u": "https://anilist.co/anime/213052",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213052-RzCXgG576ilW.jpg",
+     "g": [
+      "Comedy",
+      "Drama",
+      "Romance"
+     ],
+     "s": []
+    },
+    {
      "id": 207782,
      "t": "Odebu Akujo ni Tensei Shitara, Naze ka Last Boss Ouji-sama ni Shuuchaku Sareteimasu",
      "f": "TV",
@@ -1687,26 +1687,6 @@
      "g": [
       "Fantasy",
       "Romance"
-     ],
-     "s": []
-    },
-    {
-     "id": 174427,
-     "t": "Zombie no Afureta Sekai de Ore dake ga Osowarenai",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      2
-     ],
-     "u": "https://anilist.co/anime/174427",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174427-ozv3bFtwB08m.jpg",
-     "g": [
-      "Action",
-      "Ecchi",
-      "Supernatural"
      ],
      "s": []
     },
@@ -1731,6 +1711,26 @@
      "s": []
     },
     {
+     "id": 174427,
+     "t": "Zombie no Afureta Sekai de Ore dake ga Osowarenai",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      2
+     ],
+     "u": "https://anilist.co/anime/174427",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174427-ozv3bFtwB08m.jpg",
+     "g": [
+      "Action",
+      "Ecchi",
+      "Supernatural"
+     ],
+     "s": []
+    },
+    {
      "id": 187303,
      "t": "Giant Ojosama",
      "f": "TV",
@@ -1739,10 +1739,10 @@
      "d": [
       2027,
       1,
-      0
+      12
      ],
      "u": "https://anilist.co/anime/187303",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187303-ZY8i5D8JA5cB.jpg",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx187303-WjiSJzIFrNff.jpg",
      "g": [
       "Action",
       "Comedy",
@@ -1751,21 +1751,22 @@
      "s": []
     },
     {
-     "id": 202282,
-     "t": "Disney Twisted-Wonderland: THE ANIMATION - Season 2: EPISODE of SAVANACLAW",
-     "f": "ONA",
+     "id": 197095,
+     "t": "Kaketa Tsuki no Mercedes",
+     "f": "TV",
      "st": "NOT_YET_RELEASED",
-     "n": 8,
+     "n": 0,
      "d": [
-      2026,
-      12,
-      23
+      2027,
+      1,
+      10
      ],
-     "u": "https://anilist.co/anime/202282",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202282-WOXxDA9Wwey5.jpg",
+     "u": "https://anilist.co/anime/197095",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197095-DkwWaBqiNTlY.jpg",
      "g": [
+      "Action",
       "Adventure",
-      "Fantasy"
+      "Drama"
      ],
      "s": []
     }

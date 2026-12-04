@@ -252,7 +252,7 @@
   }
  },
  "/manga/baki-gaiden-scarface-6": {
-  "vu": "2026-11-23",
+  "vu": "2026-12-04",
   "row": {
    "date": "2026-12-30",
    "editeur": "Meian",
@@ -1176,7 +1176,7 @@
   }
  },
  "/manga/ima-koi-now-i-m-in-love-2": {
-  "vu": "2026-11-26",
+  "vu": "2026-12-04",
   "row": {
    "date": "2027-01-06",
    "editeur": "Mangetsu",
@@ -1190,7 +1190,7 @@
   }
  },
  "/manga/inkya-gal-revolution-3": {
-  "vu": "2026-11-26",
+  "vu": "2026-12-04",
   "row": {
    "date": "2027-01-20",
    "editeur": "Mangetsu",
@@ -1204,7 +1204,7 @@
   }
  },
  "/manga/kids-on-the-slope-mangetsu-vol-4": {
-  "vu": "2026-11-26",
+  "vu": "2026-12-04",
   "row": {
    "date": "2027-01-20",
    "editeur": "Mangetsu",
@@ -1218,7 +1218,7 @@
   }
  },
  "/manga/deep-insanity-nirvana-02": {
-  "vu": "2026-11-26",
+  "vu": "2026-12-04",
   "row": {
    "date": "2027-02-03",
    "editeur": "Mangetsu",
@@ -1232,7 +1232,7 @@
   }
  },
  "/manga/shin-tokyo-6": {
-  "vu": "2026-11-26",
+  "vu": "2026-12-04",
   "row": {
    "date": "2027-02-03",
    "editeur": "Mangetsu",
@@ -1246,7 +1246,7 @@
   }
  },
  "/manga/me-et-roboco-4": {
-  "vu": "2026-11-26",
+  "vu": "2026-12-04",
   "row": {
    "date": "2027-02-17",
    "editeur": "Mangetsu",
@@ -1704,6 +1704,76 @@
    "isbn": "9791070250310",
    "prix": null,
    "source": "https://www.bdbase.fr/manga/the-shiunji-family-children-9",
+   "cover": ""
+  }
+ },
+ "/manga/bug-ego-2": {
+  "vu": "2026-12-04",
+  "row": {
+   "date": "2027-01-06",
+   "editeur": "Kazé",
+   "serie": "Bug Ego",
+   "tome": "2",
+   "titre": "",
+   "isbn": "9782820355980",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/bug-ego-2",
+   "cover": ""
+  }
+ },
+ "/manga/mad-otori-5": {
+  "vu": "2026-12-04",
+  "row": {
+   "date": "2027-02-17",
+   "editeur": "Kazé",
+   "serie": "Mad (Otori)",
+   "tome": "5",
+   "titre": "Mad 5",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/mad-otori-5",
+   "cover": ""
+  }
+ },
+ "/manga/chroniques-de-la-mariee-de-bretagne-7": {
+  "vu": "2026-12-04",
+  "row": {
+   "date": "2027-01-14",
+   "editeur": "Kurokawa",
+   "serie": "Chroniques de la mariée de Bretagne",
+   "tome": "7",
+   "titre": "",
+   "isbn": "9791042021276",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/chroniques-de-la-mariee-de-bretagne-7",
+   "cover": ""
+  }
+ },
+ "/manga/de-neige-et-d-encre-9": {
+  "vu": "2026-12-04",
+  "row": {
+   "date": "2027-01-06",
+   "editeur": "Panini Manga",
+   "serie": "De neige et d'encre",
+   "tome": "9",
+   "titre": "",
+   "isbn": "9791070250587",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/de-neige-et-d-encre-9",
+   "cover": ""
+  }
+ },
+ "/manga/the-ogre-s-bride-4": {
+  "vu": "2026-12-04",
+  "row": {
+   "date": "2027-01-06",
+   "editeur": "Panini Manga",
+   "serie": "The Ogre's bride",
+   "tome": "4",
+   "titre": "",
+   "isbn": "9791070250556",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/the-ogre-s-bride-4",
    "cover": ""
   }
  }
