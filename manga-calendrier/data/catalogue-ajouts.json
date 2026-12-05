@@ -1,4 +1,4 @@
-{"maj":"2026-12-04","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
+{"maj":"2026-12-05","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
 {"k":"the-new-gate","n":"The new gate","e":"Meian","t":"9","isbn":"9782385031190","y":0,"src":"bnf","statut":"ok"},
 {"k":"today-she-is-not-here","n":"Today, she is not here","e":"Meian","t":"5","isbn":"9782386585456","y":2026,"src":"bnf","statut":"ok"},
 {"k":"grand-blue","n":"Grand blue","e":"Meian","t":"24","isbn":"9782385036973","y":0,"src":"bnf","statut":"ok"},
@@ -2009,4 +2009,15 @@
 {"k":"le-destin-de-la-princesse-sirene","n":"Le destin de la princesse sirène","e":"Nobi Nobi !","t":"1","isbn":"9782384961498","y":0,"src":"cultura","motif":"trou","statut":"ok"},
 {"k":"tengu-hunter-brothers","n":"Tengu hunter brothers","e":"Michel Lafon","t":"1","isbn":"9782749954523","y":0,"src":"cultura","motif":"trou","statut":"ok"},
 {"k":"omega-du-palais-l","n":"L'omega du palais","e":"IDP","t":"3","isbn":"9782382768822","y":0,"src":"cultura","motif":"suite","statut":"ok"},
-{"k":"dragon-cameleon","n":"Dragon & Caméléon","e":"Mana Books","t":"8","isbn":"9791035509132","y":0,"src":"bdfugue","motif":"suite","statut":"ok"}]}
+{"k":"dragon-cameleon","n":"Dragon & Caméléon","e":"Mana Books","t":"8","isbn":"9791035509132","y":0,"src":"bdfugue","motif":"suite","statut":"ok"},
+{"k":"gokusen","n":"Gokusen","e":"Kazé","t":"1","isbn":"9782820318145","y":0,"src":"cultura","motif":"trou","statut":"ok"},
+{"k":"habitant-de-l-infini-l","n":"L'habitant de l'infini","e":"Casterman","t":"27","isbn":"9782203050648","y":0,"src":"cultura","motif":"trou","statut":"ok"},
+{"k":"good-morning-sunshine","n":"Good morning sunshine","e":"Taifu Comics","t":"2","isbn":"9782375066713","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"king-s-maker","n":"King's maker","e":"Taifu Comics","t":"3","isbn":"9782375066676","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"laisse-moi-te-detester","n":"Laisse-moi te détester","e":"Taifu Comics","t":"7","isbn":"9782375066744","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"murcielago","n":"Murciélago","e":"Ototo","t":"18","isbn":"9782377178483","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"nagahama-to-be-or-not-to-be","n":"Nagahama to be, or not to be","e":"Taifu Comics","t":"3","isbn":"9782375066652","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"ne-lache-pas-ma-main","n":"Ne lâche pas ma main","e":"Taifu Comics","t":"3","isbn":"9782375066768","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"now-that-we-draw","n":"Now that we draw","e":"Ototo","t":"4","isbn":"9782377178469","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"re-monster","n":"Re:monster","e":"Ototo","t":"12","isbn":"9782377178407","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"serenade-du-traitre-la","n":"La sérénade du traître","e":"Taifu Comics","t":"2","isbn":"9782375066409","y":0,"src":"cultura","motif":"suite","statut":"ok"}]}
