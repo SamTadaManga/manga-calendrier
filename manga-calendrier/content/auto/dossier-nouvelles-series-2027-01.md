@@ -1,12 +1,18 @@
 ---
 title: "Nouvelles séries manga de janvier 2027 : par où commencer"
 date: 2027-01-01
-description: "4 séries qui démarrent en janvier 2027 en France, avec éditeur, genres, auteur et résumé."
+description: "5 séries qui démarrent en janvier 2027 en France, avec éditeur, genres, auteur et résumé."
 auto: true
 draft: false
 ---
 
-4 nouvelles séries démarrent en France en janvier 2027. Pour chacune : l'éditeur, les genres et l'auteur quand on les connaît, et le résumé de l'éditeur. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/janvier-2027/).
+5 nouvelles séries démarrent en France en janvier 2027. Pour chacune : l'éditeur, les genres et l'auteur quand on les connaît, et le résumé de l'éditeur. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/janvier-2027/).
+
+## [Lady Kitty - J'ai été transformée en chat](/serie/lady-kitty-j-ai-ete-transformee-en-chat/)
+
+Tome 1 le mer. 6 janv. Akata
+
+> J’ignorais à quel point c’est agréable d’être dans les bras de quelqu’un…Riche héritière du vicomte Dilamine, Lady Mary voit son destin basculer le jour où Emilia, la fille de sa maléfique belle-mère…
 
 ## [Les Carnets de l'apothicaire - Les Mémoires de Shaolan](/serie/les-carnets-de-l-apothicaire-les-memoires-de-shaolan/)
 

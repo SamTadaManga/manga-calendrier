@@ -8,6 +8,10 @@ draft: false
 
 Des séries dont l'histoire est terminée au Japon, donc sans suite de scénario à attendre (l'édition française peut encore être en cours : vérifie la fiche de la série). Sélection renouvelée chaque mois, d'après les données publiques d'AniList. La suite complète est dans la [sélection des séries terminées](/series-terminees/).
 
+## [Le Jeu de la mort](/serie/le-jeu-de-la-mort/)
+
+Delcourt · comédie, drame, romance · Sora Mizuki · depuis 2017
+
 ## [Jujutsu Kaisen Modulo](/serie/jujutsu-kaisen-modulo/)
 
 Ki-oon · action, science-fiction, surnaturel · Gege Akutami et Yuuji Iwasaki · depuis 2025
@@ -27,7 +31,3 @@ Glénat · action, comédie · Yuuto  Suzuki · depuis 2020
 ## [Comment en finir avec son ex](/serie/comment-en-finir-avec-son-ex/)
 
 Akata · comédie, drame, psychologique · Kyou Yoneshiro · depuis 2020
-
-## [Remember Me](/serie/remember-me/)
-
-Akata · romance · Sonoo Michiru · depuis 2026

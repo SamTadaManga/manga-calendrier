@@ -3980,7 +3980,7 @@
    "i": null
   },
   "switch-girl-edition-double": {
-   "c": "2026-10-27",
+   "c": "2026-12-05",
    "a": [],
    "i": null
   },
@@ -32609,7 +32609,84 @@
    "c": "2026-12-04",
    "a": [],
    "i": null
+  },
+  "lady-kitty-j-ai-ete-transformee-en-chat": {
+   "c": "2026-12-05",
+   "a": [],
+   "i": null
+  },
+  "minami-nanami": {
+   "c": "2026-12-05",
+   "a": [],
+   "i": null
+  },
+  "the-dark-history-of-the-reincarnated-villainess": {
+   "c": "2026-12-05",
+   "a": [
+    {
+     "id": 174914,
+     "t": "The Dark History of the Reincarnated Villainess",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/174914",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GG5H5XQZQ/the-dark-history-of-the-reincarnated-villainess"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Akiharu Touka"
+    ],
+    "sc": [
+     "Akiharu Touka"
+    ],
+    "ar": [
+     "Akiharu Touka"
+    ],
+    "g": [
+     "Comedy",
+     "Fantasy",
+     "Romance"
+    ],
+    "st": "RELEASING",
+    "y": 2018,
+    "v": 2
+   }
+  },
+  "the-second-chance-of-the-villainess": {
+   "c": "2026-12-05",
+   "a": [],
+   "i": null
+  },
+  "tomozaki-kun-est-un-loser": {
+   "c": "2026-12-05",
+   "a": [],
+   "i": {
+    "au": [
+     "Eito Chida",
+     "Yuki Yaku",
+     "Alice Rundcrantz Leise"
+    ],
+    "sc": [
+     "Eito Chida"
+    ],
+    "ar": [
+     "Eito Chida"
+    ],
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "st": "FINISHED",
+    "y": 2017,
+    "v": 2
+   }
   }
  },
- "generatedAt": "2026-12-04T04:19:34.022Z"
+ "generatedAt": "2026-12-05T11:58:44.676Z"
 }

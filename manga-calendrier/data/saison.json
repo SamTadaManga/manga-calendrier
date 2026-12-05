@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T04:19:39.570Z",
+ "generatedAt": "2026-12-05T11:58:50.414Z",
  "seasons": [
   {
    "season": "FALL",
@@ -153,31 +153,6 @@
      "s": []
     },
     {
-     "id": 159042,
-     "t": "Reincarnated as a Sword Season 2",
-     "f": "ONA",
-     "st": "RELEASING",
-     "n": 12,
-     "d": [
-      2026,
-      10,
-      1
-     ],
-     "u": "https://anilist.co/anime/159042",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159042-GGFwlDskc5vR.png",
-     "g": [
-      "Action",
-      "Adventure",
-      "Fantasy"
-     ],
-     "s": [
-      {
-       "n": "Prime Video",
-       "u": "https://www.amazon.com/gp/video/detail/B0HLCHQS6T"
-      }
-     ]
-    },
-    {
      "id": 207329,
      "t": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
      "f": "TV",
@@ -199,6 +174,31 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00384016/"
+      }
+     ]
+    },
+    {
+     "id": 159042,
+     "t": "Reincarnated as a Sword Season 2",
+     "f": "ONA",
+     "st": "RELEASING",
+     "n": 12,
+     "d": [
+      2026,
+      10,
+      1
+     ],
+     "u": "https://anilist.co/anime/159042",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159042-GGFwlDskc5vR.png",
+     "g": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+     ],
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/gp/video/detail/B0HLCHQS6T"
       }
      ]
     },
@@ -231,7 +231,7 @@
      "id": 210482,
      "t": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
      "f": "ONA",
-     "st": "RELEASING",
+     "st": "FINISHED",
      "n": 11,
      "d": [
       2026,
@@ -251,26 +251,6 @@
        "u": "https://www.netflix.com/title/82116553"
       }
      ]
-    },
-    {
-     "id": 160275,
-     "t": "Made in Abyss: Mezameru Shinpi",
-     "f": "MOVIE",
-     "st": "FINISHED",
-     "n": 1,
-     "d": [
-      2026,
-      10,
-      23
-     ],
-     "u": "https://anilist.co/anime/160275",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx160275-cBOWJpcCGeMq.jpg",
-     "g": [
-      "Adventure",
-      "Drama",
-      "Fantasy"
-     ],
-     "s": []
     },
     {
      "id": 213457,
@@ -296,6 +276,26 @@
        "u": "https://www.netflix.com/title/81991076"
       }
      ]
+    },
+    {
+     "id": 160275,
+     "t": "Made in Abyss: Mezameru Shinpi",
+     "f": "MOVIE",
+     "st": "FINISHED",
+     "n": 1,
+     "d": [
+      2026,
+      10,
+      23
+     ],
+     "u": "https://anilist.co/anime/160275",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx160275-cBOWJpcCGeMq.jpg",
+     "g": [
+      "Adventure",
+      "Drama",
+      "Fantasy"
+     ],
+     "s": []
     },
     {
      "id": 143103,
@@ -1055,6 +1055,29 @@
      "s": []
     },
     {
+     "id": 171630,
+     "t": "THE ONE PIECE",
+     "f": "ONA",
+     "st": "NOT_YET_RELEASED",
+     "n": 7,
+     "d": [
+      2027,
+      2,
+      4
+     ],
+     "u": "https://anilist.co/anime/171630",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171630-JDUHqR6V2prg.jpg",
+     "g": [
+      "Adventure"
+     ],
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/81594317"
+      }
+     ]
+    },
+    {
      "id": 169579,
      "t": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru 2nd Season",
      "f": "TV",
@@ -1076,29 +1099,6 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GMEHME55K/the-worlds-finest-assassin-gets-reincarnated-in-another-world-as-an-aristocrat"
-      }
-     ]
-    },
-    {
-     "id": 171630,
-     "t": "THE ONE PIECE",
-     "f": "ONA",
-     "st": "NOT_YET_RELEASED",
-     "n": 7,
-     "d": [
-      2027,
-      2,
-      4
-     ],
-     "u": "https://anilist.co/anime/171630",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171630-JDUHqR6V2prg.jpg",
-     "g": [
-      "Adventure"
-     ],
-     "s": [
-      {
-       "n": "Netflix",
-       "u": "https://www.netflix.com/title/81594317"
       }
      ]
     },
@@ -1381,7 +1381,7 @@
     },
     {
      "id": 213360,
-     "t": "Akane-banashi 2nd Season",
+     "t": "Akane-banashi Season 2",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1573,26 +1573,6 @@
      "s": []
     },
     {
-     "id": 210199,
-     "t": "The Fable 2nd Season",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      10
-     ],
-     "u": "https://anilist.co/anime/210199",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210199-THddm86dG5PI.jpg",
-     "g": [
-      "Action",
-      "Comedy",
-      "Drama"
-     ],
-     "s": []
-    },
-    {
      "id": 213877,
      "t": "MURCIÉLAGO",
      "f": "TV",
@@ -1609,6 +1589,26 @@
       "Action",
       "Comedy",
       "Supernatural"
+     ],
+     "s": []
+    },
+    {
+     "id": 210199,
+     "t": "The Fable 2nd Season",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      10
+     ],
+     "u": "https://anilist.co/anime/210199",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210199-THddm86dG5PI.jpg",
+     "g": [
+      "Action",
+      "Comedy",
+      "Drama"
      ],
      "s": []
     },
