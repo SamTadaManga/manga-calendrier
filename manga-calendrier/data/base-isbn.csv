@@ -2330,7 +2330,7 @@
 9782372871198;Arte;arte;4;Komikku;Arte - Tome 4;2016-05-26;ludum;2016;Paru;7.90;ludum;isbn;;arte-tome-4;arte-tome-4-1016520;sur commande;bdfugue+bnf+ludum;
 9782372871808;Arte;arte;5;Komikku;Arte - Tome 5;2016-12-01;ludum;2016;Paru;7.90;ludum;isbn;44099633515;arte-tome-5;arte-tome-5-1016521;sur commande;bdfugue+bnf+cultura+ludum;
 9782372872409;Arte;arte;6;Komikku;Arte - Tome 6;2017-08-31;ludum;2017;Paru;7.90;ludum;isbn;;arte-tome-6;arte-tome-6-1016522;sur commande;bdfugue+bnf+ludum;
-9782372872843;Arte;arte;7;Komikku;Arte - Tome 7;2017-12-07;ludum;2017;Paru;7.90;ludum;isbn;;arte-tome-7;;rupture;bdfugue+bnf+ludum;
+9782372872843;Arte;arte;7;Komikku;Arte - Tome 7;2017-12-07;ludum;2017;Paru;7.90;ludum;isbn;;;;rupture;bnf+ludum;
 9782372873390;Arte;arte;8;Komikku;Arte - Tome 8;2018-09-27;ludum;2018;Paru;7.99;ludum;isbn;42314670452;arte-tome-8;arte-tome-8-1016524;sur commande;bdfugue+bnf+cultura+ludum;
 9782372873406;Arte;arte;9;Komikku;Arte - Tome 9;2020-01-30;ludum;2020;Paru;7.99;ludum;isbn;42314670453;arte-tome-9;arte-tome-9-1016525;sur commande;bdfugue+bnf+cultura+ludum;
 9782372874595;Arte;arte;10;Komikku;Arte - Tome 10;2020-08-27;ludum;;Paru;7.99;ludum;isbn;42314670488;arte-tome-10;arte-tome-10-1016526;sur commande;ajout-cultura+bdfugue+cultura+ludum;
@@ -3585,6 +3585,7 @@
 9791039145121;Beat & Motion;beat-motion;3;Panini Manga;Beat & Motion - Tome 3;2026-05-06;ludum;2026;Paru;8.29;ludum;isbn;43980221791;beat-motion-tome-3;beat-motion-tome-3-1012542;sur commande;bdfugue+bnf+cultura+ludum;
 9791039147347;Beat & Motion;beat-motion;4;Panini Manga;Beat & Motion - Tome 4;2026-07-01;ludum;2026;Paru;8.29;ludum;isbn;44128857845;beat-motion-tome-4;beat-motion-tome-4-1012543;sur commande;bdfugue+bnf+cultura+ludum;
 9791039149143;Beat & Motion;beat-motion;5;Panini Manga;Beat & Motion - Tome 5;2026-09-30;ludum;2026;Paru;8.29;ludum;isbn;44628941215;beat-motion-tome-5;beat-motion-tome-5-1012544;sur commande;bdfugue+bnf+cultura+ludum;
+9791070250150;Beat & Motion;beat-motion;6;Panini Manga;Beat & Motion - Tome 6;2026-11-18;ludum;2026;Paru;9.29;ludum;isbn;;;beat-motion-tome-6-1012545;sur commande;ajout-bnf+ludum;
 9782373490831;Beaucoup de moutons pour un loup glouton;beaucoup-de-moutons-pour-un-loup-glouton;1;Nobi Nobi !;;;;2017;;;;isbn;;;;;bnf;
 9782368770054;Beautiful man in material room;beautiful-man-in-material-room;6;IDP;;;;2013;;;;isbn;;beautiful-man-in-material-room;;;bdfugue+bnf;
 9782383166061;Beautiful place;beautiful-place;1;Noeve grafx;;;;2024;;;;isbn;;;;;bnf;
@@ -4026,7 +4027,7 @@
 9782505061854;Black Butler;black-butler;;Kana;;;;2014;;;;isbn;46021469058;;;;bnf+cultura;
 9782505007654;Black Butler;black-butler;1;Kana;Black Butler - Tome 1;2009-11-05;ludum;2009;Paru;3.00;ludum;serie;;black-butler-t-1;black-butler-tome-1-1007357;en stock;bdfugue+bnf+ludum;
 9782505119296;Black Butler;black-butler;1;Kana;;;;2022;;;;isbn;42314684833;black-butler-artbook-tome-1;;;bdfugue+bnf+cultura;
-9782505008293;Black Butler;black-butler;2;Kana;Black Butler - Tome 2;2010-03-18;ludum;2010;Paru;3.00;ludum;serie;;black-butler-t-2;;rupture;bdfugue+bnf+ludum;
+9782505008293;Black Butler;black-butler;2;Kana;Black Butler - Tome 2;2010-03-18;ludum;2010;Paru;3.00;ludum;serie;;;;rupture;bnf+ludum;
 9782505119302;Black Butler;black-butler;2;Kana;;;;2022;;;;isbn;46639547987;;;;bnf+cultura;
 9782505008309;Black Butler;black-butler;3;Kana;Black Butler - Tome 3;2010-03-18;ludum;2010;Paru;3.00;ludum;serie;;black-butler-t-3;black-butler-tome-3-1007358;sur commande;bdfugue+bnf+ludum;
 9782505118305;Black Butler;black-butler;3;Kana;;;;2022;;;;isbn;42314684815;black-butler-artbook-tome-3;;;bdfugue+bnf+cultura;
@@ -5158,7 +5159,7 @@
 9782849469163;Burning moon;burning-moon;3;Soleil;;;;2007;;;;isbn;;;;;bnf;
 9782849469880;Burning moon;burning-moon;4;Soleil;;;;2007;;;;serie;;;;;bnf;
 9782359109375;Burning tattoo;burning-tattoo;1;Ankama;;;;2016;;;;isbn;;;;;bnf;
-9791033500063;Burning tattoo;burning-tattoo;2;Ankama;;;;2016;;;;serie;47040279698;;;;bnf+cultura;
+9791033500063;Burning tattoo;burning-tattoo;2;Ankama;;;;2016;;;;isbn;47040279698;;;;bnf+cultura;
 9791033504368;Burning tattoo;burning-tattoo;3;Ankama;;;;2017;;;;isbn;46135925566;;;;bnf+cultura;
 9782366244786;Bus de nuit;bus-de-nuit;1;Cambourakis;;;;2020;;;;isbn;;bus-de-nuit;;;bdfugue+bnf;
 9782302006263;Bus for spring;bus-for-spring;1;Soleil;;;;2009;;;;isbn;;;;;bnf;
@@ -6212,7 +6213,7 @@
 9782351421925;Chocola et Vanilla;chocola-et-vanilla;3;Kurokawa;;;;2007;;;;isbn;;chocola-et-vanilla-t-3;;;bdfugue+bnf;
 9782351421932;Chocola et Vanilla;chocola-et-vanilla;4;Kurokawa;;;;2007;;;;isbn;42314663342;chocola-et-vanilla-t-4;;;bdfugue+bnf+cultura;
 9782351421949;Chocola et Vanilla;chocola-et-vanilla;5;Kurokawa;;;;2007;;;;isbn;42314663343;chocola-et-vanilla-t-5;;;bdfugue+bnf+cultura;
-9782351421956;Chocola et Vanilla;chocola-et-vanilla;6;Kurokawa;;;;2007;;;;isbn;42314663344;chocola-et-vanilla-t-6;;;bdfugue+bnf+cultura;
+9782351421956;Chocola et Vanilla;chocola-et-vanilla;6;Kurokawa;;;;2007;;;;isbn;42314663344;;;;bnf+cultura;
 9782351422823;Chocola et Vanilla;chocola-et-vanilla;7;Kurokawa;;;;2008;;;;isbn;42314663365;chocola-et-vanilla-t-7;;;bdfugue+bnf+cultura;
 9782351423219;Chocola et Vanilla;chocola-et-vanilla;8;Kurokawa;;;;2008;;;;isbn;;;;;bnf;
 9782351423431;Chocola et Vanilla;chocola-et-vanilla;8;Kurokawa;;;;2008;;;;serie;;;;;bnf;
@@ -6291,7 +6292,7 @@
 9782494400320;Chroniques de l'île de l'éphémère;chroniques-de-l-ile-de-l-ephemere;1;Nazca;;;;2023;;;;serie;;;;;bnf;
 9782382754115;Les chroniques de la guerre de Lodoss;chroniques-de-la-guerre-de-lodoss-les;1;Meian;;;;2022;;;;isbn;42314675707;les-chroniques-de-la-guerre-de-lodoss-la-couronne-du-serment-tome-1;;;bdfugue+bnf+cultura;
 9782382754139;Les chroniques de la guerre de Lodoss;chroniques-de-la-guerre-de-lodoss-les;3;Meian;;;;2024;;;;isbn;41036339466;les-chroniques-de-la-guerre-de-lodoss-la-couronne-du-serment-tome-3;;;bdfugue+bnf+cultura;
-9791042021276;Chroniques de la mariée de Bretagne;chroniques-de-la-mariee-de-bretagne;7;Kurokawa;;2027-01-14;calendrier;;annonce;;;aucune;46382685085;;;;calendrier+cultura;
+9791042021276;Chroniques de la mariée de Bretagne;chroniques-de-la-mariee-de-bretagne;7;Kurokawa;;2027-01-14;calendrier;;annonce;;;isbn;46382685085;;;;calendrier+cultura;
 9782940380732;Chroniques de Pékin;chroniques-de-pekin;1;Xiao Pan;;;;2008;;;;isbn;;;;;bnf;
 9782413010555;Les chroniques de Sillage;chroniques-de-sillage;;Delcourt;;;;2019;;;;isbn;41036342651;chroniques-de-sillage-integrale-tomes-1-a-6;;;bdfugue+bnf+cultura;
 9782756005218;Les chroniques de Sillage;chroniques-de-sillage;;Delcourt;;;;2006;;;;isbn;;;;;bnf;
@@ -6905,6 +6906,7 @@
 9782811699895;Comment tuer la vilaine;comment-tuer-la-vilaine;4;Pika;Comment tuer la vilaine - Tome 4;2025-11-13;ludum;2025;Paru;14.95;ludum;isbn;42258904587;comment-tuer-la-vilaine-tome-4;comment-tuer-la-vilaine-tome-4-1016883;sur commande;bdfugue+bnf+cultura+ludum;
 9782811699901;Comment tuer la vilaine;comment-tuer-la-vilaine;5;Pika;Comment tuer la vilaine - Tome 5;2026-03-04;ludum;2026;Paru;14.95;ludum;isbn;43918967338;comment-tuer-la-vilaine-tome-5;comment-tuer-la-vilaine-tome-5-1016884;sur commande;bdfugue+bnf+cultura+ludum;
 9782811699970;Comment tuer la vilaine;comment-tuer-la-vilaine;6;Pika;Comment tuer la vilaine - Tome 6;2026-07-08;ludum;2026;Paru;14.95;ludum;isbn;45146033503;comment-tuer-la-vilaine-tome-6;comment-tuer-la-vilaine-tome-6-1016885;sur commande;bdfugue+bnf+cultura+ludum;
+9791043307164;Comment tuer la vilaine;comment-tuer-la-vilaine;7;Pika;Comment tuer la vilaine - Tome 7;2026-11-04;ludum;2026;Paru;14.95;ludum;serie;;;comment-tuer-la-vilaine-tome-7-1016886;sur commande;ajout-bnf+ludum;
 9782382763834;La complainte du poisson rouge;complainte-du-poisson-rouge-la;1;IDP;;;;2023;;;;isbn;;la-complainte-du-poisson-rouge;;;bdfugue+bnf;
 9782847899436;Complément affectif;complement-affectif;1;Akata;;;;2005;;;;isbn;;;;;bnf;
 9782756001562;Complément affectif;complement-affectif;2;Akata;;;;2006;;;;isbn;;;;;bnf;
@@ -7020,7 +7022,7 @@
 9782373492644;Le comte de Monte Cristo;comte-de-monte-cristo-le;1;Kurokawa;;;;2018;;;;isbn;43085678735;le-comte-de-monte-cristo-148406;;;bdfugue+bnf+cultura;
 9782353255863;Le comte des pirates;comte-des-pirates;;Clair de lune;;;;2014;;;;isbn;;;;;bnf;
 9782382761397;La concession d'un oméga brisé;concession-d-un-omega-brise-la;1;IDP;;;;2022;;;;isbn;42314675861;la-concession-d-un-omega-brise;;;bdfugue+bnf+cultura;
-9782353482436;La concierge du grand magasin;concierge-du-grand-magasin-la;1;Lézard noir;;;;2022;;;;isbn;;;;;bnf;
+9782353482436;La concierge du grand magasin;concierge-du-grand-magasin-la;1;Lézard noir;;;;2022;;;;isbn;;la-concierge-du-grand-magasin;;;bdfugue+bnf;
 9782382126394;La concubine rebelle;concubine-rebelle-la;1;Akata;;;;2024;;;;isbn;42314675315;la-concubine-rebelle-chroniques-du-pays-radieux-tome-1;;;bdfugue+bnf+cultura;
 9782382126400;La concubine rebelle;concubine-rebelle-la;2;Akata;;;;2024;;;;isbn;;la-concubine-rebelle-chroniques-du-pays-radieux-tome-2;;;bdfugue+bnf;
 9782355923272;Conductor;conductor;1;Ki-oon;;;;2011;;;;isbn;47040272127;;;;bnf+cultura;
@@ -7300,6 +7302,7 @@
 9782759509935;Crash !;crash;14;Tonkam;;;;2013;;;;isbn;;;;;bnf;
 9782756055145;Crash !;crash;15;Tonkam;;;;2014;;;;isbn;;;;;bnf;
 9782756063850;Crash !;crash;16;Tonkam;;;;;;;;isbn;43276411460;;;;ajout-cultura+cultura;date: aucune
+9782382816219;Crayon shinchan;crayon-shinchan;6;Mangetsu;Crayon Shinchan - Tome 6 - Collection Kôten;2026-11-18;ludum;2026;Paru;14.95;ludum;aucune;;;crayon-shinchan-tome-6-collection-koten-1016602;sur commande;ajout-bnf+ludum;
 9782351807897;Crazy affair;crazy-affair;1;Taifu Comics;;;;2014;;;;isbn;;;;;bnf;
 9791032713341;Crazy food truck;crazy-food-truck;1;Ki-oon;;;;2023;;;;isbn;;crazy-food-truck-tome-1;;;bdfugue+bnf;
 9791032713501;Crazy food truck;crazy-food-truck;2;Ki-oon;;;;2023;;;;isbn;42314707029;crazy-food-truck-tome-2;;;bdfugue+bnf+cultura;
@@ -8272,6 +8275,7 @@
 9782382816639;Deep 3;deep-3;11;Mangetsu;Deep 3 - Tome 11;2026-03-18;ludum;2026;Paru;7.95;ludum;isbn;43414497892;deep-3-tome-11;deep-3-tome-11-1018810;sur commande;bdfugue+bnf+cultura+ludum;
 9782382819630;Deep 3;deep-3;12;Mangetsu;Deep 3 - Tome 12;2026-08-19;ludum;2026;Paru;7.95;ludum;isbn;44566742016;deep-3-tome-12;deep-3-tome-12-1018813;sur commande;bdfugue+bnf+cultura+ludum;
 9782382818541;Deep 3;deep-3;13;Mangetsu;Deep 3 - Tome 13;2027-02-03;ludum;;A paraître;7.95;ludum;isbn;46265036548;;deep-3-tome-13-1018815;précommande;ajout-ludum+cultura+ludum;
+9782382817476;Deep insanity;deep-insanity;1;Mangetsu;Deep Insanity NIRVANA - Tome 1;0000-00-00;ludum;2026;Paru;7.95;ludum;aucune;;;deep-insanity-nirvana-tome-1-1011006;sur commande;ajout-bnf+ludum;
 9782377770045;Deep scar;deep-scar;1;H2T;;;;2018;;;;isbn;;;;;bnf;
 9782377770267;Deep scar;deep-scar;2;H2T;;;;2019;;;;isbn;;;;;bnf;
 9782377772407;Deep scar;deep-scar;3;H2T;;;;2020;;;;isbn;;;;;bnf;
@@ -8553,7 +8557,7 @@
 9791043312564;Destiny Unchain Online;destiny-unchain-online;5;Pika;Destiny Unchain Online - Tome 5;2027-01-06;calendrier;;annonce;7.20;ludum;isbn;46425485091;;destiny-unchain-online-tome-5-1015850;précommande;ajout-ludum+calendrier+cultura+ludum;
 9791043312588;Destiny Unchain Online;destiny-unchain-online;6;Pika;Destiny Unchain Online - Tome 6;2027-03-03;ludum;;A paraître;7.20;ludum;serie;;;destiny-unchain-online-tome-6-1015851;précommande;ajout-ludum+ludum;
 9791043312601;Destiny Unchain Online;destiny-unchain-online;7;Pika;Destiny Unchain Online - Tome 7;2027-05-05;ludum;;A paraître;7.20;ludum;serie;;;destiny-unchain-online-tome-7-1015852;précommande;ajout-ludum+ludum;
-9782871291282;Détective Conan;detective-conan;1;Kana;Détective Conan - Tome 1;1997-04-03;ludum;1997;Paru;3.00;ludum;isbn;;detective-conan-t-1-9782871291282;;rupture;bdfugue+bnf+ludum;
+9782871291282;Détective Conan;detective-conan;1;Kana;Détective Conan - Tome 1;1997-04-03;ludum;1997;Paru;3.00;ludum;isbn;;;;rupture;bnf+ludum;
 9782871291329;Détective Conan;detective-conan;2;Kana;;;;1997;;;;isbn;;;;;bnf;
 9782871293842;Détective Conan;detective-conan;2;Kana;Détective Conan - Tome 2;2004-11-17;ludum;1997;Paru;3.00;ludum;serie;;detective-conan-t-2-9782871293842;detective-conan-tome-2-1001044;sur commande;bdfugue+bnf+ludum;
 9782871291398;Détective Conan;detective-conan;3;Kana;;;;1997;;;;isbn;;;;;bnf;
@@ -9618,7 +9622,7 @@
 9782353483686;Le dragon sous le croissant de lune;dragon-sous-le-croissant-de-lune-le;2;Lézard noir;;;;;;;;isbn;42314664233;le-dragon-sous-le-croissant-de-lune-tome-2;;;ajout-cultura+bdfugue+cultura;date: aucune
 9782353483778;Le dragon sous le croissant de lune;dragon-sous-le-croissant-de-lune-le;3;Lézard noir;;;;2024;;;;isbn;42314664239;le-dragon-sous-le-croissant-de-lune-tome-3;;;bdfugue+bnf+cultura;
 9782353483860;Le dragon sous le croissant de lune;dragon-sous-le-croissant-de-lune-le;4;Lézard noir;;;;;;;;isbn;42314664245;le-dragon-sous-le-croissant-de-lune-tome-4;;;ajout-cultura+bdfugue+cultura;date: aucune
-9782353484010;Le dragon sous le croissant de lune;dragon-sous-le-croissant-de-lune-le;5;Lézard noir;;;;;;;;isbn;42314664257;le-dragon-sous-le-croissant-de-lune-tome-5;;;ajout-cultura+bdfugue+cultura;date: aucune
+9782353484010;Le dragon sous le croissant de lune;dragon-sous-le-croissant-de-lune-le;5;Lézard noir;;;;;;;;isbn;42314664257;;;;ajout-cultura+cultura;date: aucune
 9782353484089;Le dragon sous le croissant de lune;dragon-sous-le-croissant-de-lune-le;6;Lézard noir;;;;2025;;;;isbn;42314664263;le-dragon-sous-le-croissant-de-lune-tome-6;;;bdfugue+bnf+cultura;
 9782353484188;Le dragon sous le croissant de lune;dragon-sous-le-croissant-de-lune-le;7;Lézard noir;;;;2025;;;;isbn;41465271403;le-dragon-sous-le-croissant-de-lune-vol-7;;;bdfugue+bnf+cultura;
 9782302001954;Vengeance;drain;1;Soleil;;;;2008;;;;isbn;;;;;bnf;
@@ -10077,7 +10081,8 @@
 9782344046593;Elio le fugitif;elio-le-fugitif;4;Glénat;;;;2021;;;;isbn;42314662396;elio-le-fugitif-tome-4;;;bdfugue+bnf+cultura;
 9782344050026;Elio le fugitif;elio-le-fugitif;5;Glénat;;;;2022;;;;isbn;42314662537;elio-le-fugitif-tome-5;;;bdfugue+bnf+cultura;
 9782380713688;Élisabeth Ire;elisabeth-ire;1;Kurokawa;;;;2022;;;;isbn;42314674831;elisabeth-ire-l-ambition-d-une-reine;;;bdfugue+bnf+cultura;
-9782811688226;Elle et moi dans l'open space;elle-et-moi-dans-l-open-space;2;Pika;Elle et moi dans l'open space - Tome 2;2027-02-17;calendrier;;annonce;7.20;ludum;aucune;;;elle-et-moi-dans-l-open-space-tome-2-1017027;précommande;calendrier+ludum;
+9782811688219;Elle et moi dans l'open space;elle-et-moi-dans-l-open-space;1;Pika;Elle et moi dans l'open space - Tome 1;2026-11-18;ludum;2026;Paru;7.20;ludum;isbn;;;elle-et-moi-dans-l-open-space-tome-1-1017026;sur commande;ajout-bnf+ludum;
+9782811688226;Elle et moi dans l'open space;elle-et-moi-dans-l-open-space;2;Pika;Elle et moi dans l'open space - Tome 2;2027-02-17;calendrier;;annonce;7.20;ludum;aucune;;;elle-et-moi-dans-l-open-space-tome-2-1017027;précommande;ajout-ludum+calendrier+ludum;
 9782811657789;Elle et son chat;elle-et-son-chat;1;Pika;;;;2021;;;;isbn;45575175933;elle-et-son-chat;;;bdfugue+bnf+cultura;
 9782302102712;Elle n'est rien qu'à moi;elle-n-est-rien-qu-a-moi;1;Soleil;;;;2024;;;;isbn;42314659897;elle-n-est-rien-qu-a-moi-tome-1;;;bdfugue+bnf+cultura;
 9782302102729;Elle n'est rien qu'à moi;elle-n-est-rien-qu-a-moi;2;Soleil;;;;2024;;;;isbn;43067611264;elle-n-est-rien-qu-a-moi-tome-2;;;bdfugue+bnf+cultura;
@@ -11469,6 +11474,8 @@
 9782379508295;Finding Camellia;finding-camellia;1;Vega-Dupuis;;;;2025;;;;isbn;42314674360;finding-camellia-tome-1;;;bdfugue+bnf+cultura;
 9782379508301;Finding Camellia;finding-camellia;2;Vega-Dupuis;;;;2025;;;;isbn;42314674361;finding-camellia-tome-2;;;bdfugue+bnf+cultura;
 9782379508318;Finding Camellia;finding-camellia;3;Vega-Dupuis;;;;2025;;;;isbn;42910462268;finding-camellia-tome-3;;;bdfugue+bnf+cultura;
+9782385313456;Fire !;fire;1;Akata;Fire ! - Tome 1;2026-10-21;ludum;2026;Paru;21.90;ludum;aucune;;;fire-tome-1-1011524;sur commande;ajout-bnf+ludum;
+9782385313463;Fire !;fire;2;Akata;Fire ! - Tome 2;2027-04-21;ludum;;A paraître;16.99;ludum;aucune;;;fire-tome-2-1011525;précommande;ajout-ludum+ludum;
 9782845806238;Catch a fire;fire-fire-fire;14;Tonkam;;;;2005;;;;isbn;;;;;bnf;
 9782372873482;Firefly;firefly;1;Komikku;;;;2018;;;;isbn;;;;;bnf;
 9782372873499;Firefly;firefly;2;Komikku;;;;2018;;;;isbn;;;;;bnf;
@@ -12872,7 +12879,7 @@
 9782811691882;Gokurakugai;gokurakugai;3;Pika;;;;2024;;;;isbn;42314697406;gokurakugai-tome-3;;;bdfugue+bnf+cultura;
 9782811694036;Gokurakugai;gokurakugai;4;Pika;;;;2025;;;;isbn;42314697460;gokurakugai-tome-4;;;bdfugue+bnf+cultura;
 9791043311567;Gokurakugai;gokurakugai;6;Pika;;;;2026;;;;isbn;45107423094;gokurakugai-tome-6;;;bdfugue+bnf+cultura;
-9782820318145;Gokusen;gokusen;1;Kazé;;;;;;;;serie;47040278136;;;;ajout-cultura+cultura;date: aucune
+9782820318145;Gokusen;gokusen;1;Kazé;;;;;;;;isbn;47040278136;;;;ajout-cultura+cultura;date: aucune
 9782820318152;Gokusen;gokusen;2;Kazé;;;;;;;;isbn;46299347361;;;;ajout-cultura+cultura;date: aucune
 9782820318169;Gokusen;gokusen;3;Kazé;;;;2014;;;;isbn;;;;;bnf;
 9782820318701;Gokusen;gokusen;4;Kazé;;;;2014;;;;isbn;;;;;bnf;
@@ -12968,7 +12975,7 @@
 9782369742685;Good morning, little Briar-Rose;good-morning-little-briar-rose;5;Akata;;;;2018;;;;isbn;;good-morning-little-briar-rose-tome-5;;;bdfugue+bnf;
 9782369742692;Good morning, little Briar-Rose;good-morning-little-briar-rose;6;Akata;;;;2018;;;;isbn;41036332868;good-morning-little-briar-rose-tome-6-06;;;bdfugue+bnf+cultura;
 9782375064856;Good morning sunshine;good-morning-sunshine;1;Taifu Comics;;;;2025;;;;isbn;41982553184;good-morning-sunshine-tome-1;;;bdfugue+bnf+cultura;
-9782375066713;Good morning sunshine;good-morning-sunshine;2;Taifu Comics;;;;;;;;serie;47040273221;;;;ajout-cultura+cultura;date: aucune
+9782375066713;Good morning sunshine;good-morning-sunshine;2;Taifu Comics;;;;;;;;isbn;47040273221;;;;ajout-cultura+cultura;date: aucune
 9782375062357;Goodbye irony dress;goodbye-irony-dress;1;Taifu Comics;;;;2020;;;;isbn;;;;;bnf;
 9782372874939;Goodbye my rose garden;goodbye-my-rose-garden;1;Komikku;;;;2020;;;;isbn;45929856857;goodbye-my-rose-garden-tome-1;;;bdfugue+bnf+cultura;
 9782375063606;Goodbye, nameless violin;goodbye-nameless-violin;1;Taifu Comics;;;;2023;;;;isbn;;goodbye-nameless-violin;;;bdfugue+bnf;
@@ -13490,7 +13497,7 @@
 9782203028852;L'habitant de l'infini;habitant-de-l-infini-l;24;Casterman;;;;2010;;;;isbn;46411682326;;;;bnf+cultura;
 9782203034365;L'habitant de l'infini;habitant-de-l-infini-l;25;Casterman;;;;2010;;;;isbn;;;;;bnf;
 9782203043169;L'habitant de l'infini;habitant-de-l-infini-l;26;Casterman;;;;2011;;;;isbn;;;;;bnf;
-9782203050648;L'habitant de l'infini;habitant-de-l-infini-l;27;Casterman;;;;;;;;aucune;47040270351;;;;ajout-cultura+cultura;date: aucune
+9782203050648;L'habitant de l'infini;habitant-de-l-infini-l;27;Casterman;;;;;;;;isbn;47040270351;;;;ajout-cultura+cultura;date: aucune
 9782203062085;L'habitant de l'infini;habitant-de-l-infini-l;29;Casterman;;;;2013;;;;isbn;;;;;bnf;
 9782203062092;L'habitant de l'infini;habitant-de-l-infini-l;30;Casterman;;;;2014;;;;isbn;;;;;bnf;
 9782382768112;Les habitudes d'un solitaire;habitudes-d-un-solitaire-les;1;Meian;;;;2026;;;;isbn;43890686190;les-habitudes-d-un-solitaire;;;bdfugue+bnf+cultura;
@@ -15561,7 +15568,7 @@
 9782820303158;Initial D;initial-d;17;Crunchyroll;Initial D - Tome 17;2012-03-21;ludum;;Paru;7.05;ludum;isbn;;;;rupture;ajout-ludum+ludum;
 9782820303950;Initial D;initial-d;18;Crunchyroll;Initial D - Tome 18;2012-06-20;ludum;;Paru;7.05;ludum;isbn;;;;rupture;ajout-cultura+ludum;
 9782820304797;Initial D;initial-d;19;Crunchyroll;Initial D - Tome 19;2012-09-12;ludum;;Paru;7.05;ludum;isbn;41857300826;initial-d-t-19;initial-d-tome-19-1001891;sur commande;ajout-cultura+bdfugue+cultura+ludum;
-9782820305572;Initial D;initial-d;20;Crunchyroll;Initial D - Tome 20;2012-12-19;ludum;;Paru;7.05;ludum;isbn;41857300827;initial-d-t-20;;rupture;ajout-cultura+bdfugue+cultura+ludum;
+9782820305572;Initial D;initial-d;20;Crunchyroll;Initial D - Tome 20;2012-12-19;ludum;;Paru;7.05;ludum;isbn;41857300827;;;rupture;ajout-cultura+cultura+ludum;
 9782820305923;Initial D;initial-d;21;Crunchyroll;Initial D - Tome 21;2013-02-13;ludum;;Paru;7.05;ludum;isbn;;;;rupture;ajout-ludum+ludum;
 9782820306852;Initial D;initial-d;22;Crunchyroll;Initial D - Tome 22;2013-05-22;ludum;;Paru;7.05;ludum;isbn;;;;rupture;ajout-ludum+ludum;
 9782820307439;Initial D;initial-d;23;Crunchyroll;Initial D - Tome 23;2013-10-23;ludum;;Paru;7.05;ludum;isbn;;;;rupture;ajout-ludum+ludum;
@@ -16800,9 +16807,9 @@
 9782355921384;La mélodie du vent;kamisama;;Ki-oon;;;;2010;;;;isbn;;;;;bnf;
 9782915513271;La mélodie du vent;kamisama;;Ki-oon;;;;2006;;;;isbn;;;;;bnf;
 9782915513523;La mélodie du vent;kamisama;;Ki-oon;;;;2007;;;;isbn;;;;;bnf;
-9782355927614;La mélodie du vent;kamisama;1;Ki-oon;;;;2014;;;;isbn;;;;;bnf;
-9782355927720;La mélodie du vent;kamisama;2;Ki-oon;;;;2015;;;;isbn;;;;;bnf;
-9782355928079;La mélodie du vent;kamisama;3;Ki-oon;;;;2015;;;;isbn;;;;;bnf;
+9782355927614;La mélodie du vent;kamisama;1;Ki-oon;Kamisama - Tome 1;2014-11-27;ludum;2014;Paru;9.95;ludum;isbn;;;;rupture;bnf+ludum;serie: bnf=La mélodie du vent ludum=Kamisama → retiré du catalogue
+9782355927720;La mélodie du vent;kamisama;2;Ki-oon;Kamisama - Tome 2;2015-01-22;ludum;2015;Paru;9.95;ludum;isbn;;;;rupture;bnf+ludum;serie: bnf=La mélodie du vent ludum=Kamisama → retiré du catalogue
+9782355928079;La mélodie du vent;kamisama;3;Ki-oon;Kamisama - Tome 3;2015-05-21;ludum;2015;Paru;9.95;ludum;isbn;;;;rupture;bnf+ludum;serie: bnf=La mélodie du vent ludum=Kamisama → retiré du catalogue
 9782505019213;Kamisama dolls;kamisama-dolls;1;Kana;;;;2013;;;;isbn;47006401479;;;;bnf+cultura;
 9782505019220;Kamisama dolls;kamisama-dolls;2;Kana;;;;2013;;;;isbn;;;;;bnf;
 9782505019237;Kamisama dolls;kamisama-dolls;3;Kana;;;;2013;;;;isbn;;;;;bnf;
@@ -17234,6 +17241,7 @@
 9791039130721;Kid Venom;kid-venom;1;Panini Manga;;;;2025;;;;isbn;45911239604;kid-venom-origines;;;bdfugue+bnf+cultura;
 9782820306746;Kids on the slope;kids-on-the-slope;1;Kazé;;;;2013;;;;isbn;;;;;bnf;
 9782820306753;Kids on the slope;kids-on-the-slope;2;Kazé;;;;2013;;;;isbn;;;;;bnf;
+9782382815236;Kids on the slope;kids-on-the-slope;3;Kazé;Kids on the Slope - Tome 3;2026-11-04;ludum;2026;Paru;8.20;ludum;serie;;;kids-on-the-slope-tome-3-1016342;sur commande;ajout-bnf+ludum;
 9782820307392;Kids on the slope;kids-on-the-slope;3;Kazé;;;;2013;;;;isbn;;;;;bnf;
 9782382817155;Kids on the slope;kids-on-the-slope;4;Mangetsu;Kids on the slope Vol. 4;2027-01-20;calendrier;;annonce;8.20;ludum;isbn;46122910601;;kids-on-the-slope-tome-4-1016343;précommande;calendrier+cultura+ludum;
 9782820307743;Kids on the slope;kids-on-the-slope;4;Kazé;;;;2013;;;;isbn;;;;;bnf;
@@ -17429,7 +17437,7 @@
 9791032700815;King's game spiral;king-s-game-spiral;4;Ki-oon;;;;2017;;;;isbn;42314706551;king-s-game-spiral-tome-4;;;bdfugue+bnf+cultura;
 9782375064382;King's maker;king-s-maker;1;Taifu Comics;;;;2024;;;;isbn;42314671968;king-s-maker-tome-1;;;bdfugue+bnf+cultura;
 9782375064962;King's maker;king-s-maker;2;Taifu Comics;;;;2026;;;;isbn;42404856122;kings-maker-tome-2;;;bdfugue+bnf+cultura;
-9782375066676;King's maker;king-s-maker;3;Taifu Comics;;;;;;;;serie;47040273219;;;;ajout-cultura+cultura;date: aucune
+9782375066676;King's maker;king-s-maker;3;Taifu Comics;;;;;;;;isbn;47040273219;;;;ajout-cultura+cultura;date: aucune
 9782368778050;Kingdom;kingdom;1;Meian;Kingdom - Tome 1;2018-09-15;ludum;2018;Paru;6.95;ludum;isbn;42314667645;kingdom-tome-1;kingdom-tome-1-1002046;sur commande;bdfugue+bnf+cultura+ludum;
 9782368778067;Kingdom;kingdom;2;Meian;Kingdom - Tome 2;2018-09-15;ludum;2018;Paru;6.95;ludum;isbn;42314667646;kingdom-tome-2;kingdom-tome-2-1002048;sur commande;bdfugue+bnf+cultura+ludum;
 9782368778074;Kingdom;kingdom;3;Meian;Kingdom - Tome 3;2018-10-02;ludum;2018;Paru;6.95;ludum;isbn;;kingdom-tome-3;kingdom-tome-3-1002047;sur commande;bdfugue+bnf+ludum;
@@ -18170,7 +18178,7 @@
 9782353256372;Lady detective;lady-detective;5;Clair de lune;;;;2014;;;;isbn;;;;;bnf;
 9782353256389;Lady detective;lady-detective;6;Clair de lune;;;;2014;;;;isbn;;;;;bnf;
 9782302083660;Lady Diana;lady-diana;1;Soleil;;;;2023;;;;isbn;;portrait-de-femme-lady-diana;;;bdfugue+bnf;
-9782385694357;Lady Kitty - J'ai été transformée en chat;lady-kitty-j-ai-ete-transformee-en-chat;1;Akata;;2027-01-06;calendrier;;annonce;;;aucune;;;;;calendrier;
+9782385694357;Lady Kitty - J'ai été transformée en chat;lady-kitty-j-ai-ete-transformee-en-chat;1;Akata;;2027-01-06;calendrier;;annonce;;;isbn;46970360906;;;;calendrier+cultura;
 9782302037649;Treize colonies;lady-liberty;1;Soleil;;;;2014;;;;isbn;;lady-liberty-tome-1-le-secret-du-roy;;;bdfugue+bnf;
 9782302047617;Treize colonies;lady-liberty;2;Soleil;;;;2016;;;;isbn;42314658789;lady-liberty-t02-treize-colonies;;;bdfugue+bnf+cultura;
 9782302063679;Treize colonies;lady-liberty;3;Soleil;;;;2017;;;;isbn;42314658994;lady-liberty-tome-3;;;bdfugue+bnf+cultura;
@@ -18204,7 +18212,7 @@
 9782375064122;Laisse-moi te détester;laisse-moi-te-detester;4;Taifu Comics;;;;2025;;;;isbn;42314671948;laisse-moi-te-detester-tome-4;;;bdfugue+bnf+cultura;
 9782375065594;Laisse-moi te détester;laisse-moi-te-detester;5;Taifu Comics;;;;;;;;isbn;42275581267;laisse-moi-te-detester-tome-5;;;ajout-cultura+bdfugue+cultura;date: aucune
 9782375066027;Laisse-moi te détester;laisse-moi-te-detester;6;Taifu Comics;;;;;;;;isbn;44195346167;laisse-moi-te-detester-tome-6;;;ajout-cultura+bdfugue+cultura;date: aucune
-9782375066744;Laisse-moi te détester;laisse-moi-te-detester;7;Taifu Comics;;;;;;;;serie;47040273224;;;;ajout-cultura+cultura;date: aucune
+9782375066744;Laisse-moi te détester;laisse-moi-te-detester;7;Taifu Comics;;;;;;;;isbn;47040273224;;;;ajout-cultura+cultura;date: aucune
 9782302018815;Laissée pour comte;laissee-pour-comte;1;Soleil;;;;2011;;;;isbn;;;;;bnf;
 9782302020337;Laissée pour comte;laissee-pour-comte;2;Soleil;;;;2012;;;;isbn;;;;;bnf;
 9782302022874;Laissée pour comte;laissee-pour-comte;3;Soleil;;;;2012;;;;isbn;43918966573;;;;bnf+cultura;
@@ -19871,7 +19879,7 @@
 9782368521052;Magi;magi;21;Kurokawa;Magi - The Labyrinth of Magic - Tome 21;2015-12-10;ludum;2015;Paru;7.30;ludum;isbn;;magi-tome-21;magi-the-labyrinth-of-magic-tome-21-1015526;sur commande;bdfugue+bnf+ludum;
 9782368522523;Magi;magi;22;Kurokawa;Magi - The Labyrinth of Magic - Tome 22;2016-04-14;ludum;2016;Paru;7.30;ludum;isbn;42314667112;magi-tome-22;magi-the-labyrinth-of-magic-tome-22-1015529;sur commande;bdfugue+bnf+cultura+ludum;
 9782368522530;Magi;magi;23;Kurokawa;Magi - The Labyrinth of Magic - Tome 23;2016-08-25;ludum;2016;Paru;7.30;ludum;isbn;;magi-tome-23;magi-the-labyrinth-of-magic-tome-23-1015527;sur commande;bdfugue+bnf+ludum;
-9782368522547;Magi;magi;24;Kurokawa;Magi - The Labyrinth of Magic - Tome 24;2016-12-08;ludum;2016;Paru;7.30;ludum;isbn;;;magi-the-labyrinth-of-magic-tome-24-1015528;sur commande;bnf+ludum;
+9782368522547;Magi;magi;24;Kurokawa;Magi - The Labyrinth of Magic - Tome 24;2016-12-08;ludum;2016;Paru;7.30;ludum;isbn;;magi-tome-24;magi-the-labyrinth-of-magic-tome-24-1015528;sur commande;bdfugue+bnf+ludum;
 9782368524596;Magi;magi;25;Kurokawa;Magi - The Labyrinth of Magic - Tome 25;2017-04-13;ludum;2017;Paru;7.30;ludum;isbn;42314667153;magi-tome-25;magi-the-labyrinth-of-magic-tome-25-1015530;sur commande;bdfugue+bnf+cultura+ludum;
 9782368524602;Magi;magi;26;Kurokawa;Magi - The Labyrinth of Magic - Tome 26;2017-08-24;ludum;2017;Paru;6.80;ludum;isbn;42314667154;magi-tome-26;magi-the-labyrinth-of-magic-tome-26-1015531;sur commande;bdfugue+bnf+cultura+ludum;
 9782368524619;Magi;magi;27;Kurokawa;Magi - The Labyrinth of Magic - Tome 27;2017-12-07;ludum;2017;Paru;7.30;ludum;isbn;42314667155;magi-tome-27;magi-the-labyrinth-of-magic-tome-27-1015532;sur commande;bdfugue+bnf+cultura+ludum;
@@ -21090,6 +21098,7 @@
 9782302000650;La métamorphose;metamorphose-la;2;Soleil;;;;2008;;;;aucune;46403234814;;;;bnf+cultura;
 9782302024649;La métamorphose;metamorphose-la;2;Soleil;;;;2013;;;;isbn;;;;;bnf;
 9782302018631;La métamorphose;metamorphose-la;11;Soleil;;;;2011;;;;isbn;42314658305;marlysa-t-11;;;bdfugue+bnf+cultura;
+9791035509712;Metaphor;metaphor;2;Mana Books;Metaphor: ReFantazio - Tome 2;2026-10-01;ludum;2026;Paru;7.95;ludum;aucune;;;metaphor-refantazio-tome-2-1014221;sur commande;ajout-bnf+ludum;
 9791035509705;Metaphor;metaphor-refantazio;1;Mana Books;Metaphor: ReFantazio - Tome 1;2026-07-02;ludum;2026;Paru;7.95;ludum;isbn;45205263055;metaphor-refantazio-tome-1;metaphor-refantazio-tome-1-1014220;sur commande;bdfugue+bnf+cultura+ludum;
 9791042022099;Meteoria;meteoria;1;Kurokawa;Meteoria - Tome 1;2026-04-09;ludum;2026;Paru;7.95;ludum;isbn;44079003438;meteoria-tome-1;meteoria-tome-1-1016419;sur commande;bdfugue+bnf+cultura+ludum;
 9791042022105;Meteoria;meteoria;2;Kurokawa;Meteoria - Tome 2;2026-07-02;ludum;2026;Paru;7.95;ludum;isbn;45205263443;meteoria-tome-2;meteoria-tome-2-1016418;sur commande;bdfugue+bnf+cultura+ludum;
@@ -21218,7 +21227,7 @@
 9782810207800;Mimosa, Momo & moi;mimosa-momo-et-moi;1;Rue de Sèvres;;;;2025;;;;isbn;42314695680;mimosa-momo-et-moi;;;bdfugue+bnf+cultura;
 9782368771501;Mimura & Katagiri;mimura-et-katagiri;151;IDP;;;;2014;;;;isbn;;mimura-katagiri;;;bdfugue+bnf;
 9782845382886;Min Min Mint;min-min-mint;1;Panini;;;;2004;;;;isbn;;;;;bnf;
-9782413083849;Minami Nanami;minami-nanami;1;Delcourt;Minami Nanami - Tome 1;2027-02-04;calendrier;;annonce;8.50;ludum;aucune;;;minami-nanami-tome-1-1019528;précommande;calendrier+ludum;
+9782413083849;Minami Nanami;minami-nanami;1;Delcourt;Minami Nanami - Tome 1;2027-02-04;calendrier;;annonce;8.50;ludum;isbn;46273604883;;minami-nanami-tome-1-1019528;précommande;calendrier+cultura+ludum;
 9782379507472;Minato's Coin Laundry;minato-s-coin-laundry;1;Vega-Dupuis;;;;2025;;;;isbn;46122909707;minato-s-coin-laundry-tome-1;;;bdfugue+bnf+cultura;
 9782379507489;Minato's Coin Laundry;minato-s-coin-laundry;2;Vega-Dupuis;;;;2025;;;;isbn;42314674343;minato-s-coin-laundry-tome-2;;;bdfugue+bnf+cultura;
 9782379507496;Minato's Coin Laundry;minato-s-coin-laundry;3;Vega-Dupuis;;;;2025;;;;isbn;42314674344;minato-s-coin-laundry-tome-3;;;bdfugue+bnf+cultura;
@@ -21234,6 +21243,7 @@
 9782384966103;Minecraft, le manga officiel;minecraft-le-manga-officiel;8;Nobi Nobi !;Minecraft : Voyage au bout du monde - Tome 8;2026-04-01;ludum;2026;Paru;7.20;ludum;isbn;43157442169;minecraft-voyage-au-bout-du-monde-tome-8;minecraft-voyage-au-bout-du-monde-tome-8-1006954;sur commande;bdfugue+bnf+cultura+ludum;
 9782384967292;Minecraft, le manga officiel;minecraft-le-manga-officiel;9;Nobi Nobi !;Minecraft : Voyage au bout du monde - Tome 9;2026-06-03;ludum;2026;Paru;7.20;ludum;isbn;43736799330;minecraft-le-manga-officiel-voyage-au-bout-du-monde-tome-9;minecraft-voyage-au-bout-du-monde-tome-9-1006956;sur commande;bdfugue+bnf+cultura+ludum;
 9782384967353;Minecraft, le manga officiel;minecraft-le-manga-officiel;10;Nobi Nobi !;Minecraft : Voyage au bout du monde - Tome 10;2026-08-26;ludum;2026;Paru;7.20;ludum;isbn;44302067868;minecraft-voyage-au-bout-du-monde-tome-10;minecraft-voyage-au-bout-du-monde-tome-10-1006957;en stock;bdfugue+bnf+cultura+ludum;
+9782384967643;Minecraft, le manga officiel;minecraft-le-manga-officiel;11;Nobi Nobi !;Minecraft : Voyage au bout du monde - Tome 11;2026-11-18;ludum;2026;Paru;7.20;ludum;aucune;;;minecraft-voyage-au-bout-du-monde-tome-11-1008153;en stock;ajout-bnf+ludum;
 9782384968497;Minecraft, le manga officiel;minecraft-le-manga-officiel;11;Nobi Nobi !;;;;2026;;;;isbn;46081900915;minecraft-le-manga-officiel-voyage-au-bout-du-monde-tome-11-collector;;;ajout-bnf+bdfugue+cultura;
 9782723442121;Mint Na Bokura;mint-na-bokura;1;Glénat;;;;2003;;;;isbn;;;;;bnf;
 9782723442220;Mint Na Bokura;mint-na-bokura;2;Glénat;;;;2003;;;;isbn;;;;;bnf;
@@ -21398,7 +21408,7 @@
 9782413028383;Mix;mix;12;Delcourt;;;;2020;;;;isbn;;;;;bnf;
 9782413028703;Mix;mix;13;Delcourt;;;;2021;;;;isbn;41036343282;mix-tome-13;;;bdfugue+bnf+cultura;
 9782413028710;Mix;mix;14;Delcourt;;;;2022;;;;isbn;43598780607;mix-tome-14;;;bdfugue+bnf+cultura;
-9782413028727;Mix;mix;15;Delcourt;;;;2022;;;;isbn;41036343284;mix-tome-15;;;bdfugue+bnf+cultura;
+9782413028727;Mix;mix;15;Delcourt;;;;2022;;;;isbn;41036343284;;;;bnf+cultura;
 9782413028734;Mix;mix;16;Delcourt;;;;2023;;;;isbn;;;;;bnf;
 9782413076261;Mix;mix;17;Delcourt;;;;2023;;;;isbn;;;;;bnf;
 9782413078654;Mix;mix;18;Delcourt;;;;2025;;;;isbn;;;;;bnf;
@@ -22122,7 +22132,7 @@
 9782377176083;Murciélago;murcielago;15;Ototo;;;;;;;;isbn;45494616048;murcielago-tome-15;;;ajout-cultura+bdfugue+cultura;date: aucune
 9782377176311;Murciélago;murcielago;16;Ototo;;;;;;;;isbn;45494616049;murcielago-tome-16;;;ajout-cultura+bdfugue+cultura;date: aucune
 9782377176472;Murciélago;murcielago;17;Ototo;;;;;;;;serie;;murcielago-tome-17;;;ajout-bdfugue+bdfugue;date: aucune
-9782377178483;Murciélago;murcielago;18;Ototo;;;;;;;;serie;47040273370;;;;ajout-cultura+cultura;date: aucune
+9782377178483;Murciélago;murcielago;18;Ototo;;;;;;;;isbn;47040273370;;;;ajout-cultura+cultura;date: aucune
 9782372870283;Murder incarnation;murder-incarnation;1;Komikku;;;;2015;;;;isbn;;;;;bnf;
 9782372870290;Murder incarnation;murder-incarnation;2;Komikku;;;;2015;;;;isbn;46183401807;;;;bnf+cultura;
 9782351801611;Murder princess;murder-princess;1;Taifu Comics;;;;2007;;;;isbn;;;;;bnf;
@@ -22205,7 +22215,7 @@
 9782382765968;My beautiful boy;my-beautiful-boy;5;IDP;;;;2026;;;;isbn;44256992408;my-beautiful-boy-tome-5;;;bdfugue+bnf+cultura;
 9782375065006;My beloved strange man;my-beloved-strange-man;1;Taifu Comics;;;;2025;;;;isbn;42314672978;my-beloved-strange-man;;;bdfugue+bnf+cultura;
 9782351808917;My bodyguard;my-bodyguard;1;Taifu Comics;;;;2015;;;;isbn;46985221473;;;;bnf+cultura;
-9791032707791;My broken Mariko;my-broken-mariko;1;Ki-oon;My Broken Mariko;2021-01-28;ludum;2021;Paru;9.95;ludum;isbn;46430559151;;;rupture;bnf+cultura+ludum;
+9791032707791;My broken Mariko;my-broken-mariko;1;Ki-oon;My Broken Mariko;2021-01-28;ludum;2021;Paru;9.95;ludum;isbn;46430559151;;my-broken-mariko-1002547;sur commande;bnf+cultura+ludum;
 9782811633080;My brother;my-brother;1;Pika;;;;2017;;;;isbn;;;;;bnf;
 9782811634346;My brother;my-brother;2;Pika;;;;2017;;;;isbn;;;;;bnf;
 9782413040569;My capricorn friend;my-capricorn-friend;1;Tonkam;;;;2021;;;;isbn;42314680754;my-capricorn-friend;;;bdfugue+bnf+cultura;
@@ -22551,7 +22561,7 @@
 9782845380639;"""Nadesico""";nadesico;4;Panini;;;;2001;;;;isbn;;;;;bnf;
 9782375063996;Nagahama to be, or not to be;nagahama-to-be-or-not-to-be;;Taifu Comics;;;;2024;;;;isbn;42314671938;nagahama-to-be-or-not-to-be-tome-1;;;bdfugue+bnf+cultura;
 9782375066096;Nagahama to be, or not to be;nagahama-to-be-or-not-to-be;2;Taifu Comics;;;;2026;;;;isbn;44455025939;nagahama-to-be-or-not-to-be-tome-2;;;bdfugue+bnf+cultura;
-9782375066652;Nagahama to be, or not to be;nagahama-to-be-or-not-to-be;3;Taifu Comics;;;;;;;;serie;47040273218;;;;ajout-cultura+cultura;date: aucune
+9782375066652;Nagahama to be, or not to be;nagahama-to-be-or-not-to-be;3;Taifu Comics;;;;;;;;isbn;47040273218;;;;ajout-cultura+cultura;date: aucune
 9782809409796;Nagatacho strawberry;nagatacho-strawberry;1;Panini Manga;;;;2009;;;;isbn;;;;;bnf;
 9782809410051;Nagatacho strawberry;nagatacho-strawberry;2;Panini Manga;;;;2009;;;;isbn;;;;;bnf;
 9782809411287;Nagatacho strawberry;nagatacho-strawberry;3;Panini Manga;;;;2010;;;;isbn;;;;;bnf;
@@ -22811,9 +22821,9 @@
 9782382880739;Navillera;navillera;4;Kbooks;;;;2023;;;;isbn;41593480175;navillera-like-a-butterfly-tome-4;;;bdfugue+bnf+cultura;
 9782382880746;Navillera;navillera;5;Kbooks;;;;2024;;;;isbn;47040274609;;;;bnf+cultura;
 9782382883037;Navillera;navillera;6;Kbooks;;;;2025;;;;isbn;41887404997;navillera-tome-6;;;bdfugue+bnf+cultura;
-9782375065860;Ne lâche pas ma main;ne-lache-pas-ma-main;1;Taifu Comics;;;;;;;;serie;;ne-lache-pas-ma-main-tome-1;;;ajout-bdfugue+bdfugue;date: aucune
+9782375065860;Ne lâche pas ma main;ne-lache-pas-ma-main;1;Taifu Comics;;;;;;;;isbn;43945748769;ne-lache-pas-ma-main-tome-1;;;ajout-bdfugue+bdfugue+cultura;date: aucune
 9782375065907;Ne lâche pas ma main;ne-lache-pas-ma-main;2;Taifu Comics;;;;2026;;;;isbn;44937192854;ne-lache-pas-ma-main-tome-2;;;bdfugue+bnf+cultura;
-9782375066768;Ne lâche pas ma main;ne-lache-pas-ma-main;3;Taifu Comics;;;;;;;;serie;47040273226;;;;ajout-cultura+cultura;date: aucune
+9782375066768;Ne lâche pas ma main;ne-lache-pas-ma-main;3;Taifu Comics;;;;;;;;isbn;47040273226;;;;ajout-cultura+cultura;date: aucune
 9782375061152;Ne me quitte pas;ne-me-quitte-pas;1;Taifu Comics;;;;2018;;;;isbn;42314671791;ne-me-quitte-pas;;;bdfugue+bnf+cultura;
 9782302025431;Ne me repousse pas !;ne-me-repousse-pas;1;Soleil;;;;2013;;;;isbn;46639543953;;;;bnf+cultura;
 9782302031159;Ne me repousse pas !;ne-me-repousse-pas;2;Soleil;;;;2013;;;;isbn;;;;;bnf;
@@ -23494,6 +23504,7 @@
 9782811686482;Noragami;noragami;26;Pika;;;;2024;;;;isbn;42314697286;noragami-tome-26;;;bdfugue+bnf+cultura;
 9782811688165;Noragami;noragami;27;Pika;;;;2024;;;;isbn;42314697347;noragami-tome-27;;;bdfugue+bnf+cultura;
 9782811694906;Noragami;noragami;27;Pika;;;;2024;;;;serie;;;;;bnf;
+9791041120376;Nori;nori;;IMHO;Nori, le chat chanceux;2026-12-02;ludum;2026;Paru;9.95;ludum;serie;;;nori-le-chat-chanceux-1013021;en stock;ajout-bnf+ludum;
 9782364810228;Nori;nori;1;IMHO;;;;2020;;;;isbn;;;;;bnf;
 9782356610003;Confrontations;north-shaolin-school;1;Ohayo;;;;2008;;;;isbn;;;;;bnf;
 9782356610010;Confrontations;north-shaolin-school;2;Ohayo;;;;2008;;;;isbn;;;;;bnf;
@@ -23684,7 +23695,7 @@
 9782377177943;Now that we draw;now-that-we-draw;1;Ototo;;;;2026;;;;isbn;44873278654;now-that-we-draw-tome-1;;;bdfugue+bnf+cultura;
 9782377177950;Now that we draw;now-that-we-draw;2;Ototo;;;;2026;;;;isbn;45082644612;now-that-we-draw-tome-2;;;bdfugue+bnf+cultura;
 9782377178032;Now that we draw;now-that-we-draw;3;Ototo;;;;2026;;;;isbn;45185231031;now-that-we-draw-tome-3;;;bdfugue+bnf+cultura;
-9782377178469;Now that we draw;now-that-we-draw;4;Ototo;;;;;;;;serie;47040273369;;;;ajout-cultura+cultura;date: aucune
+9782377178469;Now that we draw;now-that-we-draw;4;Ototo;;;;;;;;isbn;47040273369;;;;ajout-cultura+cultura;date: aucune
 9782811681326;Nude Model;nude-model;1;Pika;;;;2023;;;;isbn;42314697184;nude-model;;;bdfugue+bnf+cultura;
 9782820352019;Nue's Exorcist;nue-s-exorcist;1;Crunchyroll;Nue's Exorcist - Tome 1;2025-02-26;ludum;2025;Paru;7.29;ludum;isbn;42314699339;nue-s-exorcist-tome-1;nue-s-exorcist-tome-1-1013610;sur commande;bdfugue+bnf+cultura+ludum;
 9782820352026;Nue's Exorcist;nue-s-exorcist;2;Crunchyroll;Nue's Exorcist - Tome 2;2025-02-26;ludum;2025;Paru;7.29;ludum;isbn;42314699340;nue-s-exorcist-tome-2;nue-s-exorcist-tome-2-1013611;sur commande;bdfugue+bnf+cultura+ludum;
@@ -23986,7 +23997,7 @@
 9782849650127;One;one;1;Asuka;;;;2004;;;;isbn;;;;;bnf;
 9782849650172;One;one;2;Asuka;;;;2005;;;;isbn;;;;;bnf;
 9782849650394;One;one;3;Asuka;;;;2005;;;;isbn;;;;;bnf;
-9782849659847;One;one;3;Asuka;;;;2010;;;;isbn;;;;;bnf;
+9782849659847;One;one;3;Asuka;Viewfinder - Tome 3;2010-11-25;ludum;2010;Paru;7.99;ludum;isbn;46886481259;;;rupture;bnf+cultura+ludum;serie: bnf=One ludum=Viewfinder → retiré du catalogue
 9791041559473;One day;one-day;1;Debyle;;;;2024;;;;serie;;;;;bnf;
 9782811683160;One operation Joker;one-operation-joker;1;Pika;;;;2024;;;;isbn;42314697214;one-operation-joker-tome-1;;;bdfugue+bnf+cultura;
 9782811697921;One operation Joker;one-operation-joker;2;Pika;;;;2025;;;;isbn;42314697528;one-operation-joker-tome-2;;;bdfugue+bnf+cultura;
@@ -24177,7 +24188,7 @@
 9782723453295;Orion;orion;4;Glénat;;;;2007;;;;isbn;;;;;bnf;
 9782203396111;L'orme du Caucase;orme-du-caucase-l;1;Casterman;;;;2004;;;;isbn;44566740691;;;;bnf+cultura;
 9782353481729;Orochi;orochi;1;Lézard noir;;;;2020;;;;isbn;41036326900;orochi-tome-1;;;bdfugue+bnf+cultura;
-9782353481736;Orochi;orochi;2;Lézard noir;;;;2020;;;;isbn;;;;;bnf;
+9782353481736;Orochi;orochi;2;Lézard noir;;;;2020;;;;isbn;;orochi-tome-2;;;bdfugue+bnf;
 9782353481743;Orochi;orochi;3;Lézard noir;;;;2021;;;;isbn;41036326902;orochi-tome-3;;;bdfugue+bnf+cultura;
 9782353481750;Orochi;orochi;4;Lézard noir;;;;2022;;;;isbn;41036326903;orochi-tome-4;;;bdfugue+bnf+cultura;
 9782375061435;Orpheus of midnight;orpheus-of-midnight;1;Taifu Comics;;;;2019;;;;isbn;42314671806;orpheus-of-midnight;;;bdfugue+bnf+cultura;
@@ -24230,6 +24241,7 @@
 9782505088837;Otaku otaku;otaku-otaku;10;Kana;Otaku Otaku - Tome 10;2021-11-11;ludum;2021;Paru;8.10;ludum;isbn;41036348808;otaku-otaku-tome-10;otaku-otaku-tome-10-1002664;sur commande;bdfugue+bnf+cultura+ludum;
 9782505114857;Otaku otaku;otaku-otaku;11;Kana;Otaku Otaku - Tome 11;2022-06-10;ludum;2022;Paru;8.10;ludum;isbn;42314684700;otaku-otaku-tome-11;otaku-otaku-tome-11-1002665;sur commande;bdfugue+bnf+cultura+ludum;
 9782756015330;Otakuland;otakuland;1;Delcourt;;;;2012;;;;isbn;42910466688;;;;bnf+cultura;
+9782344077337;Othello;othello;;Pika;;;;2026;;;;serie;;;;;ajout-bnf;
 9782373499254;Othello;othello;1;Pika;;;;2023;;;;isbn;45235178246;;;;bnf+cultura;
 9782845998650;Othello;othello;1;Pika;;;;2008;;;;serie;;;;;bnf;
 9782845998988;Othello;othello;2;Pika;;;;2008;;;;isbn;;;;;bnf;
@@ -24912,7 +24924,7 @@
 9791035500979;P3;persona-3;1;Mana Books;;;;2019;;;;isbn;42314707788;persona-3-tome-1;;;bdfugue+bnf+cultura;
 9791035501068;P3;persona-3;2;Mana Books;;;;2019;;;;isbn;42314707792;persona-3-tome-2;;;bdfugue+bnf+cultura;
 9791035501167;P3;persona-3;3;Mana Books;;;;2019;;;;isbn;41036393641;;;;bnf+cultura;
-9791035501709;P3;persona-3;3;Mana Books;;;;2020;;;;isbn;;;;;bnf;
+9791035501709;P3;persona-3;3;Mana Books;Persona 5 - Tome 3;2020-05-28;ludum;2020;Paru;7.95;ludum;isbn;42314707810;persona-5-tome-3;persona-5-tome-3-1016326;sur commande;bdfugue+bnf+cultura+ludum;serie: bnf=P3 ludum=Persona 5 → retiré du catalogue
 9791035501235;P3;persona-3;4;Mana Books;;;;2019;;;;isbn;41036393643;persona-3-tome-4;;;bdfugue+bnf+cultura;
 9791035501327;P3;persona-3;5;Mana Books;;;;2019;;;;isbn;;persona-3-tome-5;;;bdfugue+bnf;
 9791035501440;P3;persona-3;6;Mana Books;;;;2019;;;;isbn;41036393655;persona-3-tome-6;;;bdfugue+bnf+cultura;
@@ -26685,6 +26697,7 @@
 9782344041321;Ranma ½ - Édition originale;ranma-edition-originale;20;Glénat;Ranma ½ - Tome 20 - Édition originale;2021-06-02;ludum;2021;Paru;10.95;ludum;isbn;43085677017;ranma-1-2-edition-originale-tome-20;ranma-tome-20-edition-originale-1002894;sur commande;bdfugue+bnf+cultura+ludum;serie: bnf=Ranma 1/2 ludum=Ranma ½ → édition Ranma ½ - Édition originale
 9782353482221;Ranpo gekiga;ranpo-gekiga;1;Lézard noir;;;;2021;;;;isbn;41671398247;anthologie-ranpo-edogawa-vol-1;;;bdfugue+bnf+cultura;
 9782820355751;Rappa;rappa;1;Crunchyroll;Rappa : Furyô Ninjas - Tome 1;2026-09-23;ludum;;Paru;7.29;ludum;isbn;44927633851;rappa-furyo-ninjas-tome-1;rappa-furyo-ninjas-tome-1-1013690;sur commande;ajout-bnf+bdfugue+cultura+ludum;
+9782820355997;Rappa;rappa;2;Crunchyroll;Rappa : Furyô Ninjas - Tome 2;2026-11-12;ludum;2026;Paru;7.29;ludum;isbn;;;rappa-furyo-ninjas-tome-2-1013691;sur commande;ajout-bnf+ludum;
 9782820304766;Rappa - Furyo Ninjas;rappa-furyo-ninjas;3;Kazé;Rappa : Furyô Ninjas - Tome 3;2027-01-13;calendrier;;annonce;7.29;ludum;isbn;46129078035;;rappa-furyo-ninjas-tome-3-1013692;précommande;calendrier+cultura+ludum;
 9782377172863;Rascal does not dream of bunny girl senpai;rascal-does-not-dream-of-bunny-girl-senpai;1;Ototo;;;;2020;;;;isbn;45205259783;rascal-does-not-dream-of-bunny-girl-senpai-tome-1;;;bdfugue+bnf+cultura;
 9782377173075;Rascal does not dream of bunny girl senpai;rascal-does-not-dream-of-bunny-girl-senpai;2;Ototo;;;;2020;;;;isbn;;;;;bnf;
@@ -26770,7 +26783,7 @@
 9782377175857;Re:monster;re-monster;9;Ototo;;;;2025;;;;isbn;42314673502;re-monster-tome-9;;;bdfugue+bnf+cultura;
 9782377176021;Re:monster;re-monster;10;Ototo;;;;2025;;;;isbn;42314673511;re-monster-tome-10;;;bdfugue+bnf+cultura;
 9782377178025;Re:monster;re-monster;11;Ototo;;;;;;;;isbn;46596873878;re-monster-tome-11;;;ajout-cultura+bdfugue+cultura;date: aucune
-9782377178407;Re:monster;re-monster;12;Ototo;;;;;;;;serie;47040273368;;;;ajout-cultura+cultura;date: aucune
+9782377178407;Re:monster;re-monster;12;Ototo;;;;;;;;isbn;47040273368;;;;ajout-cultura+cultura;date: aucune
 9782818944868;Re-teen;re-teen;1;Bamboo;;;;2018;;;;isbn;;;;;bnf;
 9782818945230;Re-teen;re-teen;2;Bamboo;;;;2018;;;;isbn;;;;;bnf;
 9782818946879;Re-teen;re-teen;3;Bamboo;;;;2018;;;;isbn;47040277996;;;;bnf+cultura;
@@ -29080,7 +29093,7 @@
 9782915517972;Seraphim;seraphim;1;Imho;;;;2013;;;;isbn;;;;;bnf;
 9782382760765;La sérénade du corbeau;serenade-du-corbeau;1;IDP;;;;2021;;;;isbn;46273604217;la-serenade-du-corbeau;;;bdfugue+bnf+cultura;
 9782375066300;La sérénade du traître;serenade-du-traitre-la;1;Taifu Comics;;;;2026;;;;isbn;45146032298;la-serenade-du-traitre-tome-1;;;bdfugue+bnf+cultura;
-9782375066409;La sérénade du traître;serenade-du-traitre-la;2;Taifu Comics;;;;;;;;aucune;47040273215;;;;ajout-cultura+cultura;date: aucune
+9782375066409;La sérénade du traître;serenade-du-traitre-la;2;Taifu Comics;;;;;;;;isbn;47040273215;;;;ajout-cultura+cultura;date: aucune
 9782505124672;Sérénade pour une pluie de larmes;serenade-pour-une-pluie-de-larmes;1;Kana;Sérénade pour une pluie de larmes - Tome 1;2025-09-05;ludum;2025;Paru;8.10;ludum;isbn;46318574138;serenade-pour-une-pluie-de-larmes-tome-1;serenade-pour-une-pluie-de-larmes-tome-1-1017896;sur commande;bdfugue+bnf+cultura+ludum;
 9782505124689;Sérénade pour une pluie de larmes;serenade-pour-une-pluie-de-larmes;2;Kana;Sérénade pour une pluie de larmes - Tome 2;2025-10-10;ludum;2025;Paru;8.10;ludum;isbn;42910465502;serenade-pour-une-pluie-de-larmes-tome-2;serenade-pour-une-pluie-de-larmes-tome-2-1017897;sur commande;bdfugue+bnf+cultura+ludum;
 9782505124696;Sérénade pour une pluie de larmes;serenade-pour-une-pluie-de-larmes;3;Kana;Sérénade pour une pluie de larmes - Tome 3;2025-12-12;ludum;2025;Paru;8.10;ludum;isbn;43383390759;serenade-pour-une-pluie-de-larmes-tome-3;serenade-pour-une-pluie-de-larmes-tome-3-1017898;sur commande;bdfugue+bnf+cultura+ludum;
@@ -29186,7 +29199,7 @@
 9782494102071;Seule la mort attend la Vilaine;seule-la-mort-attend-la-vilaine;3;Kotoon;Seule la mort attend la Vilaine - Tome 3;2023-09-21;ludum;2024;Paru;14.95;ludum;isbn;41036345740;seule-la-mort-attend-la-vilaine-tome-3;seule-la-mort-attend-la-vilaine-tome-3-1014645;sur commande;bdfugue+bnf+cultura+ludum;
 9782494102460;Seule la mort attend la Vilaine;seule-la-mort-attend-la-vilaine;4;Kotoon;Seule la mort attend la Vilaine - Tome 4;2024-01-18;ludum;2025;Paru;14.95;ludum;isbn;42314682708;seule-la-mort-attend-la-vilaine-tome-4;seule-la-mort-attend-la-vilaine-tome-4-1014646;sur commande;bdfugue+bnf+cultura+ludum;
 9782494102477;Seule la mort attend la Vilaine;seule-la-mort-attend-la-vilaine;5;Kotoon;Seule la mort attend la Vilaine - Tome 5;2024-07-11;ludum;2024;Paru;14.95;ludum;isbn;42314682709;seule-la-mort-attend-la-vilaine-tome-5;;rupture;bdfugue+bnf+cultura+ludum;
-9782494102491;Seule la mort attend la Vilaine;seule-la-mort-attend-la-vilaine;6;Kotoon;Seule la mort attend la Vilaine - Tome 6;2024-12-05;ludum;2024;Paru;14.95;ludum;isbn;42108636676;seule-la-mort-attend-la-vilaine-tome-6;seule-la-mort-attend-la-vilaine-tome-6-1014648;sur commande;bdfugue+bnf+cultura+ludum;
+9782494102491;Seule la mort attend la Vilaine;seule-la-mort-attend-la-vilaine;6;Kotoon;Seule la mort attend la Vilaine - Tome 6;2024-12-05;ludum;2024;Paru;14.95;ludum;isbn;42108636676;seule-la-mort-attend-la-vilaine-tome-6;;rupture;bdfugue+bnf+cultura+ludum;
 9782494102712;Seule la mort attend la Vilaine;seule-la-mort-attend-la-vilaine;7;Kotoon;Seule la mort attend la Vilaine - Tome 7;2025-06-19;ludum;2025;Paru;14.95;ludum;isbn;41067125238;seule-la-mort-attend-la-vilaine-tome-7;seule-la-mort-attend-la-vilaine-tome-7-1014650;sur commande;bdfugue+bnf+cultura+ludum;
 9782494102934;Seule la mort attend la Vilaine;seule-la-mort-attend-la-vilaine;8;Kotoon;Seule la mort attend la Vilaine - Tome 8;2026-02-19;ludum;2026;Paru;14.95;ludum;isbn;42910465253;seule-la-mort-attend-la-vilaine-tome-8;seule-la-mort-attend-la-vilaine-tome-8-1014652;sur commande;bdfugue+bnf+cultura+ludum;
 9782756061023;Seven;seven;1;Tonkam;;;;2014;;;;isbn;;;;;bnf;
@@ -30104,6 +30117,24 @@
 9782203194793;Sky wars;sky-wars;6;Casterman;;;;2020;;;;isbn;47040270447;sky-wars-tome-6;;;bdfugue+bnf+cultura;
 9782203194809;Sky wars;sky-wars;7;Casterman;;;;2021;;;;isbn;42314653271;sky-wars-tome-7;;;bdfugue+bnf+cultura;
 9782203194816;Sky wars;sky-wars;8;Casterman;;;;2021;;;;isbn;45965134272;sky-wars-tome-8;;;bdfugue+bnf+cultura;
+9782505124160;Slam Dunk - Deluxe;slam-dunk-deluxe;1;KANA;Slam Dunk - Tome 1 - Deluxe;2024-01-19;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505124177;Slam Dunk - Deluxe;slam-dunk-deluxe;2;KANA;Slam Dunk - Tome 2 - Deluxe;2024-03-15;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505124184;Slam Dunk - Deluxe;slam-dunk-deluxe;3;KANA;Slam Dunk - Tome 3 - Deluxe;2024-05-17;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505124191;Slam Dunk - Deluxe;slam-dunk-deluxe;4;KANA;Slam Dunk - Tome 4 - Deluxe;2024-07-12;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505124207;Slam Dunk - Deluxe;slam-dunk-deluxe;5;KANA;Slam Dunk - Tome 5 - Deluxe;2024-09-20;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505124214;Slam Dunk - Deluxe;slam-dunk-deluxe;6;KANA;Slam Dunk - Tome 6 - Deluxe;2024-11-22;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505133124;Slam Dunk - Deluxe;slam-dunk-deluxe;7;KANA;Slam Dunk - Tome 7 - Deluxe;2025-02-14;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505133131;Slam Dunk - Deluxe;slam-dunk-deluxe;8;KANA;Slam Dunk - Tome 8 - Deluxe;2025-03-28;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505133148;Slam Dunk - Deluxe;slam-dunk-deluxe;9;KANA;Slam Dunk - Tome 9 - Deluxe;2025-05-23;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505133155;Slam Dunk - Deluxe;slam-dunk-deluxe;10;KANA;Slam Dunk - Tome 10 - Deluxe;2025-07-04;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505133162;Slam Dunk - Deluxe;slam-dunk-deluxe;11;KANA;Slam Dunk - Tome 11 - Deluxe;2025-09-19;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505133179;Slam Dunk - Deluxe;slam-dunk-deluxe;12;KANA;Slam Dunk - Tome 12 - Deluxe;2025-11-21;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505143277;Slam Dunk - Deluxe;slam-dunk-deluxe;13;KANA;Slam Dunk - Tome 13 - Deluxe;2026-01-23;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505143284;Slam Dunk - Deluxe;slam-dunk-deluxe;14;KANA;Slam Dunk - Tome 14 - Deluxe;2026-03-27;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505143291;Slam Dunk - Deluxe;slam-dunk-deluxe;15;KANA;Slam Dunk - Tome 15 - Deluxe;2026-05-22;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505143307;Slam Dunk - Deluxe;slam-dunk-deluxe;16;KANA;Slam Dunk - Tome 16 - Deluxe;2026-07-10;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505143314;Slam Dunk - Deluxe;slam-dunk-deluxe;17;KANA;Slam Dunk - Tome 17 - Deluxe;2026-10-30;ludum;;Paru;14.25;ludum;isbn;;;;sur commande;ludum+ludum-edition;
+9782505143321;Slam Dunk deluxe;slam-dunk-deluxe;18;Kana;Slam Dunk - Tome 18 - Deluxe;2027-01-22;calendrier;;annonce;14.25;ludum;isbn;47006401919;;slam-dunk-tome-18-deluxe-1017979;précommande;calendrier+cultura+ludum;
 9782355920394;Slayers;slayers-knight-of-aqua-lord;1;Ki-oon;;;;2008;;;;isbn;;;;;bnf;
 9782355920493;Slayers;slayers-knight-of-aqua-lord;2;Ki-oon;;;;2009;;;;isbn;;;;;bnf;
 9782355920608;Slayers;slayers-knight-of-aqua-lord;3;Ki-oon;;;;2009;;;;isbn;;;;;bnf;
@@ -30232,6 +30263,7 @@
 9782203202818;Soft metal vampire;soft-metal-vampire;6;Casterman;;;;2020;;;;isbn;46886473979;;;;bnf+cultura;
 9782382811467;Soïchi;soichi;;Mangetsu;Soïchi - Intégrale - Édition grand format;2022-10-26;ludum;2022;Paru;24.95;ludum;isbn;41868543315;soichi;soichi-integrale-edition-grand-format-1011518;sur commande;bdfugue+bnf+cultura+ludum;
 9782382813102;Soïchi;soichi;1;Mangetsu;Soïchi - Tome 1 - Édition poche;2026-07-01;ludum;2026;Paru;9.95;ludum;isbn;44079000854;soichi-poche-tome-1;soichi-tome-1-edition-poche-1011519;sur commande;bdfugue+bnf+cultura+ludum;
+9782382813324;Soïchi;soichi;2;Mangetsu;Soïchi - Tome 2 - Édition poche;2026-11-04;ludum;2026;Paru;9.95;ludum;serie;;;soichi-tome-2-edition-poche-1011520;sur commande;ajout-bnf+ludum;
 9782359101317;Soil;soil;1;Ankama;;;;2011;;;;isbn;46070297858;;;;bnf+cultura;
 9782359101560;Soil;soil;2;Ankama;;;;2011;;;;isbn;;;;;bnf;
 9782359101775;Soil;soil;3;Ankama;;;;2011;;;;isbn;46639544491;;;;bnf+cultura;
@@ -31387,8 +31419,8 @@
 9782756052441;Switch girl !!;switch-girl;23;Akata;Switch Girl !! - Tome 23;2014-04-09;ludum;2014;Paru;7.29;ludum;isbn;;switch-girl-23;switch-girl-tome-23-1019552;sur commande;bdfugue+bnf+ludum;
 9782756057569;Switch girl !!;switch-girl;24;Akata;Switch Girl !! - Tome 24;2014-06-11;ludum;2014;Paru;7.29;ludum;isbn;41848854320;switch-girl-tome-24;switch-girl-tome-24-1019553;sur commande;bdfugue+bnf+cultura+ludum;
 9782756060866;Switch girl !!;switch-girl;25;Akata;Switch Girl !! - Tome 25 - Avec badge;2014-10-15;ludum;2014;Paru;7.29;ludum;isbn;42314691955;switch-girl-25;switch-girl-tome-25-avec-badge-1019554;sur commande;bdfugue+bnf+cultura+ludum;
-9782413094210;Switch Girl !! - Édition double;switch-girl-edition-double;1;Delcourt;Switch Girl !! - Tome 1 - Édition double;2026-11-12;ludum;;Paru;15.99;ludum;isbn;;;;sur commande;ludum+ludum-edition;
-9782413094258;Switch Girl !! Édition Double;switch-girl-edition-double;2;Delcourt;Switch Girl !! - Tome 2 - Édition double;2027-02-04;calendrier;;annonce;15.99;ludum;aucune;;;switch-girl-tome-2-edition-double-1019555;précommande;calendrier+ludum;
+9782413094210;Switch Girl !! - Édition double;switch-girl-edition-double;1;Delcourt;Switch Girl !! - Tome 1 - Édition double;2026-11-12;ludum;;Paru;15.99;ludum;isbn;44927631271;switch-girl-tome-1-edition-double;switch-girl-tome-1-edition-double-1019529;sur commande;bdfugue+cultura+ludum+ludum-edition;
+9782413094258;Switch Girl !! Édition Double;switch-girl-edition-double;2;Delcourt;Switch Girl !! - Tome 2 - Édition double;2027-02-04;calendrier;;annonce;15.99;ludum;isbn;46273604903;;switch-girl-tome-2-edition-double-1019555;précommande;calendrier+cultura+ludum;
 9782413013877;Switch love;switch-love;1;Tonkam;;;;2019;;;;isbn;46537464197;switch-love-tome-1;;;bdfugue+bnf+cultura;
 9782413013884;Switch love;switch-love;2;Tonkam;;;;2019;;;;isbn;;switch-love-tome-2;;;bdfugue+bnf;
 9782413013891;Switch love;switch-love;3;Tonkam;;;;2019;;;;isbn;42314677941;switch-love-tome-3;;;bdfugue+bnf+cultura;
@@ -31812,7 +31844,8 @@
 9782382120163;Teenage renaissance;teenage-renaissance;3;Akata;;;;2022;;;;isbn;42108635105;teenage-renaissance-tome-3;;;bdfugue+bnf+cultura;
 9782382122549;Teenage renaissance;teenage-renaissance;4;Akata;;;;2022;;;;isbn;42037738398;teenage-renaissance-tome-4;;;bdfugue+bnf+cultura;
 9791039149198;Teenager Rampage;teenager-rampage;1;Panini;Teenager Rampage - Tome 1;2026-09-02;ludum;;Paru;8.29;ludum;isbn;44628941220;teenager-rampage-tome-1;teenager-rampage-tome-1-1013875;sur commande;ajout-bnf+bdfugue+cultura+ludum;
-9791070250570;Teenager rampage;teenager-rampage;3;Panini Manga;Teenager Rampage - Tome 3;2027-01-27;calendrier;;annonce;8.29;ludum;isbn;46247218270;;teenager-rampage-tome-3-1013877;précommande;calendrier+cultura+ludum;
+9791070250242;Teenager Rampage;teenager-rampage;2;Panini;Teenager Rampage - Tome 2;2026-11-18;ludum;2026;Paru;8.29;ludum;isbn;;;teenager-rampage-tome-2-1013876;sur commande;ajout-bnf+ludum;
+9791070250570;Teenager Rampage;teenager-rampage;3;Panini;Teenager Rampage - Tome 3;2027-01-27;calendrier;;annonce;8.29;ludum;isbn;46247218270;;teenager-rampage-tome-3-1013877;précommande;ajout-ludum+calendrier+cultura+ludum;
 9782290047200;Chinmi, suis ta voie;tekken-chinmi;1;J'ai lu;;;;1998;;;;serie;;;;;bnf;
 9782290047651;Chinmi, suis ta voie;tekken-chinmi;2;J'ai lu;;;;1998;;;;isbn;;;;;bnf;
 9782290048054;Chinmi, suis ta voie;tekken-chinmi;3;J'ai lu;;;;1998;;;;serie;;;;;bnf;
@@ -31833,6 +31866,8 @@
 9782505065265;Telle que tu es !;telle-que-tu-es;6;Kana;;;;;;;;isbn;;telle-que-tu-es-tome-6;;;ajout-bdfugue+bdfugue;date: aucune
 9782505065272;Telle que tu es !;telle-que-tu-es;7;Kana;;;;2017;;;;isbn;;telle-que-tu-es-tome-7;;;bdfugue+bnf;
 9782505068785;Telle que tu es !;telle-que-tu-es;8;Kana;;;;2017;;;;isbn;42314683963;telle-que-tu-es-tome-8;;;bdfugue+bnf+cultura;
+9782384967384;Tellement flou d'elle;tellement-flou-d-elle;11;Nobi Nobi !;Tellement flou d'elle ! - Tome 11;2026-11-18;ludum;2026;Paru;7.20;ludum;aucune;;;tellement-flou-d-elle-tome-11-1011494;sur commande;ajout-bnf+ludum;
+9782384967391;Tellement flou d'elle;tellement-flou-d-elle;12;Nobi Nobi !;Tellement flou d'elle ! - Tome 12;2027-02-17;ludum;;A paraître;7.20;ludum;aucune;;;tellement-flou-d-elle-tome-12-1011495;précommande;ajout-ludum+ludum;
 9782372875011;Tempête de cristal;tempete-de-cristal;1;Komikku;;;;2020;;;;isbn;;tempete-de-cristal-tome-1;;;bdfugue+bnf;
 9782372875028;Tempête de cristal;tempete-de-cristal;2;Komikku;;;;2020;;;;isbn;46363785200;tempete-de-cristal-tome-2;;;bdfugue+bnf+cultura;
 9782372875165;Tempête de cristal;tempete-de-cristal;3;Komikku;;;;;;;;isbn;41696827423;tempete-de-cristal-tome-3;;;ajout-cultura+bdfugue+cultura;date: aucune
@@ -32186,7 +32221,7 @@
 9782505134268;The dangers in my heart;the-dangers-in-my-heart;11;Kana;;;;2025;;;;isbn;41857300748;the-dangers-in-my-heart-tome-11;;;bdfugue+bnf+cultura;
 9782505134275;The dangers in my heart;the-dangers-in-my-heart;12;Kana;;;;2025;;;;isbn;43383390910;the-dangers-in-my-heart-tome-12;;;bdfugue+bnf+cultura;
 9782505144366;The dangers in my heart;the-dangers-in-my-heart;13;Kana;;;;2026;;;;isbn;45494616928;the-dangers-in-my-heart-tome-13;;;bdfugue+bnf+cultura;
-9782413090069;The Dark History of the Reincarnated Villainess;the-dark-history-of-the-reincarnated-villainess;2;Delcourt;The Dark History of the Reincarnated Villainess - Tome 2;2027-02-04;calendrier;;annonce;8.50;ludum;aucune;;;the-dark-history-of-the-reincarnated-villainess-tome-2-1019568;précommande;calendrier+ludum;
+9782413090069;The Dark History of the Reincarnated Villainess;the-dark-history-of-the-reincarnated-villainess;2;Delcourt;The Dark History of the Reincarnated Villainess - Tome 2;2027-02-04;calendrier;;annonce;8.50;ludum;isbn;46273604890;;the-dark-history-of-the-reincarnated-villainess-tome-2-1019568;précommande;calendrier+cultura+ludum;
 9782818997529;The dark saint;the-dark-saint;1;Bamboo;;;;2023;;;;isbn;42314698371;the-dark-saint-tome-1;;;bdfugue+bnf+cultura;
 9791041100309;The dark saint;the-dark-saint;2;Bamboo;;;;2023;;;;isbn;;the-dark-saint-tome-2;;;bdfugue+bnf;
 9791041100750;The dark saint;the-dark-saint;3;Bamboo;;;;2023;;;;isbn;42314709871;the-dark-saint-tome-3;;;bdfugue+bnf+cultura;
@@ -32450,7 +32485,7 @@
 9782302054219;The legend of Zelda;the-legend-of-zelda;;Soleil;The Legend of Zelda : Ocarina of Time - Perfect Edition;2024-12-04;ludum;2016;Paru;19.99;ludum;isbn;42314658897;legend-of-zelda-ocarina-of-time-perfect-edition;the-legend-of-zelda-ocarina-of-time-perfect-edition-1019779;sur commande;bdfugue+bnf+cultura+ludum;
 9782302056374;The legend of Zelda;the-legend-of-zelda;;Soleil;The Legend of Zelda : Oracle of Seasons and Ages - Perfect Edition;2017-02-22;ludum;2017;Paru;19.99;ludum;isbn;42314658925;the-legend-of-zelda-oracle-of-seasons-ages-perfect-edition;the-legend-of-zelda-oracle-of-seasons-and-ages-perfect-edition-1019780;sur commande;bdfugue+bnf+cultura+ludum;
 9782302062856;The legend of Zelda;the-legend-of-zelda;;Soleil;The Legend of Zelda : Majora's Mask / A Link to the Past - Perfect Edition;2017-05-24;ludum;2017;Paru;19.99;ludum;isbn;42314658986;the-legend-of-zelda-a-link-to-the-past-majora-s-mask-perfect-edition;the-legend-of-zelda-majora-s-mask-a-link-to-the-past-perfect-edition-1019781;sur commande;bdfugue+bnf+cultura+ludum;
-9782302064249;The legend of Zelda;the-legend-of-zelda;;Soleil;The Legend of Zelda : The Minish Cap / Phantom Hourglass - Perfect Edition;2017-09-27;ludum;2017;Paru;19.99;ludum;isbn;42248277835;legend-of-zelda-minish-cap-phantom-hourglass-perfect-edition;;rupture;bdfugue+bnf+cultura+ludum;
+9782302064249;The legend of Zelda;the-legend-of-zelda;;Soleil;The Legend of Zelda : The Minish Cap / Phantom Hourglass - Perfect Edition;2017-09-27;ludum;2017;Paru;19.99;ludum;isbn;42248277835;;;rupture;bnf+cultura+ludum;
 9782302064263;The legend of Zelda;the-legend-of-zelda;;Soleil;;;;2017;;;;isbn;42314659026;the-legend-of-zelda-art-artifacts;;;bdfugue+bnf+cultura;
 9782302067905;The legend of Zelda;the-legend-of-zelda;;Soleil;The Legend of Zelda : Four Swords Adventures - Perfect Edition;2017-11-29;ludum;2017;Paru;19.99;ludum;isbn;;;;rupture;bnf+ludum;
 9782302073012;The legend of Zelda;the-legend-of-zelda;;Soleil;Volumes 1-2-3;;;2018;;;;isbn;;;;;bnf;
@@ -32572,7 +32607,8 @@
 9782494321113;The night song of the water snake god;the-night-song-of-the-water-snake-god;3;Reborn;;;;2026;;;;isbn;43649210601;the-night-song-of-the-water-snake-god-tome-3;;;bdfugue+bnf+cultura;
 9791039147507;The Ogre's Bride;the-ogre-s-bride;1;Panini;The Ogre's Bride - Tome 1;2026-07-08;ludum;;Paru;8.29;ludum;isbn;44146860324;the-ogre-s-bride-tome-1;the-ogre-s-bride-tome-1-1013896;sur commande;ajout-bnf+bdfugue+cultura+ludum;
 9791039149730;The Ogre's Bride;the-ogre-s-bride;2;Panini;The Ogre's Bride - Tome 2;2026-09-02;ludum;;Paru;8.29;ludum;isbn;44628941221;the-ogre-s-bride-tome-2;the-ogre-s-bride-tome-2-1013897;sur commande;ajout-bnf+bdfugue+cultura+ludum;
-9791070250556;The Ogre's bride;the-ogre-s-bride;4;Panini Manga;The Ogre's Bride - Tome 4;2027-01-06;calendrier;;annonce;8.29;ludum;aucune;46183411219;;the-ogre-s-bride-tome-4-1013899;précommande;calendrier+cultura+ludum;
+9791070250143;The Ogre's Bride;the-ogre-s-bride;3;Panini;The Ogre's Bride - Tome 3;2026-11-18;ludum;2026;Paru;8.29;ludum;isbn;;;the-ogre-s-bride-tome-3-1013898;sur commande;ajout-bnf+ludum;
+9791070250556;The Ogre's Bride;the-ogre-s-bride;4;Panini;The Ogre's Bride - Tome 4;2027-01-06;calendrier;;annonce;8.29;ludum;isbn;46183411219;;the-ogre-s-bride-tome-4-1013899;précommande;ajout-ludum+calendrier+cultura+ludum;
 9782382750551;The one;the-one;1;Meian;;;;2022;;;;isbn;42314675481;the-one-tome-1;;;bdfugue+bnf+cultura;
 9782382750568;The one;the-one;2;Meian;;;;2022;;;;isbn;41915583549;the-one-tome-2;;;bdfugue+bnf+cultura;
 9782382750575;The one;the-one;3;Meian;;;;2022;;;;isbn;42314675482;the-one-tome-3;;;bdfugue+bnf+cultura;
@@ -33163,7 +33199,7 @@
 9782353481637;Le tigre des neiges;tigre-des-neiges;6;Lézard noir;;;;2020;;;;isbn;42314664148;le-tigre-des-neiges-tome-6;;;bdfugue+bnf+cultura;
 9782353482016;Le tigre des neiges;tigre-des-neiges;7;Lézard noir;;;;2020;;;;isbn;41564612855;le-tigre-des-neiges-tome-7;;;bdfugue+bnf+cultura;
 9782353482122;Le tigre des neiges;tigre-des-neiges;8;Lézard noir;;;;2021;;;;isbn;41564612856;le-tigre-des-neiges-tome-8;;;bdfugue+bnf+cultura;
-9782353482320;Le tigre des neiges;tigre-des-neiges;9;Lézard noir;;;;2021;;;;isbn;;;;;bnf;
+9782353482320;Le tigre des neiges;tigre-des-neiges;9;Lézard noir;;;;2021;;;;isbn;;le-tigre-des-neiges-tome-9;;;bdfugue+bnf;
 9782353482474;Le tigre des neiges;tigre-des-neiges;10;Lézard noir;;;;2021;;;;isbn;41848853996;le-tigre-des-neiges-tome-10;;;bdfugue+bnf+cultura;
 9782845806054;Tigre et dragon;tigre-et-dragon;1;Tonkam;;;;2004;;;;serie;;;;;bnf;
 9782845806061;Tigre et dragon;tigre-et-dragon;2;Tonkam;;;;2004;;;;serie;;;;;bnf;
@@ -34039,8 +34075,8 @@
 9782413083955;Trigun Maximum - Perfect Edition;trigun-maximum-perfect-edition;1;Delcourt;Trigun Maximum - Tome 1 - Perfect Edition;2025-07-02;ludum;2025;Paru;15.99;ludum;isbn;42314681385;trigun-maximum-perfect-edition-tome-1;trigun-maximum-tome-1-perfect-edition-1019562;sur commande;bdfugue+bnf+cultura+ludum;serie: bnf=Trigun Maximum ludum=Trigun Maximum → édition Trigun Maximum - Perfect Edition
 9782413083962;Trigun Maximum - Perfect Edition;trigun-maximum-perfect-edition;2;Delcourt;Trigun Maximum - Tome 2 - Perfect Edition;2025-11-13;ludum;2025;Paru;15.99;ludum;isbn;41678144649;trigun-maximum-perfect-edition-tome-2;trigun-maximum-tome-2-perfect-edition-1019563;sur commande;bdfugue+bnf+cultura+ludum;serie: bnf=Trigun Maximum ludum=Trigun Maximum → édition Trigun Maximum - Perfect Edition
 9782413083979;Trigun Maximum - Perfect Edition;trigun-maximum-perfect-edition;3;Delcourt;Trigun Maximum - Tome 3 - Perfect Edition;2026-01-29;ludum;2026;Paru;15.99;ludum;isbn;42910464858;trigun-maximum-perfect-edition-tome-3;trigun-maximum-tome-3-perfect-edition-1019564;sur commande;bdfugue+bnf+cultura+ludum;serie: bnf=Trigun Maximum ludum=Trigun Maximum → édition Trigun Maximum - Perfect Edition
-9782413083986;Trigun Maximum - Perfect Edition;trigun-maximum-perfect-edition;4;Delcourt;Trigun Maximum - Tome 4 - Perfect Edition;2026-11-19;ludum;;Paru;15.99;ludum;isbn;;;;sur commande;ludum+ludum-edition;
-9782413083993;Trigun Maximum Perfect Edition;trigun-maximum-perfect-edition;5;Delcourt;Trigun Maximum - Tome 5 - Perfect Edition;2027-02-04;calendrier;;annonce;15.99;ludum;aucune;;;trigun-maximum-tome-5-perfect-edition-1019565;précommande;calendrier+ludum;
+9782413083986;Trigun Maximum - Perfect Edition;trigun-maximum-perfect-edition;4;Delcourt;Trigun Maximum - Tome 4 - Perfect Edition;2026-11-19;ludum;;Paru;15.99;ludum;isbn;45956618367;trigun-maximum-perfect-edition-tome-4;trigun-maximum-tome-4-perfect-edition-1019566;sur commande;bdfugue+cultura+ludum+ludum-edition;
+9782413083993;Trigun Maximum Perfect Edition;trigun-maximum-perfect-edition;5;Delcourt;Trigun Maximum - Tome 5 - Perfect Edition;2027-02-04;calendrier;;annonce;15.99;ludum;isbn;44927631239;;trigun-maximum-tome-5-perfect-edition-1019565;précommande;calendrier+cultura+ludum;
 9782849656648;Trill on eden;trill-on-eden;3;Kazé;;;;;;;;isbn;;trill-on-eden-t-3;;;ajout-bdfugue+bdfugue;date: aucune
 9782849657010;Trill on eden;trill-on-eden;4;Kazé;;;;;;;;isbn;;trill-on-eden-t-4;;;ajout-bdfugue+bdfugue;date: aucune
 9782849657232;Trill on eden;trill-on-eden;5;Kazé;;;;2010;;;;isbn;;;;;bnf;
@@ -34592,7 +34628,7 @@
 9791043311116;Under Ninja;under-ninja;16;Pika;;;;2026;;;;isbn;45138127745;under-ninja-tome-16;;;bdfugue+bnf+cultura;
 9782379891427;Under Prison;under-prison;1;Omaké manga;;;;2022;;;;isbn;45494616061;;;;bnf+cultura;
 9782379891434;Under Prison;under-prison;2;Omaké manga;;;;2022;;;;serie;;;;;bnf;
-9782379891441;Under Prison;under-prison;3;Omaké manga;;;;2023;;;;serie;47040273686;;;;bnf+cultura;
+9782379891441;Under Prison;under-prison;3;Omaké manga;;;;2023;;;;isbn;47040273686;;;;bnf+cultura;
 9782379891458;Under Prison;under-prison;4;Omaké manga;;;;2023;;;;serie;;;;;bnf;
 9782351809075;Under the blue sky;under-the-blue-sky;1;Taifu Comics;;;;2015;;;;isbn;;;;;bnf;
 9782382883389;Under the Oak Tree;under-the-oak-tree;1;Kbooks;Under the Oak Tree - Tome 1;2025-07-02;ludum;2025;Paru;19.95;ludum;isbn;42314676584;under-the-oak-tree-tome-1;under-the-oak-tree-tome-1-1010785;sur commande;bdfugue+bnf+cultura+ludum;
@@ -35698,10 +35734,6 @@
 9791032700631;Warlord;warlord;14;Ki-oon;;;;2017;;;;serie;;;;;bnf;
 9791032702192;Warlord;warlord;15;Ki-oon;;;;2018;;;;serie;;;;;bnf;
 9782849466551;Warrior;warrior;1;Soleil;;;;2006;;;;isbn;;;;;bnf;
-9782379891724;Watch and die !;watch-die;1;Omaké manga;;;;2023;;;;isbn;;;;;bnf;
-9782379891731;Watch and die !;watch-die;2;Omaké manga;;;;2023;;;;serie;;;;;bnf;
-9782379891748;Watch and die !;watch-die;3;Omaké manga;;;;2023;;;;isbn;46693168442;watch-and-die-tome-3;;;bdfugue+bnf+cultura;
-9782379891755;Watch and die !;watch-die;4;Omaké manga;;;;2023;;;;serie;47040273687;;;;bnf+cultura;
 9782811680404;Watch dogs Tokyo;watch-dogs-tokyo;1;Pika;;;;2024;;;;isbn;42314697175;watch-dogs-tokyo-tome-1;;;bdfugue+bnf+cultura;
 9782811680411;Watch dogs Tokyo;watch-dogs-tokyo;2;Pika;;;;2025;;;;isbn;42314697176;watch-dogs-tokyo-tome-2;;;bdfugue+bnf+cultura;
 9782811680428;Watch dogs Tokyo;watch-dogs-tokyo;3;Pika;;;;2025;;;;isbn;46146288828;watch-dogs-tokyo-tome-3;;;bdfugue+bnf+cultura;
@@ -35952,6 +35984,7 @@
 9782302016569;Wings of freedom;wings-of-freedom;1;Soleil;;;;2011;;;;isbn;;;;;bnf;
 9782302016682;Wings of freedom;wings-of-freedom;2;Soleil;;;;2011;;;;isbn;;;;;bnf;
 9782302016774;Wings of freedom;wings-of-freedom;3;Soleil;;;;2011;;;;isbn;;;;;bnf;
+9791043307508;Winx Club;winx-club;2;Nobi Nobi !;;;;2026;;;;aucune;;;;;ajout-bnf;
 9782759506293;Wish;wish;;Tonkam;;;;2011;;;;isbn;46009374560;;;;bnf+cultura;
 9782912628756;Wish;wish;;Tonkam;;;;1999;;;;serie;;;;;bnf;
 9782759502905;Wish;wish;1;Tonkam;;;;2010;;;;isbn;;;;;bnf;
@@ -36379,6 +36412,7 @@
 9782809402889;Worst;worst;17;Panini;;;;2008;;;;serie;;;;;bnf;
 9782809403565;Worst;worst;18;Panini;;;;2008;;;;serie;;;;;bnf;
 9782811612801;3 x 3 eyes;x;;Pika;;;;2013;;;;isbn;;;;;bnf;
+9782811695927;3 x 3 eyes;x;1;Pika;;;;2026;;;;isbn;;;;;ajout-bnf;
 9782845990166;3 x 3 eyes;x;1;Pika;;;;2000;;;;isbn;;;;;bnf;
 9782845990173;3 x 3 eyes;x;2;Pika;;;;2000;;;;isbn;;;;;bnf;
 9782845990180;3 x 3 eyes;x;3;Pika;;;;2000;;;;isbn;;;;;bnf;
