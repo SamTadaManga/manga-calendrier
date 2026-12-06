@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T11:58:50.414Z",
+ "generatedAt": "2026-12-06T11:55:46.148Z",
  "seasons": [
   {
    "season": "FALL",
@@ -73,8 +73,7 @@
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195604-tSZcfKbVqSEG.jpg",
      "g": [
       "Action",
-      "Adventure",
-      "Comedy"
+      "Fantasy"
      ],
      "s": [
       {
@@ -593,29 +592,6 @@
      ]
     },
     {
-     "id": 191788,
-     "t": "Aoashi Season 2",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 24,
-     "d": [
-      2026,
-      10,
-      4
-     ],
-     "u": "https://anilist.co/anime/191788",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191788-XC6F24LdX6a4.jpg",
-     "g": [
-      "Sports"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/aoashi"
-      }
-     ]
-    },
-    {
      "id": 169581,
      "t": "Magical Explorer",
      "f": "ONA",
@@ -637,6 +613,29 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00384003/magical-explorer"
+      }
+     ]
+    },
+    {
+     "id": 191788,
+     "t": "Aoashi Season 2",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 24,
+     "d": [
+      2026,
+      10,
+      4
+     ],
+     "u": "https://anilist.co/anime/191788",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx191788-XC6F24LdX6a4.jpg",
+     "g": [
+      "Sports"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/aoashi"
       }
      ]
     },
@@ -764,31 +763,6 @@
      ]
     },
     {
-     "id": 204011,
-     "t": "PSYREN",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 0,
-     "d": [
-      2026,
-      10,
-      5
-     ],
-     "u": "https://anilist.co/anime/204011",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204011-j45RZoqYbdZK.jpg",
-     "g": [
-      "Action",
-      "Adventure",
-      "Sci-Fi"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00371866/psyren"
-      }
-     ]
-    },
-    {
      "id": 211778,
      "t": "The World's Strongest Witch",
      "f": "TV",
@@ -810,6 +784,31 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00384009/the-worlds-strongest-witch"
+      }
+     ]
+    },
+    {
+     "id": 204011,
+     "t": "PSYREN",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 0,
+     "d": [
+      2026,
+      10,
+      5
+     ],
+     "u": "https://anilist.co/anime/204011",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204011-j45RZoqYbdZK.jpg",
+     "g": [
+      "Action",
+      "Adventure",
+      "Sci-Fi"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00371866/psyren"
       }
      ]
     },
@@ -1496,25 +1495,6 @@
      "s": []
     },
     {
-     "id": 207251,
-     "t": "Mairimashita! Iruma-kun: if Episode of Mafia",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 12,
-     "d": [
-      2027,
-      1,
-      4
-     ],
-     "u": "https://anilist.co/anime/207251",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg",
-     "g": [
-      "Action",
-      "Comedy"
-     ],
-     "s": []
-    },
-    {
      "id": 200578,
      "t": "Isshiki-san wa Koi wo Shiritai.",
      "f": "TV",
@@ -1531,6 +1511,25 @@
       "Action",
       "Comedy",
       "Ecchi"
+     ],
+     "s": []
+    },
+    {
+     "id": 207251,
+     "t": "Mairimashita! Iruma-kun: if Episode of Mafia",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 12,
+     "d": [
+      2027,
+      1,
+      4
+     ],
+     "u": "https://anilist.co/anime/207251",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg",
+     "g": [
+      "Action",
+      "Comedy"
      ],
      "s": []
     },
@@ -1581,10 +1580,10 @@
      "d": [
       2027,
       1,
-      0
+      9
      ],
      "u": "https://anilist.co/anime/213877",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213877-NK48aPaVO29y.jpg",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213877-Qw4fKRit5DP3.jpg",
      "g": [
       "Action",
       "Comedy",
