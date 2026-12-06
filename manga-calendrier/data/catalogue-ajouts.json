@@ -2040,4 +2040,9 @@
 {"k":"the-ogre-s-bride","n":"The Ogre's Bride","e":"Panini","t":"3","isbn":"9791070250143","y":2026,"src":"bnf","statut":"ok"},
 {"k":"metaphor","n":"Metaphor","e":"Mana Books","t":"2","isbn":"9791035509712","y":2026,"src":"bnf","statut":"ok"},
 {"k":"rappa","n":"Rappa","e":"Crunchyroll","t":"2","isbn":"9782820355997","y":2026,"src":"bnf","statut":"ok"},
-{"k":"vavam-vampire","n":"Vavam vampire","e":"Crunchyroll","t":"9","isbn":"9782820355782","y":2026,"src":"bnf","statut":"ok"}]}
+{"k":"vavam-vampire","n":"Vavam vampire","e":"Crunchyroll","t":"9","isbn":"9782820355782","y":2026,"src":"bnf","statut":"ok"},
+{"k":"elle-et-moi-dans-l-open-space","n":"Elle et moi dans l'open space","e":"Pika","t":"2","isbn":"9782811688226","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"fire","n":"Fire !","e":"Akata","t":"2","isbn":"9782385313463","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"teenager-rampage","n":"Teenager Rampage","e":"Panini","t":"3","isbn":"9791070250570","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"tellement-flou-d-elle","n":"Tellement flou d'elle","e":"Nobi Nobi !","t":"12","isbn":"9782384967391","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"the-ogre-s-bride","n":"The Ogre's Bride","e":"Panini","t":"4","isbn":"9791070250556","y":0,"src":"ludum","motif":"suite","statut":"ok"}]}
