@@ -1,4 +1,4 @@
-{"maj":"2026-12-06","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
+{"maj":"2026-12-07","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
 {"k":"the-new-gate","n":"The new gate","e":"Meian","t":"9","isbn":"9782385031190","y":0,"src":"bnf","statut":"ok"},
 {"k":"today-she-is-not-here","n":"Today, she is not here","e":"Meian","t":"5","isbn":"9782386585456","y":2026,"src":"bnf","statut":"ok"},
 {"k":"grand-blue","n":"Grand blue","e":"Meian","t":"24","isbn":"9782385036973","y":0,"src":"bnf","statut":"ok"},
@@ -2045,4 +2045,9 @@
 {"k":"fire","n":"Fire !","e":"Akata","t":"2","isbn":"9782385313463","y":0,"src":"ludum","motif":"suite","statut":"ok"},
 {"k":"teenager-rampage","n":"Teenager Rampage","e":"Panini","t":"3","isbn":"9791070250570","y":0,"src":"ludum","motif":"suite","statut":"ok"},
 {"k":"tellement-flou-d-elle","n":"Tellement flou d'elle","e":"Nobi Nobi !","t":"12","isbn":"9782384967391","y":0,"src":"ludum","motif":"suite","statut":"ok"},
-{"k":"the-ogre-s-bride","n":"The Ogre's Bride","e":"Panini","t":"4","isbn":"9791070250556","y":0,"src":"ludum","motif":"suite","statut":"ok"}]}
+{"k":"the-ogre-s-bride","n":"The Ogre's Bride","e":"Panini","t":"4","isbn":"9791070250556","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"tellement-flou-d-elle","n":"Tellement flou d'elle","e":"Nobi Nobi !","t":"5","isbn":"9782384963805","y":0,"src":"cultura","motif":"trou","statut":"ok"},
+{"k":"tellement-flou-d-elle","n":"Tellement flou d'elle","e":"Nobi Nobi !","t":"6","isbn":"9782384964178","y":0,"src":"cultura","motif":"trou","statut":"ok"},
+{"k":"tellement-flou-d-elle","n":"Tellement flou d'elle","e":"Nobi Nobi !","t":"7","isbn":"9782384964475","y":0,"src":"cultura","motif":"trou","statut":"ok"},
+{"k":"tellement-flou-d-elle","n":"Tellement flou d'elle","e":"Nobi Nobi !","t":"9","isbn":"9782384964499","y":0,"src":"cultura","motif":"trou","statut":"ok"},
+{"k":"tellement-flou-d-elle","n":"Tellement flou d'elle","e":"Nobi Nobi !","t":"10","isbn":"9782384964505","y":0,"src":"cultura","motif":"trou","statut":"ok"}]}
