@@ -325,5 +325,14 @@
  },
  "mail-2026-12-04": {
   "at": "2026-12-04T05:56:34.837Z"
+ },
+ "semaine-2026-12-07": {
+  "bluesky": {
+   "at": "2026-12-07T06:12:44.848Z",
+   "id": "at://did:plc:utmfgrrz5d3bd46r2qbh44wd/app.bsky.feed.post/3n42oimryp22r"
+  }
+ },
+ "mail-2026-12-07": {
+  "at": "2026-12-07T06:12:47.295Z"
  }
 }
