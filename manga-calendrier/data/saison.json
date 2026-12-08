@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T13:28:18.831Z",
+ "generatedAt": "2026-12-08T14:27:25.094Z",
  "seasons": [
   {
    "season": "FALL",
@@ -714,30 +714,6 @@
      ]
     },
     {
-     "id": 209502,
-     "t": "The Cold Sato-san is Only Sweet to Me",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 12,
-     "d": [
-      2026,
-      10,
-      6
-     ],
-     "u": "https://anilist.co/anime/209502",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209502-C81oN8M4Smlo.jpg",
-     "g": [
-      "Comedy",
-      "Romance"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00384014/the-cold-sato-san-is-only-sweet-to-me"
-      }
-     ]
-    },
-    {
      "id": 209219,
      "t": "So What's Wrong with Getting Reborn as a Goblin?",
      "f": "ONA",
@@ -763,27 +739,26 @@
      ]
     },
     {
-     "id": 211778,
-     "t": "The World's Strongest Witch",
+     "id": 209502,
+     "t": "The Cold Sato-san is Only Sweet to Me",
      "f": "TV",
      "st": "RELEASING",
-     "n": 0,
+     "n": 12,
      "d": [
       2026,
       10,
-      7
+      6
      ],
-     "u": "https://anilist.co/anime/211778",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211778-0MXK5HqVFBYH.jpg",
+     "u": "https://anilist.co/anime/209502",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209502-C81oN8M4Smlo.jpg",
      "g": [
-      "Action",
       "Comedy",
-      "Fantasy"
+      "Romance"
      ],
      "s": [
       {
        "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00384009/the-worlds-strongest-witch"
+       "u": "https://www.crunchyroll.com/series/GT00384014/the-cold-sato-san-is-only-sweet-to-me"
       }
      ]
     },
@@ -809,6 +784,31 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00371866/psyren"
+      }
+     ]
+    },
+    {
+     "id": 211778,
+     "t": "The World's Strongest Witch",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 0,
+     "d": [
+      2026,
+      10,
+      7
+     ],
+     "u": "https://anilist.co/anime/211778",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211778-0MXK5HqVFBYH.jpg",
+     "g": [
+      "Action",
+      "Comedy",
+      "Fantasy"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00384009/the-worlds-strongest-witch"
       }
      ]
     },
@@ -1503,7 +1503,7 @@
      "d": [
       2026,
       12,
-      0
+      27
      ],
      "u": "https://anilist.co/anime/219548",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx219548-TJDkwN6I2ahO.png",
@@ -1554,24 +1554,6 @@
      "s": []
     },
     {
-     "id": 189121,
-     "t": "BanG Dream! MyGO!!!!! // Ave Mujica",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      8
-     ],
-     "u": "https://anilist.co/anime/189121",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189121-m3EHJ33Y8jgT.png",
-     "g": [
-      "Music"
-     ],
-     "s": []
-    },
-    {
      "id": 213877,
      "t": "MURCIÉLAGO",
      "f": "TV",
@@ -1588,6 +1570,24 @@
       "Action",
       "Comedy",
       "Supernatural"
+     ],
+     "s": []
+    },
+    {
+     "id": 189121,
+     "t": "BanG Dream! MyGO!!!!! // Ave Mujica",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      8
+     ],
+     "u": "https://anilist.co/anime/189121",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189121-m3EHJ33Y8jgT.png",
+     "g": [
+      "Music"
      ],
      "s": []
     },
