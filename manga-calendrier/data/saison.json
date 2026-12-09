@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T14:27:25.094Z",
+ "generatedAt": "2026-12-09T16:44:36.759Z",
  "seasons": [
   {
    "season": "FALL",
@@ -362,6 +362,30 @@
      "s": []
     },
     {
+     "id": 207191,
+     "t": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 12,
+     "d": [
+      2026,
+      10,
+      5
+     ],
+     "u": "https://anilist.co/anime/207191",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207191-VgkIzfH92WoZ.jpg",
+     "g": [
+      "Fantasy",
+      "Romance"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00378072/hello-i-am-a-witch-and-my-crush-wants-me-to-make-a-love-potion"
+      }
+     ]
+    },
+    {
      "id": 172192,
      "t": "A Returner's Magic Should be Special Season 2",
      "f": "TV",
@@ -383,30 +407,6 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GEXH3W207/a-returners-magic-should-be-special"
-      }
-     ]
-    },
-    {
-     "id": 207191,
-     "t": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 12,
-     "d": [
-      2026,
-      10,
-      5
-     ],
-     "u": "https://anilist.co/anime/207191",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207191-VgkIzfH92WoZ.jpg",
-     "g": [
-      "Fantasy",
-      "Romance"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00378072/hello-i-am-a-witch-and-my-crush-wants-me-to-make-a-love-potion"
       }
      ]
     },
@@ -714,6 +714,30 @@
      ]
     },
     {
+     "id": 209502,
+     "t": "The Cold Sato-san is Only Sweet to Me",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 12,
+     "d": [
+      2026,
+      10,
+      6
+     ],
+     "u": "https://anilist.co/anime/209502",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209502-C81oN8M4Smlo.jpg",
+     "g": [
+      "Comedy",
+      "Romance"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00384014/the-cold-sato-san-is-only-sweet-to-me"
+      }
+     ]
+    },
+    {
      "id": 209219,
      "t": "So What's Wrong with Getting Reborn as a Goblin?",
      "f": "ONA",
@@ -735,30 +759,6 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00384010/so-whats-wrong-with-getting-reborn-as-a-goblin"
-      }
-     ]
-    },
-    {
-     "id": 209502,
-     "t": "The Cold Sato-san is Only Sweet to Me",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 12,
-     "d": [
-      2026,
-      10,
-      6
-     ],
-     "u": "https://anilist.co/anime/209502",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209502-C81oN8M4Smlo.jpg",
-     "g": [
-      "Comedy",
-      "Romance"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00384014/the-cold-sato-san-is-only-sweet-to-me"
       }
      ]
     },
@@ -1475,6 +1475,26 @@
      "s": []
     },
     {
+     "id": 219548,
+     "t": "Spirit Circle",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 18,
+     "d": [
+      2026,
+      12,
+      27
+     ],
+     "u": "https://anilist.co/anime/219548",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx219548-VaPHiy1b7U2X.jpg",
+     "g": [
+      "Action",
+      "Comedy",
+      "Romance"
+     ],
+     "s": []
+    },
+    {
      "id": 206298,
      "t": "Medalist Movie",
      "f": "MOVIE",
@@ -1495,22 +1515,21 @@
      "s": []
     },
     {
-     "id": 219548,
-     "t": "Spirit Circle",
+     "id": 207251,
+     "t": "Mairimashita! Iruma-kun: if Episode of Mafia",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
-     "n": 18,
+     "n": 12,
      "d": [
-      2026,
-      12,
-      27
+      2027,
+      1,
+      4
      ],
-     "u": "https://anilist.co/anime/219548",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx219548-TJDkwN6I2ahO.png",
+     "u": "https://anilist.co/anime/207251",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg",
      "g": [
       "Action",
-      "Comedy",
-      "Romance"
+      "Comedy"
      ],
      "s": []
     },
@@ -1531,25 +1550,6 @@
       "Action",
       "Comedy",
       "Ecchi"
-     ],
-     "s": []
-    },
-    {
-     "id": 207251,
-     "t": "Mairimashita! Iruma-kun: if Episode of Mafia",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 12,
-     "d": [
-      2027,
-      1,
-      4
-     ],
-     "u": "https://anilist.co/anime/207251",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg",
-     "g": [
-      "Action",
-      "Comedy"
      ],
      "s": []
     },
@@ -1582,7 +1582,7 @@
      "d": [
       2027,
       1,
-      8
+      9
      ],
      "u": "https://anilist.co/anime/189121",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189121-m3EHJ33Y8jgT.png",
