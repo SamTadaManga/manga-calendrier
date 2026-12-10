@@ -2108,4 +2108,14 @@
 {"k":"the-lapins-cretins","n":"The lapins crétins","e":"Glénat","t":"12","isbn":"9782344068298","y":0,"src":"bdfugue","motif":"suite","statut":"ok"},
 {"k":"the-lapins-cretins","n":"The lapins crétins","e":"Glénat","t":"13","isbn":"9782344043400","y":0,"src":"bdfugue","motif":"suite","statut":"ok"},
 {"k":"the-lapins-cretins","n":"The lapins crétins","e":"Glénat","t":"14","isbn":"9782344043417","y":0,"src":"bdfugue","motif":"suite","statut":"ok"},
-{"k":"versus","n":"Versus","e":"Pika","t":"7","isbn":"9791043312267","y":0,"src":"bdfugue","motif":"suite","statut":"ok"}]}
+{"k":"versus","n":"Versus","e":"Pika","t":"7","isbn":"9791043312267","y":0,"src":"bdfugue","motif":"suite","statut":"ok"},
+{"k":"samurai-deeper-kyo","n":"Samurai deeper Kyo","e":"Kana","t":"11","isbn":"9782871295440","y":0,"src":"ludum","motif":"trou","statut":"ok"},
+{"k":"ao-ashi","n":"Ao Ashi","e":"Mangetsu","t":"38","isbn":"9782382819234","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"dead-mount-death-play","n":"Dead Mount Death Play","e":"Ki-oon","t":"16","isbn":"9791032725139","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"galaxias","n":"Galaxias","e":"Pika","t":"4","isbn":"9791043316319","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"mad","n":"Mad","e":"Kazé","t":"5","isbn":"9782820355942","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"the-ghost-in-the-shell","n":"The Ghost in the Shell","e":"Glénat","t":"3","isbn":"9782723423861","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"the-ghost-in-the-shell","n":"The Ghost in the Shell","e":"Glénat","t":"4","isbn":"9782723442541","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"the-regalia-of-the-underdog","n":"The Regalia of the Underdog","e":"Glénat","t":"3","isbn":"9782344078662","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"tower-dungeon","n":"Tower Dungeon","e":"Glénat","t":"6","isbn":"9782344079195","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"vavam-vampire","n":"Vavam vampire","e":"Crunchyroll","t":"10","isbn":"9782820355966","y":0,"src":"ludum","motif":"suite","statut":"ok"}]}
