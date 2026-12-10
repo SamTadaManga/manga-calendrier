@@ -12,7 +12,7 @@ import { loadBnf } from './catalogue-bnf.mjs';
 import { chargerAdulte } from './adulte.mjs';
 import { loadAllManga, slugify } from './lib.mjs';
 
-export const SEUIL = 0.5;
+export const SEUIL = 0.85; // relevé de 0,5 à 0,85 : à 0,5 le modèle écartait Dragon Ball, Chainsaw Man, etc. Les éditeurs spécialisés sont écartés en bloc (data/contenu-adulte.json, rubrique editeurs).
 const CDN = 'https://img.prochaintome.fr/';
 
 /** Décision à partir des scores. bnf : résultat de loadBnf(dir, { tout: true }) ; conserver : Set d'adresses de séries à ne jamais retirer. */

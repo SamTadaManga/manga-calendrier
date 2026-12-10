@@ -1,6 +1,6 @@
 name: Contrôle des couvertures (modèle d'image)
 # Passe les couvertures du site dans un modèle de classification d'images (deepghs/anime_rating : safe / r15 / r18).
-# Une série dont la couverture est classée r18 (score ≥ 0,5), ou dont UNE couverture de tome ou du calendrier l'est, est retirée du site
+# Une série dont la couverture est classée r18 (score ≥ 0,85), ou dont UNE couverture de tome ou du calendrier l'est, est retirée du site
 # (data/contenu-adulte-images.json). Pour rétablir une série : data/contenu-adulte.json, rubrique « conserver ».
 # Chaque nuit à 4 h 17 UTC (après la mise à jour de 3 h 17) : 12 000 couvertures au plus : calendrier, puis séries, puis tomes. Lancement manuel possible.
 on:

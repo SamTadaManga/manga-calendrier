@@ -1459,9 +1459,9 @@ test('contrôle des couvertures : décision stricte à partir des scores du mod�
     { k: 'e', n: 'E', e: 'X', v: [['1', '9782344000119', 0]] }] };
   const vus = {
     'series/a': [0.97, 0.02],                                  // couverture de série : retirée
-    'isbn/9782344000041': [0.55, 0],                           // b : un seul tome au-dessus du seuil suffit
-    'isbn/9782344000072': [0.49, 0.9],                         // c : r15 élevé mais r18 sous le seuil : gardée
-    'series/d': [0.99, 0], 'cal/f/3': [0.8, 0], 'cal/e/1': [0.1, 0.1],
+    'isbn/9782344000041': [0.9, 0],                            // b : un seul tome au-dessus du seuil (0,85) suffit
+    'isbn/9782344000072': [0.84, 0.9],                         // c : r15 élevé mais r18 sous le seuil : gardée
+    'series/d': [0.99, 0], 'cal/f/3': [0.9, 0], 'cal/e/1': [0.1, 0.1],
   };
   const d = decider(vus, bnf, new Set(['d']));                  // d est dans « conserver »
   assert.deepEqual(Object.keys(d.series).sort(), ['a', 'b', 'f']);  // f : couverture du calendrier, série hors catalogue
