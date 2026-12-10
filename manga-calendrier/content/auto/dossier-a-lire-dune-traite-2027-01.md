@@ -12,6 +12,10 @@ Des séries dont l'histoire est terminée au Japon, donc sans suite de scénario
 
 Delcourt · comédie, drame, romance · Sora Mizuki · depuis 2017
 
+## [The Villainess Turns the Hourglass](/serie/the-villainess-turns-the-hourglass/)
+
+Delcourt · drame, fantasy, psychologique · Sansobi et Ttaelkkam · depuis 2020
+
 ## [Jujutsu Kaisen Modulo](/serie/jujutsu-kaisen-modulo/)
 
 Ki-oon · action, science-fiction, surnaturel · Gege Akutami et Yuuji Iwasaki · depuis 2025
@@ -27,7 +31,3 @@ Mangetsu · horreur, mystère · Kenji Sakaki · depuis 2022
 ## [Sakamoto Days](/serie/sakamoto-days/)
 
 Glénat · action, comédie · Yuuto  Suzuki · depuis 2020
-
-## [Comment en finir avec son ex](/serie/comment-en-finir-avec-son-ex/)
-
-Akata · comédie, drame, psychologique · Kyou Yoneshiro · depuis 2020

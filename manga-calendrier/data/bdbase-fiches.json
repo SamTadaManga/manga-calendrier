@@ -1540,7 +1540,7 @@
   }
  },
  "/manga/les-noces-veneneuses-4": {
-  "vu": "2026-12-02",
+  "vu": "2026-12-10",
   "row": {
    "date": "2027-01-13",
    "editeur": "Kazé",
@@ -1554,7 +1554,7 @@
   }
  },
  "/manga/rappa-furyo-ninjas-3": {
-  "vu": "2026-12-02",
+  "vu": "2026-12-10",
   "row": {
    "date": "2027-01-13",
    "editeur": "Kazé",
@@ -1568,7 +1568,7 @@
   }
  },
  "/manga/backstage-banri-3": {
-  "vu": "2026-12-02",
+  "vu": "2026-12-10",
   "row": {
    "date": "2027-01-20",
    "editeur": "Kazé",
@@ -1582,7 +1582,7 @@
   }
  },
  "/manga/ultimate-exorcist-kiyoshi-5": {
-  "vu": "2026-12-02",
+  "vu": "2026-12-10",
   "row": {
    "date": "2027-01-20",
    "editeur": "Kazé",
@@ -1596,7 +1596,7 @@
   }
  },
  "/manga/centuria-6": {
-  "vu": "2026-12-02",
+  "vu": "2026-12-10",
   "row": {
    "date": "2027-01-14",
    "editeur": "Kurokawa",
@@ -1610,7 +1610,7 @@
   }
  },
  "/manga/de-rouille-et-de-carats-vol-2": {
-  "vu": "2026-12-02",
+  "vu": "2026-12-10",
   "row": {
    "date": "2027-01-14",
    "editeur": "Kurokawa",
@@ -1638,7 +1638,7 @@
   }
  },
  "/manga/hima-ten-4": {
-  "vu": "2026-12-02",
+  "vu": "2026-12-10",
   "row": {
    "date": "2027-01-27",
    "editeur": "Panini Manga",
@@ -1652,7 +1652,7 @@
   }
  },
  "/manga/lycoris-recoil-8": {
-  "vu": "2026-12-02",
+  "vu": "2026-12-10",
   "row": {
    "date": "2027-01-27",
    "editeur": "Panini Manga",
@@ -1666,7 +1666,7 @@
   }
  },
  "/manga/please-save-my-earth-panini-7": {
-  "vu": "2026-12-02",
+  "vu": "2026-12-10",
   "row": {
    "date": "2027-01-27",
    "editeur": "Panini Manga",
@@ -1680,7 +1680,7 @@
   }
  },
  "/manga/teenager-rampage-3": {
-  "vu": "2026-12-02",
+  "vu": "2026-12-10",
   "row": {
    "date": "2027-01-27",
    "editeur": "Panini Manga",
@@ -1694,7 +1694,7 @@
   }
  },
  "/manga/the-shiunji-family-children-9": {
-  "vu": "2026-12-02",
+  "vu": "2026-12-10",
   "row": {
    "date": "2027-01-27",
    "editeur": "Panini Manga",
@@ -1774,6 +1774,48 @@
    "isbn": "9791070250556",
    "prix": null,
    "source": "https://www.bdbase.fr/manga/the-ogre-s-bride-4",
+   "cover": ""
+  }
+ },
+ "/manga/hotel-inhumans-4": {
+  "vu": "2026-12-10",
+  "row": {
+   "date": "2027-01-14",
+   "editeur": "Kurokawa",
+   "serie": "Hotel Inhumans",
+   "tome": "4",
+   "titre": "",
+   "isbn": "9791042022044",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/hotel-inhumans-4",
+   "cover": ""
+  }
+ },
+ "/manga/one-punch-man-36-incertitude": {
+  "vu": "2026-12-10",
+  "row": {
+   "date": "2027-01-14",
+   "editeur": "Kurokawa",
+   "serie": "One-Punch Man 36 Incertitude",
+   "tome": "",
+   "titre": "",
+   "isbn": "9791042023911",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/one-punch-man-36-incertitude",
+   "cover": ""
+  }
+ },
+ "/manga/soul-eater-perfect-edition-17": {
+  "vu": "2026-12-10",
+  "row": {
+   "date": "2027-01-14",
+   "editeur": "Kurokawa",
+   "serie": "Soul eater",
+   "tome": "17",
+   "titre": "",
+   "isbn": "9782380716177",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/soul-eater-perfect-edition-17",
    "cover": ""
   }
  }

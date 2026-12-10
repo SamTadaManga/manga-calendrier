@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T16:44:36.759Z",
+ "generatedAt": "2026-12-10T15:34:59.691Z",
  "seasons": [
   {
    "season": "FALL",
@@ -478,7 +478,7 @@
      "id": 200929,
      "t": "The Apothecary Diaries: The Late Lady’s Treasure",
      "f": "MOVIE",
-     "st": "NOT_YET_RELEASED",
+     "st": "FINISHED",
      "n": 1,
      "d": [
       2026,
@@ -763,31 +763,6 @@
      ]
     },
     {
-     "id": 204011,
-     "t": "PSYREN",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 0,
-     "d": [
-      2026,
-      10,
-      5
-     ],
-     "u": "https://anilist.co/anime/204011",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204011-j45RZoqYbdZK.jpg",
-     "g": [
-      "Action",
-      "Adventure",
-      "Sci-Fi"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00371866/psyren"
-      }
-     ]
-    },
-    {
      "id": 211778,
      "t": "The World's Strongest Witch",
      "f": "TV",
@@ -809,6 +784,31 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00384009/the-worlds-strongest-witch"
+      }
+     ]
+    },
+    {
+     "id": 204011,
+     "t": "PSYREN",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 0,
+     "d": [
+      2026,
+      10,
+      5
+     ],
+     "u": "https://anilist.co/anime/204011",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx204011-j45RZoqYbdZK.jpg",
+     "g": [
+      "Action",
+      "Adventure",
+      "Sci-Fi"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00371866/psyren"
       }
      ]
     },
@@ -1262,25 +1262,6 @@
      "s": []
     },
     {
-     "id": 188892,
-     "t": "Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai 2nd Season",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      6
-     ],
-     "u": "https://anilist.co/anime/188892",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188892-Ri32v0CZDL3z.png",
-     "g": [
-      "Comedy",
-      "Romance"
-     ],
-     "s": []
-    },
-    {
      "id": 216624,
      "t": "SSS-Class Revival Hunter",
      "f": "TV",
@@ -1297,6 +1278,25 @@
       "Action",
       "Adventure",
       "Fantasy"
+     ],
+     "s": []
+    },
+    {
+     "id": 188892,
+     "t": "Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai 2nd Season",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      6
+     ],
+     "u": "https://anilist.co/anime/188892",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188892-Ri32v0CZDL3z.png",
+     "g": [
+      "Comedy",
+      "Romance"
      ],
      "s": []
     },
@@ -1515,25 +1515,6 @@
      "s": []
     },
     {
-     "id": 207251,
-     "t": "Mairimashita! Iruma-kun: if Episode of Mafia",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 12,
-     "d": [
-      2027,
-      1,
-      4
-     ],
-     "u": "https://anilist.co/anime/207251",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg",
-     "g": [
-      "Action",
-      "Comedy"
-     ],
-     "s": []
-    },
-    {
      "id": 200578,
      "t": "Isshiki-san wa Koi wo Shiritai.",
      "f": "TV",
@@ -1550,6 +1531,25 @@
       "Action",
       "Comedy",
       "Ecchi"
+     ],
+     "s": []
+    },
+    {
+     "id": 207251,
+     "t": "Mairimashita! Iruma-kun: if Episode of Mafia",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 12,
+     "d": [
+      2027,
+      1,
+      4
+     ],
+     "u": "https://anilist.co/anime/207251",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg",
+     "g": [
+      "Action",
+      "Comedy"
      ],
      "s": []
     },
@@ -1592,6 +1592,25 @@
      "s": []
     },
     {
+     "id": 209661,
+     "t": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      4
+     ],
+     "u": "https://anilist.co/anime/209661",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209661-RHN7Jp3VPdFV.jpg",
+     "g": [
+      "Action",
+      "Fantasy"
+     ],
+     "s": []
+    },
+    {
      "id": 210199,
      "t": "The Fable 2nd Season",
      "f": "TV",
@@ -1608,25 +1627,6 @@
       "Action",
       "Comedy",
       "Drama"
-     ],
-     "s": []
-    },
-    {
-     "id": 209661,
-     "t": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      4
-     ],
-     "u": "https://anilist.co/anime/209661",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209661-RHN7Jp3VPdFV.jpg",
-     "g": [
-      "Action",
-      "Fantasy"
      ],
      "s": []
     },

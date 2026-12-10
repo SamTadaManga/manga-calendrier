@@ -278,7 +278,7 @@
    }
   },
   "berserk-prestige": {
-   "c": "2026-11-19",
+   "c": "2026-12-10",
    "a": [],
    "i": null
   },
@@ -6857,7 +6857,7 @@
    "i": null
   },
   "trigun-maximum-perfect-edition": {
-   "c": "2026-11-19",
+   "c": "2026-12-10",
    "a": [],
    "i": null
   },
@@ -32689,7 +32689,134 @@
     "y": 2017,
     "v": 2
    }
+  },
+  "hotel-inhumans": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 199426,
+     "t": "HOTEL INHUMANS Season 2",
+     "st": "RELEASING",
+     "f": "TV",
+     "u": "https://anilist.co/anime/199426",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GXJHM3G08/hotel-inhumans"
+      }
+     ]
+    },
+    {
+     "id": 184034,
+     "t": "HOTEL INHUMANS",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/184034",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GXJHM3G08/hotel-inhumans"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Ao Tajima"
+    ],
+    "sc": [
+     "Ao Tajima"
+    ],
+    "ar": [
+     "Ao Tajima"
+    ],
+    "g": [
+     "Action",
+     "Drama"
+    ],
+    "st": "FINISHED",
+    "y": 2021,
+    "v": 2
+   }
+  },
+  "noblesse": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 21629,
+     "t": "Noblesse: Awakening",
+     "st": "FINISHED",
+     "f": "ONA",
+     "u": "https://anilist.co/anime/21629",
+     "s": []
+    },
+    {
+     "id": 116005,
+     "t": "Noblesse",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/116005",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/noblesse"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Jae-Ho Son",
+     "Gwang-Su Lee"
+    ],
+    "sc": [
+     "Jae-Ho Son"
+    ],
+    "ar": [
+     "Gwang-Su Lee"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Supernatural"
+    ],
+    "st": "FINISHED",
+    "y": 2007,
+    "v": 2
+   }
+  },
+  "one-punch-man-36-incertitude": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null
+  },
+  "the-villainess-turns-the-hourglass": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Sansobi",
+     "Ttaelkkam",
+     "BABARA"
+    ],
+    "sc": [
+     "Ttaelkkam"
+    ],
+    "ar": [
+     "BABARA"
+    ],
+    "g": [
+     "Drama",
+     "Fantasy",
+     "Psychological",
+     "Romance"
+    ],
+    "st": "FINISHED",
+    "y": 2020,
+    "v": 2
+   }
   }
  },
- "generatedAt": "2026-12-09T16:44:31.172Z"
+ "generatedAt": "2026-12-10T15:34:54.051Z"
 }
