@@ -1,7 +1,7 @@
 ---
-title: "Manga : 7 changements dans les plannings du jeudi 10 décembre 2026"
+title: "Manga : 9 changements dans les plannings du jeudi 10 décembre 2026"
 date: 2026-12-10
-description: "7 tomes reportés, avancés, annoncés ou retirés des plannings le jeudi 10 décembre 2026."
+description: "9 tomes reportés, avancés, annoncés ou retirés des plannings le jeudi 10 décembre 2026."
 auto: true
 draft: false
 ---
@@ -12,9 +12,13 @@ Voici ce qui a bougé dans les plannings manga des éditeurs le jeudi 10 décemb
 
 - **Alt** (Akata) : du mer. 3 févr. au mer. 17 févr. ([fiche éditeur](https://www.akata.fr/publications/les-filles-dawajima-t4))
   → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
+- **Alt** (Akata) : du mer. 3 févr. au mer. 17 févr. ([fiche éditeur](https://www.akata.fr/publications/les-filles-dawajima-t4))
+  → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 
 ## Avancés
 
+- **Alt** (Akata) : du mer. 17 févr. au mer. 3 févr. ([fiche éditeur](https://www.akata.fr/publications/lights-drag-action-t2))
+  → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 - **Alt** (Akata) : du mer. 17 févr. au mer. 3 févr. ([fiche éditeur](https://www.akata.fr/publications/lights-drag-action-t2))
   → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
 
@@ -29,5 +33,6 @@ Voici ce qui a bougé dans les plannings manga des éditeurs le jeudi 10 décemb
 - **One-Punch Man 36 Incertitude** (Kurokawa) : sortie le jeu. 14 janv. ([fiche éditeur](https://www.bdbase.fr/manga/one-punch-man-36-incertitude))
   → [Page de la série](/serie/one-punch-man-36-incertitude/) · [Calendrier manga](/manga/)
 - **Soul eater tome 17** (Kurokawa) : sortie le jeu. 14 janv. ([fiche éditeur](https://www.bdbase.fr/manga/soul-eater-perfect-edition-17))
+  → [Page de la série](/serie/soul-eater/) · [Calendrier manga](/manga/)
 
 Les éditeurs peuvent corriger leurs dates à tout moment : la fiche de chaque tome fait foi.

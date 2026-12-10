@@ -1,18 +1,20 @@
 ---
 title: "Meian : les sorties manga de décembre 2026"
 date: 2026-12-01
-description: "10 sorties manga Meian annoncées pour décembre 2026."
+description: "12 sorties manga Meian annoncées pour décembre 2026."
 auto: true
 draft: false
 ---
 
-Meian publie 10 références manga en décembre 2026. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/decembre-2026/).
+Meian publie 12 références manga en décembre 2026. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/decembre-2026/).
 
 - **sam. 12 déc.** · [Hanma Baki - Son of Ogre tome 17](/serie/hanma-baki-son-of-ogre/)
 - **sam. 12 déc.** · [Hanma Baki - Son of Ogre tome 18](/serie/hanma-baki-son-of-ogre/)
 - **sam. 12 déc.** · [Hanma Baki - Son of Ogre tome 19](/serie/hanma-baki-son-of-ogre/)
 - **sam. 12 déc.** · [Hanma Baki - Son of Ogre tome 20](/serie/hanma-baki-son-of-ogre/)
 - **sam. 12 déc.** · [Hanma Baki - Son of Ogre tome 21](/serie/hanma-baki-son-of-ogre/)
+- **mer. 30 déc.** · [Baki Gaiden - Scarface tome 5](/serie/baki-gaiden-scarface/)
+- **mer. 30 déc.** · [Baki Gaiden - Scarface tome 6](/serie/baki-gaiden-scarface/)
 - **mer. 30 déc.** · [Gannibal Deluxe Edition tome 3](/serie/gannibal-deluxe-edition/)
 - **mer. 30 déc.** · [Gannibal Deluxe Edition tome 4](/serie/gannibal-deluxe-edition/)
 - **mer. 30 déc.** · [Sono Mono. Nochi ni... tome 3](/serie/sono-mono-nochi-ni/)

@@ -2490,7 +2490,7 @@
    }
   },
   "you-rock-me": {
-   "c": "2026-10-26",
+   "c": "2026-12-10",
    "a": [],
    "i": {
     "au": [
@@ -3584,7 +3584,7 @@
    "i": null
   },
   "all-guy-s-mixer": {
-   "c": "2026-10-27",
+   "c": "2026-12-10",
    "a": [],
    "i": null
   },
@@ -4260,7 +4260,7 @@
    }
   },
   "baki-gaiden-scarface": {
-   "c": "2026-10-27",
+   "c": "2026-12-10",
    "a": [],
    "i": {
     "au": [
@@ -4619,9 +4619,10 @@
    "i": null
   },
   "moi-quand-je-me-reincarne-en-slime": {
-   "c": "2026-10-27",
+   "c": "2026-12-10",
    "a": [],
-   "i": null
+   "i": null,
+   "cat": 1
   },
   "mon-chat-a-tout-faire-est-encore-tout-deprime": {
    "c": "2026-11-17",
@@ -32816,7 +32817,2769 @@
     "y": 2020,
     "v": 2
    }
+  },
+  "choujin-x": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Sui Ishida"
+    ],
+    "sc": [
+     "Sui Ishida"
+    ],
+    "ar": [
+     "Sui Ishida"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy",
+     "Psychological"
+    ],
+    "st": "RELEASING",
+    "y": 2021,
+    "v": 2
+   }
+  },
+  "soul-eater": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 3588,
+     "t": "Soul Eater",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/3588",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/soul-eater"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Atsushi Ookubo"
+    ],
+    "sc": [
+     "Atsushi Ookubo"
+    ],
+    "ar": [
+     "Atsushi Ookubo"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Fantasy",
+     "Supernatural"
+    ],
+    "st": "FINISHED",
+    "y": 2003,
+    "v": 2
+   }
+  },
+  "the-regalia-of-the-underdog": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Shinachiku"
+    ],
+    "sc": [
+     "Shinachiku"
+    ],
+    "ar": [
+     "Shinachiku"
+    ],
+    "g": [
+     "Action",
+     "Comedy",
+     "Fantasy"
+    ],
+    "st": "RELEASING",
+    "y": 2024,
+    "v": 2
+   }
+  },
+  "x-men": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Rei Nakahara",
+     "Miyako Cojima",
+     "Hiroshi Higuchi"
+    ],
+    "sc": [
+     "Rei Nakahara",
+     "Miyako Cojima",
+     "Hiroshi Higuchi"
+    ],
+    "ar": [
+     "Rei Nakahara",
+     "Miyako Cojima",
+     "Hiroshi Higuchi"
+    ],
+    "g": [
+     "Action",
+     "Drama"
+    ],
+    "st": "FINISHED",
+    "y": 1998,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "one-piece": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 21,
+     "t": "ONE PIECE",
+     "st": "RELEASING",
+     "f": "TV",
+     "u": "https://anilist.co/anime/21",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80107103"
+      }
+     ]
+    },
+    {
+     "id": 171630,
+     "t": "THE ONE PIECE",
+     "st": "NOT_YET_RELEASED",
+     "f": "ONA",
+     "u": "https://anilist.co/anime/171630",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/81594317"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Eiichirou Oda"
+    ],
+    "sc": [
+     "Eiichirou Oda"
+    ],
+    "ar": [
+     "Eiichirou Oda"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Fantasy"
+    ],
+    "st": "RELEASING",
+    "y": 1997,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "dragon-ball": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 6033,
+     "t": "Dragon Ball Z Kai",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/6033",
+     "s": []
+    },
+    {
+     "id": 223,
+     "t": "Dragon Ball",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/223",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/dragon-ball"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Akira Toriyama"
+    ],
+    "sc": [
+     "Akira Toriyama"
+    ],
+    "ar": [
+     "Akira Toriyama"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Fantasy",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 1984,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "ippo": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "est em"
+    ],
+    "sc": [
+     "est em"
+    ],
+    "ar": [
+     "est em"
+    ],
+    "g": [
+     "Drama",
+     "Slice of Life"
+    ],
+    "st": "FINISHED",
+    "y": 2012,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "etoile-filante": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "fairy-tail": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Hiro Mashima",
+     "Miu Kawasaki"
+    ],
+    "sc": [
+     "Miu Kawasaki"
+    ],
+    "ar": [
+     "Hiro Mashima"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Fantasy"
+    ],
+    "st": "FINISHED",
+    "y": 2012,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "l-attaque-des-titans": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 16498,
+     "t": "Attack on Titan",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/16498",
+     "s": []
+    },
+    {
+     "id": 20691,
+     "t": "Attack on Titan Part I: Crimson Bow and Arrow",
+     "st": "FINISHED",
+     "f": "MOVIE",
+     "u": "https://anilist.co/anime/20691",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Hajime Isayama"
+    ],
+    "sc": [
+     "Hajime Isayama"
+    ],
+    "ar": [
+     "Hajime Isayama"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Fantasy",
+     "Mystery"
+    ],
+    "st": "FINISHED",
+    "y": 2009,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "metamorphose": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "gto": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 245,
+     "t": "GTO: Great Teacher Onizuka",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/245",
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/dp/B07HSVKWYN/"
+      },
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/browse?jbv=80124041"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Tooru Fujisawa"
+    ],
+    "sc": [
+     "Tooru Fujisawa"
+    ],
+    "ar": [
+     "Tooru Fujisawa"
+    ],
+    "g": [
+     "Action",
+     "Comedy",
+     "Drama",
+     "Ecchi"
+    ],
+    "st": "FINISHED",
+    "y": 1997,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "demon-slayer": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "ombres-et-lumieres": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "gunnm": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Yukito Kishiro"
+    ],
+    "sc": [
+     "Yukito Kishiro"
+    ],
+    "ar": [
+     "Yukito Kishiro"
+    ],
+    "g": [
+     "Action",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 1990,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "mythes-et-legendes": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "fullmetal-alchemist": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 5114,
+     "t": "Fullmetal Alchemist: Brotherhood",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/5114",
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/One-All/dp/B002T8C202/ref=sr_1_52/146-1307517-0174061?s=instant-video&rps=1&ie=UTF8&qid=1528858933&sr=1-52&refinements=p_n_theme_browse-bin%3A2650364011%2Cp_85%3A2470955011%2Cp_n_entity_type%3A14069184011%7C14069185011"
+      },
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/70204981"
+      }
+     ]
+    },
+    {
+     "id": 121,
+     "t": "Fullmetal Alchemist",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/121",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/70204980"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Hiromu Arakawa"
+    ],
+    "sc": [
+     "Hiromu Arakawa"
+    ],
+    "ar": [
+     "Hiromu Arakawa"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Drama",
+     "Fantasy"
+    ],
+    "st": "FINISHED",
+    "y": 2001,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "slam-dunk": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 170,
+     "t": "Slam Dunk",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/170",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/70024218"
+      }
+     ]
+    },
+    {
+     "id": 128207,
+     "t": "THE FIRST SLAM DUNK",
+     "st": "FINISHED",
+     "f": "MOVIE",
+     "u": "https://anilist.co/anime/128207",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/81765372"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Takehiko Inoue"
+    ],
+    "sc": [
+     "Takehiko Inoue"
+    ],
+    "ar": [
+     "Takehiko Inoue"
+    ],
+    "g": [
+     "Comedy",
+     "Drama",
+     "Sports"
+    ],
+    "st": "FINISHED",
+    "y": 1990,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "chihayafuru": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 10800,
+     "t": "Chihayafuru",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/10800",
+     "s": []
+    },
+    {
+     "id": 14397,
+     "t": "Chihayafuru 2",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/14397",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Yuki Suetsugu"
+    ],
+    "sc": [
+     "Yuki Suetsugu"
+    ],
+    "ar": [
+     "Yuki Suetsugu"
+    ],
+    "g": [
+     "Drama",
+     "Romance",
+     "Sports"
+    ],
+    "st": "FINISHED",
+    "y": 2007,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "samurai-deeper-kyo": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 419,
+     "t": "SAMURAI DEEPER KYO",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/419",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Akimine Kamijo"
+    ],
+    "sc": [
+     "Akimine Kamijo"
+    ],
+    "ar": [
+     "Akimine Kamijo"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Comedy"
+    ],
+    "st": "FINISHED",
+    "y": 1999,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "hokuto-no-ken": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 213627,
+     "t": "Hokuto no Ken: FIST OF THE NORTH STAR Part 2",
+     "st": "NOT_YET_RELEASED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/213627",
+     "s": []
+    },
+    {
+     "id": 1358,
+     "t": "Fist of the North Star Movie",
+     "st": "FINISHED",
+     "f": "MOVIE",
+     "u": "https://anilist.co/anime/1358",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Tetsuo Hara",
+     "Yoshiyuki Okamura"
+    ],
+    "sc": [
+     "Yoshiyuki Okamura"
+    ],
+    "ar": [
+     "Tetsuo Hara"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 1983,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "gantz": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 384,
+     "t": "Gantz",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/384",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80133769"
+      }
+     ]
+    },
+    {
+     "id": 395,
+     "t": "Gantz: Second Stage",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/395",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80133769"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Hiroya Oku"
+    ],
+    "sc": [
+     "Hiroya Oku"
+    ],
+    "ar": [
+     "Hiroya Oku"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Ecchi",
+     "Horror",
+     "Psychological"
+    ],
+    "st": "FINISHED",
+    "y": 2000,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "kuroko-s-basket": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Tadatoshi Fujimaki"
+    ],
+    "sc": [
+     "Tadatoshi Fujimaki"
+    ],
+    "ar": [
+     "Tadatoshi Fujimaki"
+    ],
+    "g": [
+     "Comedy",
+     "Sports"
+    ],
+    "st": "FINISHED",
+    "y": 2007,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "berserk": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 33,
+     "t": "Berserk",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/33",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80243876"
+      }
+     ]
+    },
+    {
+     "id": 10218,
+     "t": "Berserk: The Golden Age Arc I - The Egg of the King",
+     "st": "FINISHED",
+     "f": "MOVIE",
+     "u": "https://anilist.co/anime/10218",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/70258995"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Kentarou Miura",
+     "Studio Gaga"
+    ],
+    "sc": [
+     "Kentarou Miura",
+     "Studio Gaga"
+    ],
+    "ar": [
+     "Kentarou Miura",
+     "Studio Gaga"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Horror"
+    ],
+    "st": "RELEASING",
+    "y": 1989,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "la-divine-comedie": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "coq-de-combat": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Akio Tanaka",
+     "Izou Hashimoto"
+    ],
+    "sc": [
+     "Akio Tanaka",
+     "Izou Hashimoto"
+    ],
+    "ar": [
+     "Akio Tanaka"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Psychological",
+     "Sports"
+    ],
+    "st": "FINISHED",
+    "y": 1998,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "dreamland": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "star-wars": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Hongjacga"
+    ],
+    "sc": [
+     "Hongjacga"
+    ],
+    "ar": [
+     "Hongjacga"
+    ],
+    "g": [
+     "Action",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 2015,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "beck": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 57,
+     "t": "Beck: Mongolian Chop Squad",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/57",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Harold Sakuishi"
+    ],
+    "sc": [
+     "Harold Sakuishi"
+    ],
+    "ar": [
+     "Harold Sakuishi"
+    ],
+    "g": [
+     "Comedy",
+     "Drama",
+     "Music",
+     "Romance",
+     "Slice of Life"
+    ],
+    "st": "FINISHED",
+    "y": 2000,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "seven-deadly-sins": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "gaia": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "free-fight": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "one-punch-man": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 204747,
+     "t": "One Punch Man Season 3 Part 2",
+     "st": "NOT_YET_RELEASED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/204747",
+     "s": []
+    },
+    {
+     "id": 21087,
+     "t": "One-Punch Man",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/21087",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80117291"
+      },
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/G63K98PZ6/one-punch-man"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Yuusuke Murata",
+     "ONE"
+    ],
+    "sc": [
+     "ONE"
+    ],
+    "ar": [
+     "Yuusuke Murata"
+    ],
+    "g": [
+     "Action",
+     "Comedy",
+     "Sci-Fi",
+     "Supernatural"
+    ],
+    "st": "RELEASING",
+    "y": 2012,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "prince-du-tennis": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 22,
+     "t": "The Prince of Tennis",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/22",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://crunchyroll.com/series/G79H23V91/the-prince-of-tennis"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Takeshi Konomi"
+    ],
+    "sc": [
+     "Takeshi Konomi"
+    ],
+    "ar": [
+     "Takeshi Konomi"
+    ],
+    "g": [
+     "Comedy",
+     "Sports"
+    ],
+    "st": "FINISHED",
+    "y": 1999,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "mobile-suit-gundam": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 80,
+     "t": "Mobile Suit Gundam",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/80",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/watch/80124040"
+      },
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/mobile-suit-gundam"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Haruhiko Mikimoto",
+     "Yoshiyuki Tomino",
+     "Yoshinobu Aohachi"
+    ],
+    "sc": [
+     "Yoshiyuki Tomino"
+    ],
+    "ar": [
+     "Haruhiko Mikimoto",
+     "Yoshinobu Aohachi"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 1979,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "ao-ashi": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "tsunami": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "arion": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 791,
+     "t": "Neo Heroic Fantasia Arion",
+     "st": "FINISHED",
+     "f": "MOVIE",
+     "u": "https://anilist.co/anime/791",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Yoshikazu Yasuhiko"
+    ],
+    "sc": [
+     "Yoshikazu Yasuhiko"
+    ],
+    "ar": [
+     "Yoshikazu Yasuhiko"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Supernatural"
+    ],
+    "st": "FINISHED",
+    "y": 1979,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "fire-force": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 105310,
+     "t": "Fire Force",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/105310",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/fire-force"
+      },
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/81143589"
+      }
+     ]
+    },
+    {
+     "id": 114236,
+     "t": "Fire Force Season 2",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/114236",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/fire-force"
+      },
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/81143589"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Atsushi Ookubo"
+    ],
+    "sc": [
+     "Atsushi Ookubo"
+    ],
+    "ar": [
+     "Atsushi Ookubo"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Sci-Fi",
+     "Supernatural"
+    ],
+    "st": "FINISHED",
+    "y": 2015,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "gilgamesh": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 385,
+     "t": "Gilgamesh",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/385",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Shoutarou Ishinomori"
+    ],
+    "sc": [
+     "Shoutarou Ishinomori"
+    ],
+    "ar": [
+     "Shoutarou Ishinomori"
+    ],
+    "g": [
+     "Drama",
+     "Sci-Fi",
+     "Supernatural"
+    ],
+    "st": "FINISHED",
+    "y": 1976,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "mutafukaz": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "captain-tsubasa": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 2116,
+     "t": "Captain Tsubasa",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/2116",
+     "s": []
+    },
+    {
+     "id": 100745,
+     "t": "Captain Tsubasa (2018)",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/100745",
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.primevideo.com/-/es/detail/0GQKDRGVI70US2HWVJ9CBTJ9E6/ref=atv_sr_fle_c_Tn74RA_1_1_1?sr=1-1&pageTypeIdSource=ASIN&pageTypeId=B089V64JR7&qid=1702631474597"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Youichi Takahashi"
+    ],
+    "sc": [
+     "Youichi Takahashi"
+    ],
+    "ar": [
+     "Youichi Takahashi"
+    ],
+    "g": [
+     "Drama",
+     "Sports"
+    ],
+    "st": "FINISHED",
+    "y": 1981,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "dream-team": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Tuna Can"
+    ],
+    "sc": [
+     "Tuna Can"
+    ],
+    "ar": [
+     "Tuna Can"
+    ],
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance",
+     "Slice of Life"
+    ],
+    "st": "FINISHED",
+    "y": 2016,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "climax": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Bohra Naono",
+     "Naomi Watari"
+    ],
+    "sc": [
+     "Bohra Naono",
+     "Naomi Watari"
+    ],
+    "ar": [
+     "Bohra Naono",
+     "Naomi Watari"
+    ],
+    "g": [],
+    "st": "FINISHED",
+    "y": 2008,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "higanjima": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 97715,
+     "t": "Higanjima X",
+     "st": "FINISHED",
+     "f": "ONA",
+     "u": "https://anilist.co/anime/97715",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Kouji Matsumoto"
+    ],
+    "sc": [
+     "Kouji Matsumoto"
+    ],
+    "ar": [
+     "Kouji Matsumoto"
+    ],
+    "g": [
+     "Fantasy",
+     "Horror"
+    ],
+    "st": "FINISHED",
+    "y": 2002,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "angel": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Shintarou Kago"
+    ],
+    "sc": [
+     "Shintarou Kago"
+    ],
+    "ar": [
+     "Shintarou Kago"
+    ],
+    "g": [
+     "Comedy",
+     "Horror"
+    ],
+    "st": "FINISHED",
+    "y": 2014,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "claymore": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 1818,
+     "t": "Claymore",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/1818",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/claymore"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Norihiro Yagi",
+     "Sabrina Heep"
+    ],
+    "sc": [
+     "Norihiro Yagi"
+    ],
+    "ar": [
+     "Norihiro Yagi"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Fantasy",
+     "Horror"
+    ],
+    "st": "FINISHED",
+    "y": 2001,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "bakemonogatari": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Ito Oogure"
+    ],
+    "sc": [
+     "Ito Oogure"
+    ],
+    "ar": [
+     "Ito Oogure"
+    ],
+    "g": [
+     "Action",
+     "Comedy",
+     "Drama",
+     "Mystery",
+     "Romance"
+    ],
+    "st": "FINISHED",
+    "y": 2018,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "dedale": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "prison-school": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 20807,
+     "t": "Prison School",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/20807",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/prison-school"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Akira Hiramoto"
+    ],
+    "sc": [
+     "Akira Hiramoto"
+    ],
+    "ar": [
+     "Akira Hiramoto"
+    ],
+    "g": [
+     "Comedy",
+     "Ecchi",
+     "Psychological",
+     "Romance"
+    ],
+    "st": "FINISHED",
+    "y": 2011,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "terra-formars": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 20629,
+     "t": "Terra Formars",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/20629",
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/gp/video/detail/B0FK5ZFSGQ/ref=atv_hm_hom_c_OB2a1744_brws_1_76?jic=172|CgtmcmVld2l0aGFkcwoMbHVuYXN0YW5kYXJkEgxzdWJzY3JpcHRpb24SBHN2b2RSUAoxYW16bjEuZHYuZ3RpLmQwYWVlMWQ0LTAwYWQtZjE3Mi1kYmZkLTdjZWM3Nzc2M2M1ORIbChkKDFNVQlNDUklQVElPThIJG"
+      }
+     ]
+    },
+    {
+     "id": 21300,
+     "t": "Terra Formars: Revenge",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/21300",
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/gp/video/detail/B0GW2YWLF8/ref=atv_dp_season_select_s2?jic=172|CgtmcmVld2l0aGFkcwoMbHVuYXN0YW5kYXJkEgxzdWJzY3JpcHRpb24SBHN2b2RSUAoxYW16bjEuZHYuZ3RpLmQwYWVlMWQ0LTAwYWQtZjE3Mi1kYmZkLTdjZWM3Nzc2M2M1ORIbChkKDFNVQlNDUklQVElPThIJGgdicml0Y"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Kenichi Tachibana",
+     "Yuu Sasuga"
+    ],
+    "sc": [
+     "Yuu Sasuga"
+    ],
+    "ar": [
+     "Kenichi Tachibana"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Horror",
+     "Sci-Fi"
+    ],
+    "st": "RELEASING",
+    "y": 2011,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "vertical": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Shinichi Ishizuka"
+    ],
+    "sc": [
+     "Shinichi Ishizuka"
+    ],
+    "ar": [
+     "Shinichi Ishizuka"
+    ],
+    "g": [
+     "Drama",
+     "Slice of Life"
+    ],
+    "st": "FINISHED",
+    "y": 2003,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "hinomaru-sumo": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 100990,
+     "t": "Hinomaru Sumo",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/100990",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/hinomaru-sumo"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Kawada"
+    ],
+    "sc": [
+     "Kawada"
+    ],
+    "ar": [
+     "Kawada"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Sports"
+    ],
+    "st": "FINISHED",
+    "y": 2014,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "btooom": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 14345,
+     "t": "BTOOOM!",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/14345",
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/dp/B07X3YD9YP/"
+      },
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80052713"
+      },
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GYGGV94PY/btooom/"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Junya Inoue"
+    ],
+    "sc": [
+     "Junya Inoue"
+    ],
+    "ar": [
+     "Junya Inoue"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Ecchi",
+     "Psychological",
+     "Romance"
+    ],
+    "st": "FINISHED",
+    "y": 2009,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "kengan-ashura": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 100891,
+     "t": "KENGAN ASHURA Part I",
+     "st": "FINISHED",
+     "f": "ONA",
+     "u": "https://anilist.co/anime/100891",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80992228"
+      }
+     ]
+    },
+    {
+     "id": 111048,
+     "t": "KENGAN ASHURA Part II",
+     "st": "FINISHED",
+     "f": "ONA",
+     "u": "https://anilist.co/anime/111048",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80992228"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Daromeon",
+     "Yabako Sandrovich"
+    ],
+    "sc": [
+     "Yabako Sandrovich"
+    ],
+    "ar": [
+     "Daromeon"
+    ],
+    "g": [
+     "Action",
+     "Sports"
+    ],
+    "st": "FINISHED",
+    "y": 2012,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "kengan-omega": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Daromeon",
+     "Yabako Sandrovich"
+    ],
+    "sc": [
+     "Yabako Sandrovich"
+    ],
+    "ar": [
+     "Daromeon"
+    ],
+    "g": [
+     "Action",
+     "Sports"
+    ],
+    "st": "RELEASING",
+    "y": 2019,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "my-home-hero": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 151189,
+     "t": "My Home Hero",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/151189",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GG5H5X389/my-home-hero"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Masashi Asaki",
+     "Naoki Yamakawa"
+    ],
+    "sc": [
+     "Naoki Yamakawa"
+    ],
+    "ar": [
+     "Masashi Asaki"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Thriller"
+    ],
+    "st": "FINISHED",
+    "y": 2017,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "octave": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Yuuki Kamatani"
+    ],
+    "sc": [
+     "Yuuki Kamatani"
+    ],
+    "ar": [
+     "Yuuki Kamatani"
+    ],
+    "g": [
+     "Drama",
+     "Slice of Life"
+    ],
+    "st": "FINISHED",
+    "y": 2010,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "fantome": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "les-aventures-de-kirby-dans-les-etoiles": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "mpd-psycho": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Shouu Tajima",
+     "Eiji Ootsuka"
+    ],
+    "sc": [
+     "Eiji Ootsuka"
+    ],
+    "ar": [
+     "Shouu Tajima"
+    ],
+    "g": [
+     "Mystery",
+     "Psychological"
+    ],
+    "st": "FINISHED",
+    "y": 1996,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "que-sa-volonte-soit-faite": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "008-apprenti-espion": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Shun Matsuena"
+    ],
+    "sc": [
+     "Shun Matsuena"
+    ],
+    "ar": [
+     "Shun Matsuena"
+    ],
+    "g": [
+     "Action",
+     "Comedy",
+     "Fantasy"
+    ],
+    "st": "FINISHED",
+    "y": 2018,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "grand-blue": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 217136,
+     "t": "Grand Blue Season 4",
+     "st": "NOT_YET_RELEASED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/217136",
+     "s": []
+    },
+    {
+     "id": 100922,
+     "t": "Grand Blue Dreaming",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/100922",
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/dp/B07FFW6Q7Y"
+      },
+      {
+       "n": "Netflix",
+       "u": "https://netflix.com/jp-en/title/81169530"
+      },
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GNVHKN94W/grand-blue-dreaming"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Kenji Inoue",
+     "Kimitake Yoshioka"
+    ],
+    "sc": [
+     "Kenji Inoue"
+    ],
+    "ar": [
+     "Kimitake Yoshioka"
+    ],
+    "g": [
+     "Comedy",
+     "Romance",
+     "Slice of Life",
+     "Sports"
+    ],
+    "st": "RELEASING",
+    "y": 2014,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "out": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Shoko Hidaka"
+    ],
+    "sc": [
+     "Shoko Hidaka"
+    ],
+    "ar": [
+     "Shoko Hidaka"
+    ],
+    "g": [
+     "Drama"
+    ],
+    "st": "FINISHED",
+    "y": 2005,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "the-x-files": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Mikiya Mochizuki",
+     "Sen Inoue",
+     "Kazumi Kakizaki",
+     "Shuuhou Itahashi"
+    ],
+    "sc": [
+     "Mikiya Mochizuki",
+     "Sen Inoue",
+     "Kazumi Kakizaki"
+    ],
+    "ar": [
+     "Mikiya Mochizuki",
+     "Sen Inoue",
+     "Kazumi Kakizaki"
+    ],
+    "g": [
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Horror",
+     "Mystery"
+    ],
+    "st": "FINISHED",
+    "y": 1996,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "ultraman": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 100663,
+     "t": "ULTRAMAN",
+     "st": "FINISHED",
+     "f": "ONA",
+     "u": "https://anilist.co/anime/100663",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80231373"
+      }
+     ]
+    },
+    {
+     "id": 109911,
+     "t": "ULTRAMAN Season 2",
+     "st": "FINISHED",
+     "f": "ONA",
+     "u": "https://anilist.co/anime/109911",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80231373"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Eiichi Shimizu",
+     "Tomohiro Shimoguchi"
+    ],
+    "sc": [
+     "Eiichi Shimizu"
+    ],
+    "ar": [
+     "Tomohiro Shimoguchi"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Sci-Fi"
+    ],
+    "st": "RELEASING",
+    "y": 2011,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "freaks-squeele": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "petales-de-reincarnation": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "the-fable": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 210199,
+     "t": "The Fable 2nd Season",
+     "st": "NOT_YET_RELEASED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/210199",
+     "s": []
+    },
+    {
+     "id": 166910,
+     "t": "The Fable",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/166910",
+     "s": [
+      {
+       "n": "Disney+",
+       "u": "https://www.disneyplus.com/series/the-fable/5lo11H9f2Cg4"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Katsuhisa Minami"
+    ],
+    "sc": [
+     "Katsuhisa Minami"
+    ],
+    "ar": [
+     "Katsuhisa Minami"
+    ],
+    "g": [
+     "Action",
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "st": "FINISHED",
+    "y": 2014,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "bobobo-bo-bo-bobo": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 1050,
+     "t": "Bobobo-bo Bo-bobo",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/1050",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Yoshio Sawai"
+    ],
+    "sc": [
+     "Yoshio Sawai"
+    ],
+    "ar": [
+     "Yoshio Sawai"
+    ],
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 2001,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "i-am-a-hero": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Kengo Hanazawa"
+    ],
+    "sc": [
+     "Kengo Hanazawa"
+    ],
+    "ar": [
+     "Kengo Hanazawa"
+    ],
+    "g": [
+     "Action",
+     "Horror",
+     "Psychological"
+    ],
+    "st": "FINISHED",
+    "y": 2009,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "tokyo-ghoul": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 20605,
+     "t": "Tokyo Ghoul",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/20605",
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/gp/video/detail/B015O6OK4G/"
+      },
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/en-gb/tokyo-ghoul"
+      },
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80023687"
+      }
+     ]
+    },
+    {
+     "id": 20850,
+     "t": "Tokyo Ghoul √A",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/20850",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80023687"
+      },
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/gp/video/detail/B01G4MBYZW/"
+      },
+      {
+       "n": "Crunchyroll",
+       "u": "https://crunchyroll.com/tokyo-ghoul"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Sui Ishida"
+    ],
+    "sc": [
+     "Sui Ishida"
+    ],
+    "ar": [
+     "Sui Ishida"
+    ],
+    "g": [
+     "Action",
+     "Horror",
+     "Mystery",
+     "Psychological",
+     "Supernatural"
+    ],
+    "st": "FINISHED",
+    "y": 2011,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "hikaru-no-go": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 135,
+     "t": "Hikaru no Go",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/135",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/hikaru-no-go"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Takeshi Obata",
+     "Yumi Hotta"
+    ],
+    "sc": [
+     "Yumi Hotta"
+    ],
+    "ar": [
+     "Takeshi Obata"
+    ],
+    "g": [
+     "Comedy",
+     "Drama",
+     "Psychological",
+     "Sports",
+     "Supernatural"
+    ],
+    "st": "FINISHED",
+    "y": 1998,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "issak": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Ji-Hyeong Song",
+     "Shinji Makari"
+    ],
+    "sc": [
+     "Shinji Makari"
+    ],
+    "ar": [
+     "Ji-Hyeong Song"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama"
+    ],
+    "st": "FINISHED",
+    "y": 2017,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "monstres-cie": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "parasite": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 20623,
+     "t": "Parasyte -the maxim-",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/20623",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80191008"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Hitoshi Iwaaki"
+    ],
+    "sc": [
+     "Hitoshi Iwaaki"
+    ],
+    "ar": [
+     "Hitoshi Iwaaki"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Horror",
+     "Psychological",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 1989,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "princesse-resurrection": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "sur-la-pointe-des-pieds": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "holyland": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Kouji Mori"
+    ],
+    "sc": [
+     "Kouji Mori"
+    ],
+    "ar": [
+     "Kouji Mori"
+    ],
+    "g": [
+     "Action",
+     "Psychological"
+    ],
+    "st": "FINISHED",
+    "y": 2000,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "king-of-ants": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Nagahisa Tsukawaki",
+     "Ryu Itou"
+    ],
+    "sc": [
+     "Nagahisa Tsukawaki"
+    ],
+    "ar": [
+     "Ryu Itou"
+    ],
+    "g": [
+     "Action"
+    ],
+    "st": "RELEASING",
+    "y": 2015,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "noritaka": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "soumission": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "a-quoi-tu-joues-ayumu": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "ajin": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 21341,
+     "t": "AJIN: Demi-Human",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/21341",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/gb/title/80043576"
+      }
+     ]
+    },
+    {
+     "id": 21799,
+     "t": "AJIN: Demi-Human 2",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/21799",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80043576"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Gamon Sakurai",
+     "Tsuina Miura"
+    ],
+    "sc": [
+     "Gamon Sakurai"
+    ],
+    "ar": [
+     "Gamon Sakurai"
+    ],
+    "g": [
+     "Action",
+     "Horror",
+     "Mystery",
+     "Psychological",
+     "Supernatural"
+    ],
+    "st": "FINISHED",
+    "y": 2012,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "beet": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "kaikan-phrase": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 1021,
+     "t": "Kaikan Phrase",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/1021",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Mayu Shinjou"
+    ],
+    "sc": [
+     "Mayu Shinjou"
+    ],
+    "ar": [
+     "Mayu Shinjou"
+    ],
+    "g": [
+     "Drama",
+     "Ecchi",
+     "Music",
+     "Romance"
+    ],
+    "st": "FINISHED",
+    "y": 1996,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "kasane": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Gou Tanabe"
+    ],
+    "sc": [
+     "Gou Tanabe"
+    ],
+    "ar": [
+     "Gou Tanabe"
+    ],
+    "g": [
+     "Drama",
+     "Horror",
+     "Psychological",
+     "Supernatural"
+    ],
+    "st": "FINISHED",
+    "y": 2006,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "les-liens-du-sang": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Shuuzou Oshimi"
+    ],
+    "sc": [
+     "Shuuzou Oshimi"
+    ],
+    "ar": [
+     "Shuuzou Oshimi"
+    ],
+    "g": [
+     "Drama",
+     "Horror",
+     "Psychological"
+    ],
+    "st": "FINISHED",
+    "y": 2017,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "new-grappler-baki": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 97888,
+     "t": "BAKI",
+     "st": "FINISHED",
+     "f": "ONA",
+     "u": "https://anilist.co/anime/97888",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80204451"
+      }
+     ]
+    },
+    {
+     "id": 108522,
+     "t": "Baki: The Great Raitai Tournament Saga",
+     "st": "FINISHED",
+     "f": "ONA",
+     "u": "https://anilist.co/anime/108522",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/80204451"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Keisuke Itagaki"
+    ],
+    "sc": [
+     "Keisuke Itagaki"
+    ],
+    "ar": [
+     "Keisuke Itagaki"
+    ],
+    "g": [
+     "Action",
+     "Sports"
+    ],
+    "st": "FINISHED",
+    "y": 1999,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "suicide-island": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Kouji Mori"
+    ],
+    "sc": [
+     "Kouji Mori"
+    ],
+    "ar": [
+     "Kouji Mori"
+    ],
+    "g": [
+     "Drama",
+     "Mystery",
+     "Psychological"
+    ],
+    "st": "FINISHED",
+    "y": 2008,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "the-psychogun": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "dengeki-daisy": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 213052,
+     "t": "Dengeki Daisy",
+     "st": "NOT_YET_RELEASED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/213052",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Kyousuke Motomi"
+    ],
+    "sc": [
+     "Kyousuke Motomi"
+    ],
+    "ar": [
+     "Kyousuke Motomi"
+    ],
+    "g": [
+     "Comedy",
+     "Drama",
+     "Romance"
+    ],
+    "st": "FINISHED",
+    "y": 2007,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "la-legende-des-nuees-ecarlates": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "made-in-abyss": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 218721,
+     "t": "Made in Abyss: Mezameru Shinpi Part 2",
+     "st": "NOT_YET_RELEASED",
+     "f": "MOVIE",
+     "u": "https://anilist.co/anime/218721",
+     "s": []
+    },
+    {
+     "id": 101343,
+     "t": "Made in Abyss: Journey's Dawn",
+     "st": "FINISHED",
+     "f": "MOVIE",
+     "u": "https://anilist.co/anime/101343",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Akihito Tsukushi"
+    ],
+    "sc": [
+     "Akihito Tsukushi"
+    ],
+    "ar": [
+     "Akihito Tsukushi"
+    ],
+    "g": [
+     "Adventure",
+     "Drama",
+     "Fantasy",
+     "Horror",
+     "Sci-Fi"
+    ],
+    "st": "RELEASING",
+    "y": 2012,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "dead-mount-death-play": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 157198,
+     "t": "Dead Mount Death Play",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/157198",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/G3KHEV04J/dead-mount-death-play"
+      },
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/81686706"
+      }
+     ]
+    },
+    {
+     "id": 162803,
+     "t": "Dead Mount Death Play Part 2",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/162803",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/G3KHEV04J/dead-mount-death-play"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Ryougo Narita",
+     "Shinta Fujimoto"
+    ],
+    "sc": [
+     "Ryougo Narita"
+    ],
+    "ar": [
+     "Shinta Fujimoto"
+    ],
+    "g": [
+     "Action",
+     "Fantasy",
+     "Supernatural",
+     "Thriller"
+    ],
+    "st": "RELEASING",
+    "y": 2017,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "knights-of-sidonia": {
+   "c": "2026-12-10",
+   "a": [
+    {
+     "id": 19775,
+     "t": "Knights of Sidonia",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/19775",
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/70301578"
+      },
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/knights-of-sidonia"
+      }
+     ]
+    },
+    {
+     "id": 21154,
+     "t": "Sidonia no Kishi Movie",
+     "st": "FINISHED",
+     "f": "MOVIE",
+     "u": "https://anilist.co/anime/21154",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Tsutomu Nihei"
+    ],
+    "sc": [
+     "Tsutomu Nihei"
+    ],
+    "ar": [
+     "Tsutomu Nihei"
+    ],
+    "g": [
+     "Action",
+     "Adventure",
+     "Drama",
+     "Mecha",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 2009,
+    "v": 2
+   },
+   "cat": 1
+  },
+  "peleliu": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "red-eyes": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": null,
+   "cat": 1
+  },
+  "survivant": {
+   "c": "2026-12-10",
+   "a": [],
+   "i": {
+    "au": [
+     "Takao Saitou"
+    ],
+    "sc": [
+     "Takao Saitou"
+    ],
+    "ar": [
+     "Takao Saitou"
+    ],
+    "g": [
+     "Drama"
+    ],
+    "st": "FINISHED",
+    "y": 1976,
+    "v": 2
+   },
+   "cat": 1
   }
  },
- "generatedAt": "2026-12-10T15:34:54.051Z"
+ "generatedAt": "2026-12-10T15:56:13.062Z"
 }
