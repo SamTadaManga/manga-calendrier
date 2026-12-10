@@ -223,6 +223,7 @@ const page = (pathname, opts) => write(`${pathname.replace(/^\//, '')}index.html
 
 /* ------------------------------------------------------------- composants */
 const SEO_URLS = [];
+const AUTO_INDEX = config.indexAutoArticles === true; // "indexAutoArticles": true dans site.config.json pour indexer à nouveau les articles automatiques
 let NB_CAT = 0, NB_SERIES = 0; // renseignés quand le catalogue est chargé, repris par la page « À propos »
 const CAT_MIN = Math.max(1, Number(config.catalogueIndexMin) || 15); // tomes minimum pour qu'une page catalogue seule soit indexée (« catalogueIndexMin » dans site.config.json)
 const PUBS = { glenat: 'Glénat', kana: 'Kana', pika: 'Pika', 'ki-oon': 'Ki-oon', akata: 'Akata', delcourt: 'Delcourt', soleil: 'Soleil', kaze: 'Kazé', kurokawa: 'Kurokawa', meian: 'Meian', mangetsu: 'Mangetsu', 'panini-manga': 'Panini Manga' };
@@ -1556,6 +1557,7 @@ page('/recherche/', {
       inLanguage: 'fr', ...(siteUrlOk ? { mainEntityOfPage: `${base}/articles/${a.slug}/` } : {}),
     }).replace(/</g, '\\u003c');
     page(`/articles/${a.slug}/`, {
+      noindex: a.auto && !AUTO_INDEX, // articles générés par modèle (programme du jour, dossiers) : utiles aux visiteurs, mais trop proches les uns des autres pour être proposés à Google
       title: a.title,
       description: (a.description || a.title).length < 70 ? `${a.description || a.title} Dates, horaires et fiches de chaque série sur ${config.siteName}.` : (a.description || a.title),
       body: `<article class="post"><p class="muted">${kindBadge(a)} <time datetime="${a.date}">${esc(frDate(a.date))}</time></p><h1>${esc(a.title)}</h1>\n${artHtml(a.body)}</article>\n<p class="more"><a href="/articles/">Tous les articles</a></p>`,
@@ -1735,7 +1737,7 @@ Une date « confirmée » est publiée par l'éditeur sur la fiche du livre ; un
 `);
 }
 if (siteUrlOk && !isPrivate) {
-  const urls = ['/', '/anime/', '/manga/', '/changements/', '/articles/', '/etat/', '/a-propos/', '/mentions-legales/', ...SEO_URLS, ...ANIME_PAGES, ...articles.map((a) => `/articles/${a.slug}/`)];
+  const urls = ['/', '/anime/', '/manga/', '/changements/', '/articles/', '/etat/', '/a-propos/', '/mentions-legales/', ...SEO_URLS, ...ANIME_PAGES, ...articles.filter((a) => !a.auto || AUTO_INDEX).map((a) => `/articles/${a.slug}/`)];
   const lastmod = (u) => (u.startsWith('/articles/') && u !== '/articles/' ? articles.find((a) => `/articles/${a.slug}/` === u)?.date : today);
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     urls.map((u) => `<url><loc>${esc(base + u)}</loc><lastmod>${lastmod(u)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
