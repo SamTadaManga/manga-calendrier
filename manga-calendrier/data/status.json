@@ -2,129 +2,129 @@
  "version": 1,
  "sources": {
   "Anime · AniList": {
-   "lastRun": "2026-12-10T18:11:21.531Z",
+   "lastRun": "2026-12-11T19:39:11.020Z",
    "ok": true,
-   "count": 109,
+   "count": 111,
    "note": "",
-   "lastSuccess": "2026-12-10T18:11:21.531Z",
-   "lastSuccessCount": 109,
+   "lastSuccess": "2026-12-11T19:39:11.020Z",
+   "lastSuccessCount": 111,
    "fails": 0
   },
   "Anime · Saisons AniList": {
-   "lastRun": "2026-12-10T18:11:17.764Z",
+   "lastRun": "2026-12-11T19:39:07.011Z",
    "ok": true,
    "count": 80,
    "note": "",
-   "lastSuccess": "2026-12-10T18:11:17.764Z",
+   "lastSuccess": "2026-12-11T19:39:07.011Z",
    "lastSuccessCount": 80,
    "fails": 0
   },
   "Manga · Akata": {
-   "lastRun": "2026-12-10T18:10:31.007Z",
+   "lastRun": "2026-12-11T19:33:40.479Z",
    "ok": true,
    "count": 27,
    "note": "",
-   "lastSuccess": "2026-12-10T18:10:31.007Z",
+   "lastSuccess": "2026-12-11T19:33:40.479Z",
    "lastSuccessCount": 27,
    "fails": 0
   },
   "Manga · Delcourt": {
-   "lastRun": "2026-12-10T18:10:38.226Z",
-   "ok": true,
-   "count": 24,
-   "note": "",
-   "lastSuccess": "2026-12-10T18:10:38.226Z",
-   "lastSuccessCount": 24,
-   "fails": 0
-  },
-  "Manga · Glénat": {
-   "lastRun": "2026-12-10T18:09:58.130Z",
+   "lastRun": "2026-12-11T19:33:47.293Z",
    "ok": true,
    "count": 25,
    "note": "",
-   "lastSuccess": "2026-12-10T18:09:58.130Z",
+   "lastSuccess": "2026-12-11T19:33:47.293Z",
+   "lastSuccessCount": 25,
+   "fails": 0
+  },
+  "Manga · Glénat": {
+   "lastRun": "2026-12-11T19:33:09.025Z",
+   "ok": true,
+   "count": 25,
+   "note": "",
+   "lastSuccess": "2026-12-11T19:33:09.025Z",
    "lastSuccessCount": 25,
    "fails": 0
   },
   "Manga · Kana": {
-   "lastRun": "2026-12-10T18:10:06.267Z",
+   "lastRun": "2026-12-11T19:33:14.903Z",
    "ok": true,
    "count": 46,
    "note": "",
-   "lastSuccess": "2026-12-10T18:10:06.267Z",
+   "lastSuccess": "2026-12-11T19:33:14.903Z",
    "lastSuccessCount": 46,
    "fails": 0
   },
   "Manga · Kazé": {
-   "lastRun": "2026-12-10T18:11:01.239Z",
+   "lastRun": "2026-12-11T19:34:10.995Z",
    "ok": true,
    "count": 6,
    "note": "",
-   "lastSuccess": "2026-12-10T18:11:01.239Z",
+   "lastSuccess": "2026-12-11T19:34:10.995Z",
    "lastSuccessCount": 6,
    "fails": 0
   },
   "Manga · Ki-oon": {
-   "lastRun": "2026-12-10T18:10:24.907Z",
+   "lastRun": "2026-12-11T19:33:33.953Z",
    "ok": true,
    "count": 21,
    "note": "",
-   "lastSuccess": "2026-12-10T18:10:24.907Z",
+   "lastSuccess": "2026-12-11T19:33:33.953Z",
    "lastSuccessCount": 21,
    "fails": 0
   },
   "Manga · Kurokawa": {
-   "lastRun": "2026-12-10T18:11:03.747Z",
+   "lastRun": "2026-12-11T19:34:15.047Z",
    "ok": true,
-   "count": 6,
+   "count": 7,
    "note": "",
-   "lastSuccess": "2026-12-10T18:11:03.747Z",
-   "lastSuccessCount": 6,
+   "lastSuccess": "2026-12-11T19:34:15.047Z",
+   "lastSuccessCount": 7,
    "fails": 0
   },
   "Manga · Mangetsu": {
-   "lastRun": "2026-12-10T18:11:07.053Z",
+   "lastRun": "2026-12-11T19:34:19.242Z",
    "ok": true,
    "count": 9,
    "note": "",
-   "lastSuccess": "2026-12-10T18:11:07.053Z",
+   "lastSuccess": "2026-12-11T19:34:19.242Z",
    "lastSuccessCount": 9,
    "fails": 0
   },
   "Manga · Meian": {
-   "lastRun": "2026-12-10T18:11:05.134Z",
+   "lastRun": "2026-12-11T19:34:17.287Z",
    "ok": true,
    "count": 12,
    "note": "",
-   "lastSuccess": "2026-12-10T18:11:05.134Z",
+   "lastSuccess": "2026-12-11T19:34:17.287Z",
    "lastSuccessCount": 12,
    "fails": 0
   },
   "Manga · Panini Manga": {
-   "lastRun": "2026-12-10T18:11:09.581Z",
+   "lastRun": "2026-12-11T19:34:21.731Z",
    "ok": true,
    "count": 7,
    "note": "",
-   "lastSuccess": "2026-12-10T18:11:09.581Z",
+   "lastSuccess": "2026-12-11T19:34:21.731Z",
    "lastSuccessCount": 7,
    "fails": 0
   },
   "Manga · Pika": {
-   "lastRun": "2026-12-10T18:10:18.991Z",
+   "lastRun": "2026-12-11T19:33:28.505Z",
    "ok": true,
-   "count": 43,
+   "count": 42,
    "note": "",
-   "lastSuccess": "2026-12-10T18:10:18.991Z",
-   "lastSuccessCount": 43,
+   "lastSuccess": "2026-12-11T19:33:28.505Z",
+   "lastSuccessCount": 42,
    "fails": 0
   },
   "Manga · Soleil": {
-   "lastRun": "2026-12-10T18:10:41.916Z",
+   "lastRun": "2026-12-11T19:33:51.936Z",
    "ok": true,
-   "count": 6,
+   "count": 10,
    "note": "",
-   "lastSuccess": "2026-12-10T18:10:41.916Z",
-   "lastSuccessCount": 6,
+   "lastSuccess": "2026-12-11T19:33:51.936Z",
+   "lastSuccessCount": 10,
    "fails": 0
   }
  }

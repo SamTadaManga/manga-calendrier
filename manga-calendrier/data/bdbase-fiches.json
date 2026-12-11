@@ -1818,5 +1818,19 @@
    "source": "https://www.bdbase.fr/manga/soul-eater-perfect-edition-17",
    "cover": ""
   }
+ },
+ "/manga/l-elixir-de-la-cour-1": {
+  "vu": "2026-12-11",
+  "row": {
+   "date": "2027-02-11",
+   "editeur": "Kurokawa",
+   "serie": "L'Elixir de la Cour",
+   "tome": "1",
+   "titre": "",
+   "isbn": "9791042022174",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/l-elixir-de-la-cour-1",
+   "cover": ""
+  }
  }
 }
