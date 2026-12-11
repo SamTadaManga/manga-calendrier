@@ -1,4 +1,4 @@
-{"maj":"2026-12-10","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
+{"maj":"2026-12-11","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
 {"k":"the-new-gate","n":"The new gate","e":"Meian","t":"9","isbn":"9782385031190","y":0,"src":"bnf","statut":"ok"},
 {"k":"today-she-is-not-here","n":"Today, she is not here","e":"Meian","t":"5","isbn":"9782386585456","y":2026,"src":"bnf","statut":"ok"},
 {"k":"grand-blue","n":"Grand blue","e":"Meian","t":"24","isbn":"9782385036973","y":0,"src":"bnf","statut":"ok"},
@@ -2118,4 +2118,5 @@
 {"k":"the-ghost-in-the-shell","n":"The Ghost in the Shell","e":"Glénat","t":"4","isbn":"9782723442541","y":0,"src":"ludum","motif":"suite","statut":"ok"},
 {"k":"the-regalia-of-the-underdog","n":"The Regalia of the Underdog","e":"Glénat","t":"3","isbn":"9782344078662","y":0,"src":"ludum","motif":"suite","statut":"ok"},
 {"k":"tower-dungeon","n":"Tower Dungeon","e":"Glénat","t":"6","isbn":"9782344079195","y":0,"src":"ludum","motif":"suite","statut":"ok"},
-{"k":"vavam-vampire","n":"Vavam vampire","e":"Crunchyroll","t":"10","isbn":"9782820355966","y":0,"src":"ludum","motif":"suite","statut":"ok"}]}
+{"k":"vavam-vampire","n":"Vavam vampire","e":"Crunchyroll","t":"10","isbn":"9782820355966","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"soul-eater-perfect-edition","n":"Soul Eater - Perfect Edition","e":"Kurokawa","t":"17","isbn":"9782380716177","y":0,"src":"cultura","motif":"suite","statut":"ok"}]}
