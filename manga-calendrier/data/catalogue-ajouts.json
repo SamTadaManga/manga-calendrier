@@ -2119,4 +2119,7 @@
 {"k":"the-regalia-of-the-underdog","n":"The Regalia of the Underdog","e":"Glénat","t":"3","isbn":"9782344078662","y":0,"src":"ludum","motif":"suite","statut":"ok"},
 {"k":"tower-dungeon","n":"Tower Dungeon","e":"Glénat","t":"6","isbn":"9782344079195","y":0,"src":"ludum","motif":"suite","statut":"ok"},
 {"k":"vavam-vampire","n":"Vavam vampire","e":"Crunchyroll","t":"10","isbn":"9782820355966","y":0,"src":"ludum","motif":"suite","statut":"ok"},
-{"k":"soul-eater-perfect-edition","n":"Soul Eater - Perfect Edition","e":"Kurokawa","t":"17","isbn":"9782380716177","y":0,"src":"cultura","motif":"suite","statut":"ok"}]}
+{"k":"soul-eater-perfect-edition","n":"Soul Eater - Perfect Edition","e":"Kurokawa","t":"17","isbn":"9782380716177","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"the-lapins-cretins","n":"The lapins crétins","e":"Glénat","t":"15","isbn":"9782344052327","y":0,"src":"bdfugue","motif":"suite","statut":"ok"},
+{"k":"the-lapins-cretins","n":"The lapins crétins","e":"Glénat","t":"16","isbn":"9782344058206","y":0,"src":"bdfugue","motif":"suite","statut":"ok"},
+{"k":"the-lapins-cretins","n":"The lapins crétins","e":"Glénat","t":"17","isbn":"9782344064078","y":0,"src":"bdfugue","motif":"suite","statut":"ok"}]}
