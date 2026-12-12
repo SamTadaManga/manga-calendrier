@@ -1,18 +1,13 @@
 ---
 title: "Meian : les sorties manga de décembre 2026"
 date: 2026-12-01
-description: "12 sorties manga Meian annoncées pour décembre 2026."
+description: "10 sorties manga Meian annoncées pour décembre 2026."
 auto: true
 draft: false
 ---
 
-Meian publie 12 références manga en décembre 2026. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/decembre-2026/).
+Meian publie 10 références manga en décembre 2026. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/decembre-2026/).
 
-- **sam. 12 déc.** · [Hanma Baki - Son of Ogre tome 17](/serie/hanma-baki-son-of-ogre/)
-- **sam. 12 déc.** · [Hanma Baki - Son of Ogre tome 18](/serie/hanma-baki-son-of-ogre/)
-- **sam. 12 déc.** · [Hanma Baki - Son of Ogre tome 19](/serie/hanma-baki-son-of-ogre/)
-- **sam. 12 déc.** · [Hanma Baki - Son of Ogre tome 20](/serie/hanma-baki-son-of-ogre/)
-- **sam. 12 déc.** · [Hanma Baki - Son of Ogre tome 21](/serie/hanma-baki-son-of-ogre/)
 - **mer. 30 déc.** · [Baki Gaiden - Scarface tome 5](/serie/baki-gaiden-scarface/)
 - **mer. 30 déc.** · [Baki Gaiden - Scarface tome 6](/serie/baki-gaiden-scarface/)
 - **mer. 30 déc.** · [Gannibal Deluxe Edition tome 3](/serie/gannibal-deluxe-edition/)
@@ -20,5 +15,8 @@ Meian publie 12 références manga en décembre 2026. Les dates viennent des pla
 - **mer. 30 déc.** · [Sono Mono. Nochi ni... tome 3](/serie/sono-mono-nochi-ni/)
 - **mer. 30 déc.** · [Sono Mono. Nochi ni... tome 4](/serie/sono-mono-nochi-ni/)
 - **mer. 30 déc.** · [The Condemned Villainess Goes Back in Time tome 4](/serie/the-condemned-villainess-goes-back-in-time/)
+- **mer. 30 déc.** · [The Fed-Up Office Lady Wants to Serve the Villainess tome 4](/serie/the-fed-up-office-lady-wants-to-serve-the-villainess/)
+- **jeu. 31 déc.** · [Silver plan - Ma seconde chance tome 8](/serie/silver-plan-ma-seconde-chance/)
+- **jeu. 31 déc.** · [Tsukimichi - Moonlit Fantasy tome 10](/serie/tsukimichi-moonlit-fantasy/)
 
 Toutes les sorties de l'éditeur, passées et à venir : [page Meian](/editeur/meian/).

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T19:39:07.010Z",
+ "generatedAt": "2026-12-12T18:16:47.309Z",
  "seasons": [
   {
    "season": "FALL",
@@ -297,26 +297,6 @@
      "s": []
     },
     {
-     "id": 143103,
-     "t": "Witch on the Holy Night",
-     "f": "MOVIE",
-     "st": "FINISHED",
-     "n": 1,
-     "d": [
-      2026,
-      11,
-      20
-     ],
-     "u": "https://anilist.co/anime/143103",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx143103-hTYstc586JAL.jpg",
-     "g": [
-      "Action",
-      "Drama",
-      "Fantasy"
-     ],
-     "s": []
-    },
-    {
      "id": 213805,
      "t": "The Ramparts of Ice Season 2",
      "f": "TV",
@@ -340,6 +320,26 @@
        "u": "https://www.netflix.com/title/82031882"
       }
      ]
+    },
+    {
+     "id": 143103,
+     "t": "Witch on the Holy Night",
+     "f": "MOVIE",
+     "st": "FINISHED",
+     "n": 1,
+     "d": [
+      2026,
+      11,
+      20
+     ],
+     "u": "https://anilist.co/anime/143103",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx143103-hTYstc586JAL.jpg",
+     "g": [
+      "Action",
+      "Drama",
+      "Fantasy"
+     ],
+     "s": []
     },
     {
      "id": 178083,
@@ -692,8 +692,8 @@
      "id": 204389,
      "t": "A Wild Last Boss Appeared! Season 2",
      "f": "ONA",
-     "st": "RELEASING",
-     "n": 0,
+     "st": "FINISHED",
+     "n": 12,
      "d": [
       2026,
       9,
@@ -738,31 +738,6 @@
      ]
     },
     {
-     "id": 209219,
-     "t": "So What's Wrong with Getting Reborn as a Goblin?",
-     "f": "ONA",
-     "st": "RELEASING",
-     "n": 12,
-     "d": [
-      2026,
-      10,
-      5
-     ],
-     "u": "https://anilist.co/anime/209219",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209219-3yhKlRx0LX3p.jpg",
-     "g": [
-      "Action",
-      "Adventure",
-      "Comedy"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00384010/so-whats-wrong-with-getting-reborn-as-a-goblin"
-      }
-     ]
-    },
-    {
      "id": 211778,
      "t": "The World's Strongest Witch",
      "f": "TV",
@@ -784,6 +759,31 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00384009/the-worlds-strongest-witch"
+      }
+     ]
+    },
+    {
+     "id": 209219,
+     "t": "So What's Wrong with Getting Reborn as a Goblin?",
+     "f": "ONA",
+     "st": "RELEASING",
+     "n": 12,
+     "d": [
+      2026,
+      10,
+      5
+     ],
+     "u": "https://anilist.co/anime/209219",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209219-3yhKlRx0LX3p.jpg",
+     "g": [
+      "Action",
+      "Adventure",
+      "Comedy"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00384010/so-whats-wrong-with-getting-reborn-as-a-goblin"
       }
      ]
     },
@@ -1379,24 +1379,6 @@
      "s": []
     },
     {
-     "id": 213360,
-     "t": "Akane-banashi Season 2",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      9
-     ],
-     "u": "https://anilist.co/anime/213360",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213360-xNEWCLeQkXkI.jpg",
-     "g": [
-      "Drama"
-     ],
-     "s": []
-    },
-    {
      "id": 208766,
      "t": "Bless",
      "f": "TV",
@@ -1411,6 +1393,24 @@
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx208766-FIvJRb63ztBJ.jpg",
      "g": [
       "Slice of Life"
+     ],
+     "s": []
+    },
+    {
+     "id": 213360,
+     "t": "Akane-banashi Season 2",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      9
+     ],
+     "u": "https://anilist.co/anime/213360",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213360-xNEWCLeQkXkI.jpg",
+     "g": [
+      "Drama"
      ],
      "s": []
     },
