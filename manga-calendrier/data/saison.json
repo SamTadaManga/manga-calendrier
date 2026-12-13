@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T18:16:47.309Z",
+ "generatedAt": "2026-12-13T17:44:52.998Z",
  "seasons": [
   {
    "season": "FALL",
@@ -86,7 +86,7 @@
      "id": 212888,
      "t": "Overgeared",
      "f": "ONA",
-     "st": "RELEASING",
+     "st": "FINISHED",
      "n": 12,
      "d": [
       2026,
@@ -546,7 +546,7 @@
      "id": 185756,
      "t": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
      "f": "TV",
-     "st": "RELEASING",
+     "st": "FINISHED",
      "n": 12,
      "d": [
       2026,
@@ -1230,7 +1230,7 @@
      "d": [
       2027,
       1,
-      0
+      13
      ],
      "u": "https://anilist.co/anime/209980",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209980-CTTwiweBKBS2.png",
@@ -1270,7 +1270,7 @@
      "d": [
       2027,
       1,
-      0
+      7
      ],
      "u": "https://anilist.co/anime/216624",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx216624-ZgSowlLTtu3G.png",
@@ -1515,6 +1515,25 @@
      "s": []
     },
     {
+     "id": 207251,
+     "t": "Mairimashita! Iruma-kun: if Episode of Mafia",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 12,
+     "d": [
+      2027,
+      1,
+      4
+     ],
+     "u": "https://anilist.co/anime/207251",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg",
+     "g": [
+      "Action",
+      "Comedy"
+     ],
+     "s": []
+    },
+    {
      "id": 200578,
      "t": "Isshiki-san wa Koi wo Shiritai.",
      "f": "TV",
@@ -1531,25 +1550,6 @@
       "Action",
       "Comedy",
       "Ecchi"
-     ],
-     "s": []
-    },
-    {
-     "id": 207251,
-     "t": "Mairimashita! Iruma-kun: if Episode of Mafia",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 12,
-     "d": [
-      2027,
-      1,
-      4
-     ],
-     "u": "https://anilist.co/anime/207251",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg",
-     "g": [
-      "Action",
-      "Comedy"
      ],
      "s": []
     },

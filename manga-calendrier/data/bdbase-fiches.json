@@ -266,7 +266,7 @@
   }
  },
  "/manga/the-condemned-villainess-goes-back-in-time-4": {
-  "vu": "2026-12-05",
+  "vu": "2026-12-13",
   "row": {
    "date": "2026-12-30",
    "editeur": "Meian",
@@ -1260,7 +1260,7 @@
   }
  },
  "/manga/gannibal-deluxe-edition-3": {
-  "vu": "2026-12-05",
+  "vu": "2026-12-13",
   "row": {
    "date": "2026-12-30",
    "editeur": "Meian",
@@ -1274,7 +1274,7 @@
   }
  },
  "/manga/gannibal-deluxe-edition-4": {
-  "vu": "2026-12-05",
+  "vu": "2026-12-13",
   "row": {
    "date": "2026-12-30",
    "editeur": "Meian",
@@ -1288,7 +1288,7 @@
   }
  },
  "/manga/sono-mono-nochi-ni-3": {
-  "vu": "2026-12-05",
+  "vu": "2026-12-13",
   "row": {
    "date": "2026-12-30",
    "editeur": "Meian",
@@ -1302,7 +1302,7 @@
   }
  },
  "/manga/sono-mono-nochi-ni-4": {
-  "vu": "2026-12-05",
+  "vu": "2026-12-13",
   "row": {
    "date": "2026-12-30",
    "editeur": "Meian",
@@ -1830,6 +1830,20 @@
    "isbn": "9791042022174",
    "prix": null,
    "source": "https://www.bdbase.fr/manga/l-elixir-de-la-cour-1",
+   "cover": ""
+  }
+ },
+ "/manga/loner-life-in-another-world-23": {
+  "vu": "2026-12-13",
+  "row": {
+   "date": "2027-01-22",
+   "editeur": "Meian",
+   "serie": "loner life in another world",
+   "tome": "23",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/loner-life-in-another-world-23",
    "cover": ""
   }
  }
