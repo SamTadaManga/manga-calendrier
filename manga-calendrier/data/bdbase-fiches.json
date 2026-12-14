@@ -938,7 +938,7 @@
   }
  },
  "/manga/ace-of-diamond-9": {
-  "vu": "2026-12-06",
+  "vu": "2026-12-14",
   "row": {
    "date": "2027-01-06",
    "editeur": "Mangetsu",
@@ -952,7 +952,7 @@
   }
  },
  "/manga/ao-ashi-playmaker-38": {
-  "vu": "2026-12-06",
+  "vu": "2026-12-14",
   "row": {
    "date": "2027-01-06",
    "editeur": "Mangetsu",
@@ -966,7 +966,7 @@
   }
  },
  "/manga/ikusa-no-ko-la-legende-d-oda-nobunaga-13": {
-  "vu": "2026-12-06",
+  "vu": "2026-12-14",
   "row": {
    "date": "2027-01-06",
    "editeur": "Mangetsu",
@@ -1844,6 +1844,188 @@
    "isbn": "",
    "prix": null,
    "source": "https://www.bdbase.fr/manga/loner-life-in-another-world-23",
+   "cover": ""
+  }
+ },
+ "/manga/demon-lord-et-one-room-hero-coffret-integrale": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "Demon lord & one room hero",
+   "tome": "",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/demon-lord-et-one-room-hero-coffret-integrale",
+   "cover": ""
+  }
+ },
+ "/manga/donuts-sous-un-croissant-de-lune-coffret-integrale": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "Donuts sous un croissant de lune Intégrale",
+   "tome": "",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/donuts-sous-un-croissant-de-lune-coffret-integrale",
+   "cover": ""
+  }
+ },
+ "/manga/dumbbell-combien-tu-peux-soulever-partie-1": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "Dumbbell : combien tu peux soulever ? Partie",
+   "tome": "1",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/dumbbell-combien-tu-peux-soulever-partie-1",
+   "cover": ""
+  }
+ },
+ "/manga/higurashi-meguri-le-sanglot-des-cigales-coffret-integrale": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "Higurashi Meguri - Le sanglot des cigales Intégrale",
+   "tome": "",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/higurashi-meguri-le-sanglot-des-cigales-coffret-integrale",
+   "cover": ""
+  }
+ },
+ "/manga/konosuba-sois-beni-monde-merveilleux-partie-1": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "Konosuba : Sois Béni Monde Merveilleux ! Partie",
+   "tome": "1",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/konosuba-sois-beni-monde-merveilleux-partie-1",
+   "cover": ""
+  }
+ },
+ "/manga/kuma-kuma-kuma-bear-partie-1": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "Kuma kuma kuma bear Partie",
+   "tome": "1",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/kuma-kuma-kuma-bear-partie-1",
+   "cover": ""
+  }
+ },
+ "/manga/le-poids-du-silence-coffret-integrale": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "Le poids du silence Intégrale",
+   "tome": "",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/le-poids-du-silence-coffret-integrale",
+   "cover": ""
+  }
+ },
+ "/manga/mariee-a-ma-meilleure-amie-coffret-integrale": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "Mariée à ma meilleure amie Intégrale",
+   "tome": "",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/mariee-a-ma-meilleure-amie-coffret-integrale",
+   "cover": ""
+  }
+ },
+ "/manga/nos-differences-enlacees-coffret-integrale": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "Nos différences enlacées Intégrale",
+   "tome": "",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/nos-differences-enlacees-coffret-integrale",
+   "cover": ""
+  }
+ },
+ "/manga/notre-ete-ephemere-coffret-integrale": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "Notre été éphémère Intégrale",
+   "tome": "",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/notre-ete-ephemere-coffret-integrale",
+   "cover": ""
+  }
+ },
+ "/manga/puisque-vous-m-abandonnez-je-vous-mettrai-a-genoux-coffret-integrale": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "Puisque vous m'abandonnez, je vous mettrai à genoux Intégrale",
+   "tome": "",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/puisque-vous-m-abandonnez-je-vous-mettrai-a-genoux-coffret-integrale",
+   "cover": ""
+  }
+ },
+ "/manga/school-live-partie-1": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2026-12-18",
+   "editeur": "Meian",
+   "serie": "School-Live ! Partie",
+   "tome": "1",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/school-live-partie-1",
+   "cover": ""
+  }
+ },
+ "/manga/salaryman-z-le-bureau-des-morts-vivants-vol-7": {
+  "vu": "2026-12-14",
+  "row": {
+   "date": "2027-01-27",
+   "editeur": "Panini Manga",
+   "serie": "Salaryman Z - Le bureau des Morts-Vivants",
+   "tome": "7",
+   "titre": "Salaryman Z - Le bureau des Morts-Vivants Vol. 7",
+   "isbn": "9791070250778",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/salaryman-z-le-bureau-des-morts-vivants-vol-7",
    "cover": ""
   }
  }

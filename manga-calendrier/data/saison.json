@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T17:44:52.998Z",
+ "generatedAt": "2026-12-14T19:16:26.952Z",
  "seasons": [
   {
    "season": "FALL",
@@ -227,31 +227,6 @@
      ]
     },
     {
-     "id": 210482,
-     "t": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
-     "f": "ONA",
-     "st": "FINISHED",
-     "n": 11,
-     "d": [
-      2026,
-      9,
-      25
-     ],
-     "u": "https://anilist.co/anime/210482",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210482-P1VNKbqdJ6Zj.jpg",
-     "g": [
-      "Action",
-      "Adventure",
-      "Drama"
-     ],
-     "s": [
-      {
-       "n": "Netflix",
-       "u": "https://www.netflix.com/title/82116553"
-      }
-     ]
-    },
-    {
      "id": 213457,
      "t": "Fool Night",
      "f": "ONA",
@@ -273,6 +248,31 @@
       {
        "n": "Netflix",
        "u": "https://www.netflix.com/title/81991076"
+      }
+     ]
+    },
+    {
+     "id": 210482,
+     "t": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+     "f": "ONA",
+     "st": "FINISHED",
+     "n": 11,
+     "d": [
+      2026,
+      9,
+      25
+     ],
+     "u": "https://anilist.co/anime/210482",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx210482-P1VNKbqdJ6Zj.jpg",
+     "g": [
+      "Action",
+      "Adventure",
+      "Drama"
+     ],
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/82116553"
       }
      ]
     },
@@ -551,7 +551,7 @@
      "d": [
       2026,
       9,
-      27
+      28
      ],
      "u": "https://anilist.co/anime/185756",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185756-xPCl0RyQ7fXD.jpg",
@@ -664,31 +664,6 @@
      ]
     },
     {
-     "id": 152677,
-     "t": "The Detective Is Already Dead Season 2",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 13,
-     "d": [
-      2026,
-      10,
-      7
-     ],
-     "u": "https://anilist.co/anime/152677",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx152677-gtJbgjE94lCN.png",
-     "g": [
-      "Comedy",
-      "Drama",
-      "Mystery"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/the-detective-is-already-dead"
-      }
-     ]
-    },
-    {
      "id": 204389,
      "t": "A Wild Last Boss Appeared! Season 2",
      "f": "ONA",
@@ -710,6 +685,31 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00361955/a-wild-last-boss-appeared"
+      }
+     ]
+    },
+    {
+     "id": 152677,
+     "t": "The Detective Is Already Dead Season 2",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 13,
+     "d": [
+      2026,
+      10,
+      7
+     ],
+     "u": "https://anilist.co/anime/152677",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx152677-gtJbgjE94lCN.png",
+     "g": [
+      "Comedy",
+      "Drama",
+      "Mystery"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/the-detective-is-already-dead"
       }
      ]
     },
@@ -1085,7 +1085,7 @@
      "d": [
       2027,
       1,
-      6
+      13
      ],
      "u": "https://anilist.co/anime/169579",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx169579-KxMH0iq7jlPr.png",
@@ -1574,24 +1574,6 @@
      "s": []
     },
     {
-     "id": 189121,
-     "t": "BanG Dream! MyGO!!!!! // Ave Mujica",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      9
-     ],
-     "u": "https://anilist.co/anime/189121",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189121-m3EHJ33Y8jgT.png",
-     "g": [
-      "Music"
-     ],
-     "s": []
-    },
-    {
      "id": 209661,
      "t": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
      "f": "TV",
@@ -1607,6 +1589,24 @@
      "g": [
       "Action",
       "Fantasy"
+     ],
+     "s": []
+    },
+    {
+     "id": 189121,
+     "t": "BanG Dream! MyGO!!!!! // Ave Mujica",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      9
+     ],
+     "u": "https://anilist.co/anime/189121",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189121-m3EHJ33Y8jgT.png",
+     "g": [
+      "Music"
      ],
      "s": []
     },

@@ -1,0 +1,50 @@
+---
+title: "Manga : 15 changements dans les plannings du lundi 14 décembre 2026"
+date: 2026-12-14
+description: "15 tomes reportés, avancés, annoncés ou retirés des plannings le lundi 14 décembre 2026."
+auto: true
+draft: false
+---
+
+Voici ce qui a bougé dans les plannings manga des éditeurs le lundi 14 décembre 2026, relevé en comparant leurs pages avec celles de la veille.
+
+## Reportés
+
+- **Alt** (Akata) : du mer. 3 févr. au mer. 17 févr. ([fiche éditeur](https://www.akata.fr/publications/les-filles-dawajima-t4))
+  → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
+
+## Avancés
+
+- **Alt** (Akata) : du mer. 17 févr. au mer. 3 févr. ([fiche éditeur](https://www.akata.fr/publications/lights-drag-action-t2))
+  → [Page de la série](/serie/alt/) · [Calendrier manga](/manga/)
+
+## Nouvelles sorties annoncées
+
+- **Demon lord & one room hero** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/demon-lord-et-one-room-hero-coffret-integrale))
+  → [Page de la série](/serie/demon-lord-one-room-hero/) · [Calendrier manga](/manga/)
+- **Donuts sous un croissant de lune Intégrale** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/donuts-sous-un-croissant-de-lune-coffret-integrale))
+  → [Page de la série](/serie/donuts-sous-un-croissant-de-lune-integrale/) · [Calendrier manga](/manga/)
+- **Dumbbell : combien tu peux soulever ? Partie tome 1** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/dumbbell-combien-tu-peux-soulever-partie-1))
+  → [Page de la série](/serie/dumbbell-combien-tu-peux-soulever-partie/) · [Calendrier manga](/manga/)
+- **Higurashi Meguri - Le sanglot des cigales Intégrale** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/higurashi-meguri-le-sanglot-des-cigales-coffret-integrale))
+  → [Page de la série](/serie/higurashi-meguri-le-sanglot-des-cigales-integrale/) · [Calendrier manga](/manga/)
+- **Konosuba : Sois Béni Monde Merveilleux ! Partie tome 1** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/konosuba-sois-beni-monde-merveilleux-partie-1))
+  → [Page de la série](/serie/konosuba-sois-beni-monde-merveilleux-partie/) · [Calendrier manga](/manga/)
+- **Kuma kuma kuma bear Partie tome 1** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/kuma-kuma-kuma-bear-partie-1))
+  → [Page de la série](/serie/kuma-kuma-kuma-bear-partie/) · [Calendrier manga](/manga/)
+- **Le poids du silence Intégrale** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/le-poids-du-silence-coffret-integrale))
+  → [Page de la série](/serie/le-poids-du-silence-integrale/) · [Calendrier manga](/manga/)
+- **Mariée à ma meilleure amie Intégrale** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/mariee-a-ma-meilleure-amie-coffret-integrale))
+  → [Page de la série](/serie/mariee-a-ma-meilleure-amie-integrale/) · [Calendrier manga](/manga/)
+- **Nos différences enlacées Intégrale** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/nos-differences-enlacees-coffret-integrale))
+  → [Page de la série](/serie/nos-differences-enlacees-integrale/) · [Calendrier manga](/manga/)
+- **Notre été éphémère Intégrale** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/notre-ete-ephemere-coffret-integrale))
+  → [Page de la série](/serie/notre-ete-ephemere-integrale/) · [Calendrier manga](/manga/)
+- **Puisque vous m'abandonnez, je vous mettrai à genoux Intégrale** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/puisque-vous-m-abandonnez-je-vous-mettrai-a-genoux-coffret-integrale))
+  → [Page de la série](/serie/puisque-vous-m-abandonnez-je-vous-mettrai-a-genoux-integrale/) · [Calendrier manga](/manga/)
+- **School-Live ! Partie tome 1** (Meian) : sortie le ven. 18 déc. ([fiche éditeur](https://www.bdbase.fr/manga/school-live-partie-1))
+  → [Page de la série](/serie/school-live-partie/) · [Calendrier manga](/manga/)
+- **Salaryman Z - Le bureau des Morts-Vivants tome 7** (Panini Manga) : sortie le mer. 27 janv. ([fiche éditeur](https://www.bdbase.fr/manga/salaryman-z-le-bureau-des-morts-vivants-vol-7))
+  → [Page de la série](/serie/salaryman-z-le-bureau-des-morts-vivants/) · [Calendrier manga](/manga/)
+
+Les éditeurs peuvent corriger leurs dates à tout moment : la fiche de chaque tome fait foi.

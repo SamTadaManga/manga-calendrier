@@ -529,7 +529,7 @@
    }
   },
   "craque-pour-moi-medaka": {
-   "c": "2026-12-07",
+   "c": "2026-12-14",
    "a": [
     {
      "id": 188892,
@@ -1311,7 +1311,7 @@
    }
   },
   "mission-yozakura-family": {
-   "c": "2026-12-07",
+   "c": "2026-12-14",
    "a": [
     {
      "id": 213657,
@@ -2366,7 +2366,7 @@
    }
   },
   "wistoria-wand-and-sword": {
-   "c": "2026-12-07",
+   "c": "2026-12-14",
    "a": [
     {
      "id": 213656,
@@ -6078,7 +6078,7 @@
    "i": null
   },
   "salaryman-z-le-bureau-des-morts-vivants": {
-   "c": "2026-11-02",
+   "c": "2026-12-14",
    "a": [],
    "i": null
   },
@@ -35736,7 +35736,62 @@
    "a": [],
    "i": null,
    "cat": 1
+  },
+  "donuts-sous-un-croissant-de-lune-integrale": {
+   "c": "2026-12-14",
+   "a": [],
+   "i": null
+  },
+  "dumbbell-combien-tu-peux-soulever-partie": {
+   "c": "2026-12-14",
+   "a": [],
+   "i": null
+  },
+  "higurashi-meguri-le-sanglot-des-cigales-integrale": {
+   "c": "2026-12-14",
+   "a": [],
+   "i": null
+  },
+  "konosuba-sois-beni-monde-merveilleux-partie": {
+   "c": "2026-12-14",
+   "a": [],
+   "i": null
+  },
+  "kuma-kuma-kuma-bear-partie": {
+   "c": "2026-12-14",
+   "a": [],
+   "i": null
+  },
+  "le-poids-du-silence-integrale": {
+   "c": "2026-12-14",
+   "a": [],
+   "i": null
+  },
+  "mariee-a-ma-meilleure-amie-integrale": {
+   "c": "2026-12-14",
+   "a": [],
+   "i": null
+  },
+  "nos-differences-enlacees-integrale": {
+   "c": "2026-12-14",
+   "a": [],
+   "i": null
+  },
+  "notre-ete-ephemere-integrale": {
+   "c": "2026-12-14",
+   "a": [],
+   "i": null
+  },
+  "puisque-vous-m-abandonnez-je-vous-mettrai-a-genoux-integrale": {
+   "c": "2026-12-14",
+   "a": [],
+   "i": null
+  },
+  "school-live-partie": {
+   "c": "2026-12-14",
+   "a": [],
+   "i": null
   }
  },
- "generatedAt": "2026-12-13T17:44:47.238Z"
+ "generatedAt": "2026-12-14T19:16:21.635Z"
 }
