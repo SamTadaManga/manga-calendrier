@@ -1,4 +1,4 @@
-{"maj":"2026-12-13","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
+{"maj":"2026-12-14","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
 {"k":"the-new-gate","n":"The new gate","e":"Meian","t":"9","isbn":"9782385031190","y":0,"src":"bnf","statut":"ok"},
 {"k":"today-she-is-not-here","n":"Today, she is not here","e":"Meian","t":"5","isbn":"9782386585456","y":2026,"src":"bnf","statut":"ok"},
 {"k":"grand-blue","n":"Grand blue","e":"Meian","t":"24","isbn":"9782385036973","y":0,"src":"bnf","statut":"ok"},
@@ -2161,4 +2161,10 @@
 {"k":"guerisseur-de-l-ombre-le","n":"Le guérisseur de l'ombre","e":"Komikku","t":"6","isbn":"9782372875578","y":0,"src":"cultura","motif":"suite","statut":"ok"},
 {"k":"petales-de-reincarnation","n":"Pétales de réincarnation","e":"Komikku","t":"23","isbn":"9782372875325","y":0,"src":"cultura","motif":"suite","statut":"ok"},
 {"k":"hell-dogs","n":"Hell Dogs","e":"Kana","t":"2","isbn":"9782505128502","y":0,"src":"ludum","motif":"suite","statut":"ok"},
-{"k":"please-save-my-earth","n":"Please save my earth","e":"Panini","t":"7","isbn":"9791070250549","y":0,"src":"ludum","motif":"suite","statut":"ok"}]}
+{"k":"please-save-my-earth","n":"Please save my earth","e":"Panini","t":"7","isbn":"9791070250549","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"alya-sometimes-hides-her-feelings-in-russian","n":"Alya sometimes hides her feelings in Russian","e":"Vega-Dupuis","t":"10","isbn":"9782808704793","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"ma-vie-tranquille-de-forgeron-dans-un-autre-monde","n":"Ma vie tranquille de forgeron dans un autre monde","e":"Vega-Dupuis","t":"3","isbn":"9782808702911","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"mobile-suit-gundam-the-origin","n":"Mobile suit gundam, the origin","e":"Vega-Dupuis","t":"11","isbn":"9782379506529","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"permettez-que-je-goute-votre-sang","n":"Permettez que je goûte votre sang","e":"Vega-Dupuis","t":"4","isbn":"9782808700542","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"premieres-amours-difficiles-d-akira-momose-les","n":"Les premières amours difficiles d'Akira Momose","e":"Vega-Dupuis","t":"4","isbn":"9782808704250","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"primal-gods-in-ancient-times","n":"Primal gods in ancient times","e":"Vega-Dupuis","t":"9","isbn":"9782808706360","y":0,"src":"cultura","motif":"suite","statut":"ok"}]}
