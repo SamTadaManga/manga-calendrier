@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T19:16:26.952Z",
+ "generatedAt": "2026-12-15T23:07:05.648Z",
  "seasons": [
   {
    "season": "FALL",
@@ -202,31 +202,6 @@
      ]
     },
     {
-     "id": 189123,
-     "t": "Blue Box Season 2",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 12,
-     "d": [
-      2026,
-      10,
-      4
-     ],
-     "u": "https://anilist.co/anime/189123",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189123-0secXELIhkIW.jpg",
-     "g": [
-      "Romance",
-      "Slice of Life",
-      "Sports"
-     ],
-     "s": [
-      {
-       "n": "Netflix",
-       "u": "https://www.netflix.com/title/81663323"
-      }
-     ]
-    },
-    {
      "id": 213457,
      "t": "Fool Night",
      "f": "ONA",
@@ -248,6 +223,31 @@
       {
        "n": "Netflix",
        "u": "https://www.netflix.com/title/81991076"
+      }
+     ]
+    },
+    {
+     "id": 189123,
+     "t": "Blue Box Season 2",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 12,
+     "d": [
+      2026,
+      10,
+      4
+     ],
+     "u": "https://anilist.co/anime/189123",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189123-0secXELIhkIW.jpg",
+     "g": [
+      "Romance",
+      "Slice of Life",
+      "Sports"
+     ],
+     "s": [
+      {
+       "n": "Netflix",
+       "u": "https://www.netflix.com/title/81663323"
       }
      ]
     },
@@ -475,25 +475,6 @@
      ]
     },
     {
-     "id": 200929,
-     "t": "The Apothecary Diaries: The Late Lady’s Treasure",
-     "f": "MOVIE",
-     "st": "FINISHED",
-     "n": 1,
-     "d": [
-      2026,
-      12,
-      11
-     ],
-     "u": "https://anilist.co/anime/200929",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200929-dx3hnftE7K7C.jpg",
-     "g": [
-      "Drama",
-      "Mystery"
-     ],
-     "s": []
-    },
-    {
      "id": 208025,
      "t": "I'm Dating a Dark Summoner",
      "f": "TV_SHORT",
@@ -510,6 +491,25 @@
       "Comedy",
       "Ecchi",
       "Fantasy"
+     ],
+     "s": []
+    },
+    {
+     "id": 200929,
+     "t": "The Apothecary Diaries: The Late Lady’s Treasure",
+     "f": "MOVIE",
+     "st": "FINISHED",
+     "n": 1,
+     "d": [
+      2026,
+      12,
+      11
+     ],
+     "u": "https://anilist.co/anime/200929",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200929-dx3hnftE7K7C.jpg",
+     "g": [
+      "Drama",
+      "Mystery"
      ],
      "s": []
     },
@@ -714,26 +714,27 @@
      ]
     },
     {
-     "id": 209502,
-     "t": "The Cold Sato-san is Only Sweet to Me",
-     "f": "TV",
+     "id": 209219,
+     "t": "So What's Wrong with Getting Reborn as a Goblin?",
+     "f": "ONA",
      "st": "RELEASING",
      "n": 12,
      "d": [
       2026,
       10,
-      6
+      5
      ],
-     "u": "https://anilist.co/anime/209502",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209502-C81oN8M4Smlo.jpg",
+     "u": "https://anilist.co/anime/209219",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209219-3yhKlRx0LX3p.jpg",
      "g": [
-      "Comedy",
-      "Romance"
+      "Action",
+      "Adventure",
+      "Comedy"
      ],
      "s": [
       {
        "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00384014/the-cold-sato-san-is-only-sweet-to-me"
+       "u": "https://www.crunchyroll.com/series/GT00384010/so-whats-wrong-with-getting-reborn-as-a-goblin"
       }
      ]
     },
@@ -763,27 +764,26 @@
      ]
     },
     {
-     "id": 209219,
-     "t": "So What's Wrong with Getting Reborn as a Goblin?",
-     "f": "ONA",
+     "id": 209502,
+     "t": "The Cold Sato-san is Only Sweet to Me",
+     "f": "TV",
      "st": "RELEASING",
      "n": 12,
      "d": [
       2026,
       10,
-      5
+      6
      ],
-     "u": "https://anilist.co/anime/209219",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209219-3yhKlRx0LX3p.jpg",
+     "u": "https://anilist.co/anime/209502",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209502-C81oN8M4Smlo.jpg",
      "g": [
-      "Action",
-      "Adventure",
-      "Comedy"
+      "Comedy",
+      "Romance"
      ],
      "s": [
       {
        "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00384010/so-whats-wrong-with-getting-reborn-as-a-goblin"
+       "u": "https://www.crunchyroll.com/series/GT00384014/the-cold-sato-san-is-only-sweet-to-me"
       }
      ]
     },
@@ -1027,7 +1027,7 @@
       8
      ],
      "u": "https://anilist.co/anime/186822",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx186822-9zsR5NtOP0yJ.jpg",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx186822-B2zr3LYps5Zh.png",
      "g": [
       "Music",
       "Romance"
@@ -1119,7 +1119,12 @@
       "Adventure",
       "Fantasy"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00365595"
+      }
+     ]
     },
     {
      "id": 204747,
@@ -1199,7 +1204,12 @@
       "Ecchi",
       "Romance"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00378093"
+      }
+     ]
     },
     {
      "id": 204579,
@@ -1338,7 +1348,12 @@
       "Adventure",
       "Comedy"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00385540"
+      }
+     ]
     },
     {
      "id": 190244,
@@ -1394,7 +1409,12 @@
      "g": [
       "Slice of Life"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00393632"
+      }
+     ]
     },
     {
      "id": 213360,
@@ -1432,7 +1452,12 @@
       "Adventure",
       "Fantasy"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00334356"
+      }
+     ]
     },
     {
      "id": 205130,
@@ -1515,6 +1540,31 @@
      "s": []
     },
     {
+     "id": 200578,
+     "t": "Isshiki-san wa Koi wo Shiritai.",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      7
+     ],
+     "u": "https://anilist.co/anime/200578",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200578-F1U6GNXA0p3l.png",
+     "g": [
+      "Action",
+      "Comedy",
+      "Ecchi"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00392340"
+      }
+     ]
+    },
+    {
      "id": 207251,
      "t": "Mairimashita! Iruma-kun: if Episode of Mafia",
      "f": "TV",
@@ -1530,26 +1580,6 @@
      "g": [
       "Action",
       "Comedy"
-     ],
-     "s": []
-    },
-    {
-     "id": 200578,
-     "t": "Isshiki-san wa Koi wo Shiritai.",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      0
-     ],
-     "u": "https://anilist.co/anime/200578",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200578-F1U6GNXA0p3l.png",
-     "g": [
-      "Action",
-      "Comedy",
-      "Ecchi"
      ],
      "s": []
     },
@@ -1668,7 +1698,12 @@
       "Drama",
       "Romance"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00392334"
+      }
+     ]
     },
     {
      "id": 207782,

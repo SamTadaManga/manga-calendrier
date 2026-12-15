@@ -1,12 +1,12 @@
 ---
 title: "Pika : les sorties manga de janvier 2027"
 date: 2027-01-01
-description: "20 sorties manga Pika annoncées pour janvier 2027, dont 2 nouvelles séries."
+description: "19 sorties manga Pika annoncées pour janvier 2027, dont 1 nouvelle série."
 auto: true
 draft: false
 ---
 
-Pika publie 20 références manga en janvier 2027, dont 2 nouvelles séries. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/janvier-2027/).
+Pika publie 19 références manga en janvier 2027, dont 1 nouvelle série. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/janvier-2027/).
 
 - **mer. 6 janv.** · [Destiny Unchain Online tome 5](/serie/destiny-unchain-online/)
 - **mer. 6 janv.** · [Four Knights of the Apocalypse tome 23](/serie/four-knights-of-the-apocalypse/)
@@ -20,7 +20,6 @@ Pika publie 20 références manga en janvier 2027, dont 2 nouvelles séries. Les
 - **mer. 13 janv.** · [Une belle-fille à croquer tome 8](/serie/une-belle-fille-a-croquer/)
 - **mer. 13 janv.** · [Une réincarnation presque ordinaire tome 2](/serie/une-reincarnation-presque-ordinaire/)
 - **mer. 20 janv.** · [A Couple of Cuckoos tome 30](/serie/a-couple-of-cuckoos/)
-- **mer. 20 janv.** · [Adou - Hybrides tome 1](/serie/adou-hybrides/) · nouvelle série
 - **mer. 20 janv.** · [Cervin - Le roi oublié tome 6](/serie/cervin-le-roi-oublie/)
 - **mer. 20 janv.** · [Craque pour moi, Medaka ! tome 17](/serie/craque-pour-moi-medaka/)
 - **mer. 20 janv.** · [Goddesses Cafe Terrace tome 22](/serie/goddesses-cafe-terrace/)
