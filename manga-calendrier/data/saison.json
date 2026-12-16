@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T23:07:05.648Z",
+ "generatedAt": "2026-12-16T14:24:18.276Z",
  "seasons": [
   {
    "season": "FALL",
@@ -739,6 +739,30 @@
      ]
     },
     {
+     "id": 209502,
+     "t": "The Cold Sato-san is Only Sweet to Me",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 12,
+     "d": [
+      2026,
+      10,
+      6
+     ],
+     "u": "https://anilist.co/anime/209502",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209502-C81oN8M4Smlo.jpg",
+     "g": [
+      "Comedy",
+      "Romance"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00384014/the-cold-sato-san-is-only-sweet-to-me"
+      }
+     ]
+    },
+    {
      "id": 211778,
      "t": "The World's Strongest Witch",
      "f": "TV",
@@ -760,30 +784,6 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00384009/the-worlds-strongest-witch"
-      }
-     ]
-    },
-    {
-     "id": 209502,
-     "t": "The Cold Sato-san is Only Sweet to Me",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 12,
-     "d": [
-      2026,
-      10,
-      6
-     ],
-     "u": "https://anilist.co/anime/209502",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209502-C81oN8M4Smlo.jpg",
-     "g": [
-      "Comedy",
-      "Romance"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00384014/the-cold-sato-san-is-only-sweet-to-me"
       }
      ]
     },
@@ -1167,26 +1167,6 @@
      "s": []
     },
     {
-     "id": 213752,
-     "t": "MARRIAGETOXIN 2nd Season",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      5
-     ],
-     "u": "https://anilist.co/anime/213752",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213752-UNsERPORVGfJ.jpg",
-     "g": [
-      "Action",
-      "Comedy",
-      "Drama"
-     ],
-     "s": []
-    },
-    {
      "id": 202564,
      "t": "Kakunaru Ue wa",
      "f": "TV",
@@ -1212,8 +1192,33 @@
      ]
     },
     {
+     "id": 213752,
+     "t": "MARRIAGETOXIN Season 2",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      5
+     ],
+     "u": "https://anilist.co/anime/213752",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213752-YfDpYySkg9ZM.jpg",
+     "g": [
+      "Action",
+      "Comedy",
+      "Drama"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00371857/marriagetoxin"
+      }
+     ]
+    },
+    {
      "id": 204579,
-     "t": "Jirai nan desu ka? Chihara-san",
+     "t": "Are You a Jirai Girl, Chihara-san?",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1249,7 +1254,12 @@
       "Adventure",
       "Fantasy"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GEXH3W49E/i-got-a-cheat-skill-in-another-world-and-became-unrivaled-in-the-real-world-too"
+      }
+     ]
     },
     {
      "id": 217070,
@@ -1520,28 +1530,8 @@
      "s": []
     },
     {
-     "id": 206298,
-     "t": "Medalist Movie",
-     "f": "MOVIE",
-     "st": "NOT_YET_RELEASED",
-     "n": 1,
-     "d": [
-      2027,
-      2,
-      19
-     ],
-     "u": "https://anilist.co/anime/206298",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206298-q8wPQWpcT4WV.png",
-     "g": [
-      "Drama",
-      "Psychological",
-      "Sports"
-     ],
-     "s": []
-    },
-    {
      "id": 200578,
-     "t": "Isshiki-san wa Koi wo Shiritai.",
+     "t": "Isshiki-san Wants to Know Love",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1563,6 +1553,26 @@
        "u": "https://www.crunchyroll.com/series/GT00392340"
       }
      ]
+    },
+    {
+     "id": 206298,
+     "t": "Medalist Movie",
+     "f": "MOVIE",
+     "st": "NOT_YET_RELEASED",
+     "n": 1,
+     "d": [
+      2027,
+      2,
+      19
+     ],
+     "u": "https://anilist.co/anime/206298",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206298-q8wPQWpcT4WV.png",
+     "g": [
+      "Drama",
+      "Psychological",
+      "Sports"
+     ],
+     "s": []
     },
     {
      "id": 207251,
