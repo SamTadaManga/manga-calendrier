@@ -388,5 +388,20 @@
  },
  "mail-2026-12-14": {
   "at": "2026-12-14T22:35:31.481Z"
+ },
+ "jour-2026-12-17": {
+  "bluesky": {
+   "at": "2026-12-17T06:12:31.252Z",
+   "id": "at://did:plc:utmfgrrz5d3bd46r2qbh44wd/app.bsky.feed.post/3n4tt5gp3bq2t"
+  }
+ },
+ "nouveautes-2026-12-17": {
+  "bluesky": {
+   "at": "2026-12-17T06:12:35.264Z",
+   "id": "at://did:plc:utmfgrrz5d3bd46r2qbh44wd/app.bsky.feed.post/3n4tt5kjdlf2a"
+  }
+ },
+ "mail-2026-12-17": {
+  "at": "2026-12-17T06:12:38.374Z"
  }
 }
