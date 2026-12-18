@@ -1,24 +1,22 @@
 ---
 title: "Meian : les sorties manga de décembre 2026"
 date: 2026-12-01
-description: "12 sorties manga Meian annoncées pour décembre 2026, dont 4 nouvelles séries."
+description: "10 sorties manga Meian annoncées pour décembre 2026, dont 1 nouvelle série."
 auto: true
 draft: false
 ---
 
-Meian publie 12 références manga en décembre 2026, dont 4 nouvelles séries. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/decembre-2026/).
+Meian publie 10 références manga en décembre 2026, dont 1 nouvelle série. Les dates viennent des plannings officiels des éditeurs et peuvent encore bouger : retrouve-les à jour dans le [calendrier manga](/sorties-manga/decembre-2026/).
 
-- **ven. 18 déc.** · [Demon lord & one room hero](/serie/demon-lord-one-room-hero/)
-- **ven. 18 déc.** · [Donuts sous un croissant de lune Intégrale](/serie/donuts-sous-un-croissant-de-lune-integrale/)
-- **ven. 18 déc.** · [Dumbbell : combien tu peux soulever ? Partie tome 1](/serie/dumbbell-combien-tu-peux-soulever-partie/) · nouvelle série
-- **ven. 18 déc.** · [Higurashi Meguri - Le sanglot des cigales Intégrale](/serie/higurashi-meguri-le-sanglot-des-cigales-integrale/)
-- **ven. 18 déc.** · [Konosuba : Sois Béni Monde Merveilleux ! Partie tome 1](/serie/konosuba-sois-beni-monde-merveilleux-partie/) · nouvelle série
-- **ven. 18 déc.** · [Kuma kuma kuma bear Partie tome 1](/serie/kuma-kuma-kuma-bear-partie/) · nouvelle série
-- **ven. 18 déc.** · [Le poids du silence Intégrale](/serie/le-poids-du-silence-integrale/)
-- **ven. 18 déc.** · [Mariée à ma meilleure amie Intégrale](/serie/mariee-a-ma-meilleure-amie-integrale/)
-- **ven. 18 déc.** · [Nos différences enlacées Intégrale](/serie/nos-differences-enlacees-integrale/)
-- **ven. 18 déc.** · [Notre été éphémère Intégrale](/serie/notre-ete-ephemere-integrale/)
-- **ven. 18 déc.** · [Puisque vous m'abandonnez, je vous mettrai à genoux Intégrale](/serie/puisque-vous-m-abandonnez-je-vous-mettrai-a-genoux-integrale/)
-- **ven. 18 déc.** · [School-Live ! Partie tome 1](/serie/school-live-partie/) · nouvelle série
+- **mer. 23 déc.** · [Looking up to Magical Girls Partie tome 1](/serie/looking-up-to-magical-girls-partie/) · nouvelle série
+- **mer. 30 déc.** · [Baki Gaiden - Scarface tome 5](/serie/baki-gaiden-scarface/)
+- **mer. 30 déc.** · [Baki Gaiden - Scarface tome 6](/serie/baki-gaiden-scarface/)
+- **mer. 30 déc.** · [Gannibal Deluxe Edition tome 3](/serie/gannibal-deluxe-edition/)
+- **mer. 30 déc.** · [Gannibal Deluxe Edition tome 4](/serie/gannibal-deluxe-edition/)
+- **mer. 30 déc.** · [Sono Mono. Nochi ni... tome 3](/serie/sono-mono-nochi-ni/)
+- **mer. 30 déc.** · [Sono Mono. Nochi ni... tome 4](/serie/sono-mono-nochi-ni/)
+- **mer. 30 déc.** · [The Condemned Villainess Goes Back in Time tome 4](/serie/the-condemned-villainess-goes-back-in-time/)
+- **mer. 30 déc.** · [The Fed-Up Office Lady Wants to Serve the Villainess tome 4](/serie/the-fed-up-office-lady-wants-to-serve-the-villainess/)
+- **jeu. 31 déc.** · [Tsukimichi - Moonlit Fantasy tome 10](/serie/tsukimichi-moonlit-fantasy/)
 
 Toutes les sorties de l'éditeur, passées et à venir : [page Meian](/editeur/meian/).

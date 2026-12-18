@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T09:51:25.699Z",
+ "generatedAt": "2026-12-18T09:38:47.640Z",
  "seasons": [
   {
    "season": "FALL",
@@ -817,7 +817,7 @@
      "t": "The Iceblade Sorcerer Shall Rule the World II",
      "f": "TV",
      "st": "RELEASING",
-     "n": 0,
+     "n": 12,
      "d": [
       2026,
       10,
@@ -924,7 +924,7 @@
      "id": 206401,
      "t": "FX Fighter Kurumi-chan",
      "f": "TV",
-     "st": "RELEASING",
+     "st": "FINISHED",
      "n": 12,
      "d": [
       2026,
@@ -1025,7 +1025,7 @@
      "t": "The Guy She Was Interested In Wasn't a Guy At All",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
-     "n": 0,
+     "n": 12,
      "d": [
       2027,
       1,
@@ -1083,7 +1083,7 @@
     },
     {
      "id": 169579,
-     "t": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru 2nd Season",
+     "t": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1149,11 +1149,16 @@
       "Comedy",
       "Sci-Fi"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/G63K98PZ6"
+      }
+     ]
     },
     {
      "id": 181951,
-     "t": "Ookami to Koushinryou: MERCHANT MEETS THE WISE WOLF 2nd Season",
+     "t": "Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1169,7 +1174,12 @@
       "Fantasy",
       "Romance"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/G1XHJV08M/spice-and-wolf-merchant-meets-the-wise-wolf"
+      }
+     ]
     },
     {
      "id": 202564,
@@ -1263,7 +1273,7 @@
     },
     {
      "id": 217070,
-     "t": "Futsutsuka na Akujo de wa Gozaimasu ga: Suuguu Chouso Torikae Den Part 2",
+     "t": "Though I Am an Inept Villainess Cour 2",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1279,7 +1289,12 @@
       "Fantasy",
       "Romance"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00371881/though-i-am-an-inept-villainess"
+      }
+     ]
     },
     {
      "id": 216624,
@@ -1303,7 +1318,7 @@
     },
     {
      "id": 188892,
-     "t": "Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai 2nd Season",
+     "t": "Medaka Kuroiwa is Impervious to My Charms Season 2",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1318,7 +1333,12 @@
       "Comedy",
       "Romance"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/G4PH0WJJG/medaka-kuroiwa-is-impervious-to-my-charms"
+      }
+     ]
     },
     {
      "id": 196333,
@@ -1342,7 +1362,7 @@
     },
     {
      "id": 186741,
-     "t": "Himekishi-sama no Himo",
+     "t": "The Kept Man of the Princess Knight",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1555,6 +1575,25 @@
      ]
     },
     {
+     "id": 207251,
+     "t": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 12,
+     "d": [
+      2027,
+      1,
+      4
+     ],
+     "u": "https://anilist.co/anime/207251",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg",
+     "g": [
+      "Action",
+      "Comedy"
+     ],
+     "s": []
+    },
+    {
      "id": 206298,
      "t": "Medalist Movie",
      "f": "MOVIE",
@@ -1571,25 +1610,6 @@
       "Drama",
       "Psychological",
       "Sports"
-     ],
-     "s": []
-    },
-    {
-     "id": 207251,
-     "t": "Mairimashita! Iruma-kun: if Episode of Mafia",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 12,
-     "d": [
-      2027,
-      1,
-      4
-     ],
-     "u": "https://anilist.co/anime/207251",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx207251-1opGPW7xVHQ8.jpg",
-     "g": [
-      "Action",
-      "Comedy"
      ],
      "s": []
     },
@@ -1644,15 +1664,16 @@
       9
      ],
      "u": "https://anilist.co/anime/189121",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189121-m3EHJ33Y8jgT.png",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189121-crIK004K2ZA0.png",
      "g": [
+      "Drama",
       "Music"
      ],
      "s": []
     },
     {
      "id": 202503,
-     "t": "Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru",
+     "t": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
      "f": "ONA",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1672,7 +1693,7 @@
     },
     {
      "id": 210199,
-     "t": "The Fable 2nd Season",
+     "t": "The Fable Season 2",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1717,7 +1738,7 @@
     },
     {
      "id": 213497,
-     "t": "Sudachi no Maoujou",
+     "t": "The Fledgling Demon Lord's Starter Shop",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1737,7 +1758,7 @@
     },
     {
      "id": 207782,
-     "t": "Odebu Akujo ni Tensei Shitara, Naze ka Last Boss Ouji-sama ni Shuuchaku Sareteimasu",
+     "t": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
@@ -1751,26 +1772,6 @@
      "g": [
       "Fantasy",
       "Romance"
-     ],
-     "s": []
-    },
-    {
-     "id": 174427,
-     "t": "Zombie no Afureta Sekai de Ore dake ga Osowarenai",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      2
-     ],
-     "u": "https://anilist.co/anime/174427",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174427-ozv3bFtwB08m.jpg",
-     "g": [
-      "Action",
-      "Ecchi",
-      "Supernatural"
      ],
      "s": []
     },
@@ -1795,8 +1796,28 @@
      "s": []
     },
     {
+     "id": 174427,
+     "t": "Zombie no Afureta Sekai de Ore dake ga Osowarenai",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      2
+     ],
+     "u": "https://anilist.co/anime/174427",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx174427-ozv3bFtwB08m.jpg",
+     "g": [
+      "Action",
+      "Ecchi",
+      "Supernatural"
+     ],
+     "s": []
+    },
+    {
      "id": 197095,
-     "t": "Kaketa Tsuki no Mercedes",
+     "t": "Mercedes and the Waning Moon",
      "f": "TV",
      "st": "NOT_YET_RELEASED",
      "n": 0,
