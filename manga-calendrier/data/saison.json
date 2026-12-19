@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T09:38:47.640Z",
+ "generatedAt": "2026-12-19T09:14:23.530Z",
  "seasons": [
   {
    "season": "FALL",
@@ -34,7 +34,7 @@
      "id": 195516,
      "t": "The Apothecary Diaries Season 3",
      "f": "TV",
-     "st": "RELEASING",
+     "st": "FINISHED",
      "n": 12,
      "d": [
       2026,
@@ -177,31 +177,6 @@
      ]
     },
     {
-     "id": 159042,
-     "t": "Reincarnated as a Sword Season 2",
-     "f": "ONA",
-     "st": "FINISHED",
-     "n": 12,
-     "d": [
-      2026,
-      10,
-      1
-     ],
-     "u": "https://anilist.co/anime/159042",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159042-GGFwlDskc5vR.png",
-     "g": [
-      "Action",
-      "Adventure",
-      "Fantasy"
-     ],
-     "s": [
-      {
-       "n": "Prime Video",
-       "u": "https://www.amazon.com/gp/video/detail/B0HLCHQS6T"
-      }
-     ]
-    },
-    {
      "id": 213457,
      "t": "Fool Night",
      "f": "ONA",
@@ -223,6 +198,31 @@
       {
        "n": "Netflix",
        "u": "https://www.netflix.com/title/81991076"
+      }
+     ]
+    },
+    {
+     "id": 159042,
+     "t": "Reincarnated as a Sword Season 2",
+     "f": "ONA",
+     "st": "FINISHED",
+     "n": 12,
+     "d": [
+      2026,
+      10,
+      1
+     ],
+     "u": "https://anilist.co/anime/159042",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159042-GGFwlDskc5vR.png",
+     "g": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+     ],
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/gp/video/detail/B0HLCHQS6T"
       }
      ]
     },
@@ -621,7 +621,7 @@
      "t": "Aoashi Season 2",
      "f": "TV",
      "st": "RELEASING",
-     "n": 24,
+     "n": 0,
      "d": [
       2026,
       10,
@@ -714,31 +714,6 @@
      ]
     },
     {
-     "id": 209219,
-     "t": "So What's Wrong with Getting Reborn as a Goblin?",
-     "f": "ONA",
-     "st": "RELEASING",
-     "n": 12,
-     "d": [
-      2026,
-      10,
-      5
-     ],
-     "u": "https://anilist.co/anime/209219",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209219-3yhKlRx0LX3p.jpg",
-     "g": [
-      "Action",
-      "Adventure",
-      "Comedy"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00384010/so-whats-wrong-with-getting-reborn-as-a-goblin"
-      }
-     ]
-    },
-    {
      "id": 211778,
      "t": "The World's Strongest Witch",
      "f": "TV",
@@ -760,6 +735,31 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00384009/the-worlds-strongest-witch"
+      }
+     ]
+    },
+    {
+     "id": 209219,
+     "t": "So What's Wrong with Getting Reborn as a Goblin?",
+     "f": "ONA",
+     "st": "RELEASING",
+     "n": 12,
+     "d": [
+      2026,
+      10,
+      5
+     ],
+     "u": "https://anilist.co/anime/209219",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209219-3yhKlRx0LX3p.jpg",
+     "g": [
+      "Action",
+      "Adventure",
+      "Comedy"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00384010/so-whats-wrong-with-getting-reborn-as-a-goblin"
       }
      ]
     },
@@ -841,7 +841,7 @@
      "id": 204650,
      "t": "TOUGEN ANKI: Nikko Kegon Falls Arc",
      "f": "TV",
-     "st": "RELEASING",
+     "st": "FINISHED",
      "n": 12,
      "d": [
       2026,
@@ -1406,24 +1406,6 @@
      "s": []
     },
     {
-     "id": 194213,
-     "t": "ghost – end of night",
-     "f": "MOVIE",
-     "st": "NOT_YET_RELEASED",
-     "n": 1,
-     "d": [
-      2027,
-      2,
-      11
-     ],
-     "u": "https://anilist.co/anime/194213",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx194213-MZDr0UcflB0Y.jpg",
-     "g": [
-      "Supernatural"
-     ],
-     "s": []
-    },
-    {
      "id": 208766,
      "t": "Bless",
      "f": "TV",
@@ -1445,6 +1427,24 @@
        "u": "https://www.crunchyroll.com/series/GT00393632"
       }
      ]
+    },
+    {
+     "id": 194213,
+     "t": "ghost – end of night",
+     "f": "MOVIE",
+     "st": "NOT_YET_RELEASED",
+     "n": 1,
+     "d": [
+      2027,
+      2,
+      11
+     ],
+     "u": "https://anilist.co/anime/194213",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx194213-MZDr0UcflB0Y.jpg",
+     "g": [
+      "Supernatural"
+     ],
+     "s": []
     },
     {
      "id": 213360,
@@ -1521,7 +1521,7 @@
       6
      ],
      "u": "https://anilist.co/anime/197619",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197619-EZYu0cg8NADa.jpg",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197619-MS9mvIPyFC0j.png",
      "g": [
       "Drama",
       "Fantasy",
@@ -1653,25 +1653,6 @@
      "s": []
     },
     {
-     "id": 189121,
-     "t": "BanG Dream! MyGO!!!!! // Ave Mujica",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      9
-     ],
-     "u": "https://anilist.co/anime/189121",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189121-crIK004K2ZA0.png",
-     "g": [
-      "Drama",
-      "Music"
-     ],
-     "s": []
-    },
-    {
      "id": 202503,
      "t": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
      "f": "ONA",
@@ -1688,6 +1669,30 @@
       "Action",
       "Adventure",
       "Fantasy"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00392352"
+      }
+     ]
+    },
+    {
+     "id": 189121,
+     "t": "BanG Dream! MyGO!!!!! // Ave Mujica",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      9
+     ],
+     "u": "https://anilist.co/anime/189121",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189121-crIK004K2ZA0.png",
+     "g": [
+      "Drama",
+      "Music"
      ],
      "s": []
     },
@@ -1754,7 +1759,12 @@
       "Adventure",
       "Comedy"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00392351"
+      }
+     ]
     },
     {
      "id": 207782,
@@ -1773,7 +1783,37 @@
       "Fantasy",
       "Romance"
      ],
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00392350"
+      }
+     ]
+    },
+    {
+     "id": 197095,
+     "t": "Mercedes and the Waning Moon",
+     "f": "TV",
+     "st": "NOT_YET_RELEASED",
+     "n": 0,
+     "d": [
+      2027,
+      1,
+      10
+     ],
+     "u": "https://anilist.co/anime/197095",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197095-DkwWaBqiNTlY.jpg",
+     "g": [
+      "Action",
+      "Adventure",
+      "Drama"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00392391"
+      }
+     ]
     },
     {
      "id": 187303,
@@ -1812,26 +1852,6 @@
       "Action",
       "Ecchi",
       "Supernatural"
-     ],
-     "s": []
-    },
-    {
-     "id": 197095,
-     "t": "Mercedes and the Waning Moon",
-     "f": "TV",
-     "st": "NOT_YET_RELEASED",
-     "n": 0,
-     "d": [
-      2027,
-      1,
-      10
-     ],
-     "u": "https://anilist.co/anime/197095",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx197095-DkwWaBqiNTlY.jpg",
-     "g": [
-      "Action",
-      "Adventure",
-      "Drama"
      ],
      "s": []
     }

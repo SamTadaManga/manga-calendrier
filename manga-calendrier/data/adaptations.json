@@ -3589,7 +3589,7 @@
    "i": null
   },
   "animal-crossing-new-horizons-le-journal-de-l-ile": {
-   "c": "2026-11-22",
+   "c": "2026-12-19",
    "a": [],
    "i": null
   },
@@ -3821,7 +3821,7 @@
    "i": null
   },
   "no-longer-a-rank-party": {
-   "c": "2026-10-27",
+   "c": "2026-12-19",
    "a": [],
    "i": null
   },
@@ -5118,15 +5118,20 @@
    }
   },
   "marriage-toxin": {
-   "c": "2026-12-12",
+   "c": "2026-12-19",
    "a": [
     {
      "id": 213752,
-     "t": "MARRIAGETOXIN 2nd Season",
+     "t": "MARRIAGETOXIN Season 2",
      "st": "NOT_YET_RELEASED",
      "f": "TV",
      "u": "https://anilist.co/anime/213752",
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00371857/marriagetoxin"
+      }
+     ]
     },
     {
      "id": 199547,
@@ -16352,21 +16357,8 @@
    "cat": 1
   },
   "reincarnated-as-a-sword": {
-   "c": "2026-12-12",
+   "c": "2026-12-19",
    "a": [
-    {
-     "id": 159042,
-     "t": "Reincarnated as a Sword Season 2",
-     "st": "RELEASING",
-     "f": "ONA",
-     "u": "https://anilist.co/anime/159042",
-     "s": [
-      {
-       "n": "Prime Video",
-       "u": "https://www.amazon.com/gp/video/detail/B0HLCHQS6T"
-      }
-     ]
-    },
     {
      "id": 139587,
      "t": "Reincarnated as a Sword",
@@ -16381,6 +16373,19 @@
       {
        "n": "Netflix",
        "u": "https://www.netflix.com/title/81642998"
+      }
+     ]
+    },
+    {
+     "id": 159042,
+     "t": "Reincarnated as a Sword Season 2",
+     "st": "FINISHED",
+     "f": "ONA",
+     "u": "https://anilist.co/anime/159042",
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/gp/video/detail/B0HLCHQS6T"
       }
      ]
     }
@@ -16668,7 +16673,7 @@
    "cat": 1
   },
   "dark-gathering": {
-   "c": "2026-12-12",
+   "c": "2026-12-19",
    "a": [
     {
      "id": 201388,
@@ -16715,7 +16720,7 @@
    "cat": 1
   },
   "frieren": {
-   "c": "2026-12-12",
+   "c": "2026-12-19",
    "a": [
     {
      "id": 209939,
@@ -17222,7 +17227,7 @@
    "cat": 1
   },
   "psyren": {
-   "c": "2026-12-12",
+   "c": "2026-12-19",
    "a": [
     {
      "id": 204011,
@@ -18467,7 +18472,7 @@
    "cat": 1
   },
   "au-grand-air": {
-   "c": "2026-12-12",
+   "c": "2026-12-19",
    "a": [
     {
      "id": 184072,
@@ -20319,7 +20324,7 @@
    "cat": 1
   },
   "medalist": {
-   "c": "2026-12-12",
+   "c": "2026-12-19",
    "a": [
     {
      "id": 206298,
@@ -35801,7 +35806,17 @@
    "c": "2026-12-18",
    "a": [],
    "i": null
+  },
+  "dragon-quest-the-adventure-of-dai": {
+   "c": "2026-12-19",
+   "a": [],
+   "i": null
+  },
+  "dragon-quest-the-adventure-of-dai-the-hero-avan-and-the-dark-lord-of-hellfire": {
+   "c": "2026-12-19",
+   "a": [],
+   "i": null
   }
  },
- "generatedAt": "2026-12-18T09:38:42.268Z"
+ "generatedAt": "2026-12-19T09:14:18.137Z"
 }
