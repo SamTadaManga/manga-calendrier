@@ -1,4 +1,4 @@
-{"maj":"2026-12-19","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
+{"maj":"2026-12-20","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
 {"k":"the-new-gate","n":"The new gate","e":"Meian","t":"9","isbn":"9782385031190","y":0,"src":"bnf","statut":"ok"},
 {"k":"today-she-is-not-here","n":"Today, she is not here","e":"Meian","t":"5","isbn":"9782386585456","y":2026,"src":"bnf","statut":"ok"},
 {"k":"grand-blue","n":"Grand blue","e":"Meian","t":"24","isbn":"9782385036973","y":0,"src":"bnf","statut":"ok"},
@@ -2176,4 +2176,5 @@
 {"k":"sergent-keroro","n":"Sergent Keroro","e":"Kana","t":"9","isbn":"9782505003755","y":0,"src":"ludum","motif":"trou","statut":"ok"},
 {"k":"sergent-keroro","n":"Sergent Keroro","e":"Kana","t":"13","isbn":"9782505005926","y":0,"src":"ludum","motif":"trou","statut":"ok"},
 {"k":"sergent-keroro","n":"Sergent Keroro","e":"Kana","t":"15","isbn":"9782505008491","y":0,"src":"ludum","motif":"trou","statut":"ok"},
-{"k":"slam-dunk-deluxe","n":"Slam Dunk - Deluxe","e":"Kana","t":"19","isbn":"9782505197201","y":0,"src":"ludum","motif":"suite","statut":"ok"}]}
+{"k":"slam-dunk-deluxe","n":"Slam Dunk - Deluxe","e":"Kana","t":"19","isbn":"9782505197201","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"livre-des-demons-le","n":"Le livre des démons","e":"Komikku","t":"5","isbn":"9782372874762","y":0,"src":"cultura","motif":"suite","statut":"ok"}]}
