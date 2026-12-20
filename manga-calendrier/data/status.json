@@ -2,129 +2,129 @@
  "version": 1,
  "sources": {
   "Anime · AniList": {
-   "lastRun": "2026-12-19T09:14:27.125Z",
+   "lastRun": "2026-12-20T09:24:45.445Z",
    "ok": true,
-   "count": 97,
+   "count": 96,
    "note": "",
-   "lastSuccess": "2026-12-19T09:14:27.125Z",
-   "lastSuccessCount": 97,
+   "lastSuccess": "2026-12-20T09:24:45.445Z",
+   "lastSuccessCount": 96,
    "fails": 0
   },
   "Anime · Saisons AniList": {
-   "lastRun": "2026-12-19T09:14:23.532Z",
+   "lastRun": "2026-12-20T09:24:41.915Z",
    "ok": true,
    "count": 80,
    "note": "",
-   "lastSuccess": "2026-12-19T09:14:23.532Z",
+   "lastSuccess": "2026-12-20T09:24:41.915Z",
    "lastSuccessCount": 80,
    "fails": 0
   },
   "Manga · Akata": {
-   "lastRun": "2026-12-19T09:13:12.124Z",
+   "lastRun": "2026-12-20T09:23:07.761Z",
    "ok": true,
    "count": 27,
    "note": "",
-   "lastSuccess": "2026-12-19T09:13:12.124Z",
+   "lastSuccess": "2026-12-20T09:23:07.761Z",
    "lastSuccessCount": 27,
    "fails": 0
   },
   "Manga · Delcourt": {
-   "lastRun": "2026-12-19T09:13:17.927Z",
+   "lastRun": "2026-12-20T09:23:13.716Z",
    "ok": true,
    "count": 28,
    "note": "",
-   "lastSuccess": "2026-12-19T09:13:17.927Z",
+   "lastSuccess": "2026-12-20T09:23:13.716Z",
    "lastSuccessCount": 28,
    "fails": 0
   },
   "Manga · Glénat": {
-   "lastRun": "2026-12-19T09:12:38.316Z",
+   "lastRun": "2026-12-20T09:22:35.612Z",
    "ok": true,
    "count": 25,
    "note": "",
-   "lastSuccess": "2026-12-19T09:12:38.316Z",
+   "lastSuccess": "2026-12-20T09:22:35.612Z",
    "lastSuccessCount": 25,
    "fails": 0
   },
   "Manga · Kana": {
-   "lastRun": "2026-12-19T09:12:45.139Z",
+   "lastRun": "2026-12-20T09:22:42.428Z",
    "ok": true,
    "count": 46,
    "note": "",
-   "lastSuccess": "2026-12-19T09:12:45.139Z",
+   "lastSuccess": "2026-12-20T09:22:42.428Z",
    "lastSuccessCount": 46,
    "fails": 0
   },
   "Manga · Kazé": {
-   "lastRun": "2026-12-19T09:13:42.516Z",
+   "lastRun": "2026-12-20T09:23:41.750Z",
    "ok": true,
    "count": 6,
    "note": "",
-   "lastSuccess": "2026-12-19T09:13:42.516Z",
+   "lastSuccess": "2026-12-20T09:23:41.750Z",
    "lastSuccessCount": 6,
    "fails": 0
   },
   "Manga · Ki-oon": {
-   "lastRun": "2026-12-19T09:13:04.409Z",
+   "lastRun": "2026-12-20T09:23:01.682Z",
    "ok": true,
    "count": 21,
    "note": "",
-   "lastSuccess": "2026-12-19T09:13:04.409Z",
+   "lastSuccess": "2026-12-20T09:23:01.682Z",
    "lastSuccessCount": 21,
    "fails": 0
   },
   "Manga · Kurokawa": {
-   "lastRun": "2026-12-19T09:13:46.713Z",
+   "lastRun": "2026-12-20T09:23:45.755Z",
    "ok": true,
    "count": 7,
    "note": "",
-   "lastSuccess": "2026-12-19T09:13:46.713Z",
+   "lastSuccess": "2026-12-20T09:23:45.755Z",
    "lastSuccessCount": 7,
    "fails": 0
   },
   "Manga · Mangetsu": {
-   "lastRun": "2026-12-19T09:13:50.622Z",
+   "lastRun": "2026-12-20T09:24:11.902Z",
    "ok": true,
    "count": 9,
    "note": "",
-   "lastSuccess": "2026-12-19T09:13:50.622Z",
+   "lastSuccess": "2026-12-20T09:24:11.902Z",
    "lastSuccessCount": 9,
    "fails": 0
   },
   "Manga · Meian": {
-   "lastRun": "2026-12-19T09:13:48.656Z",
+   "lastRun": "2026-12-20T09:23:57.966Z",
    "ok": true,
    "count": 12,
    "note": "",
-   "lastSuccess": "2026-12-19T09:13:48.656Z",
+   "lastSuccess": "2026-12-20T09:23:57.966Z",
    "lastSuccessCount": 12,
    "fails": 0
   },
   "Manga · Panini Manga": {
-   "lastRun": "2026-12-19T09:13:52.807Z",
+   "lastRun": "2026-12-20T09:24:17.910Z",
    "ok": true,
    "count": 8,
    "note": "",
-   "lastSuccess": "2026-12-19T09:13:52.807Z",
+   "lastSuccess": "2026-12-20T09:24:17.910Z",
    "lastSuccessCount": 8,
    "fails": 0
   },
   "Manga · Pika": {
-   "lastRun": "2026-12-19T09:12:58.422Z",
+   "lastRun": "2026-12-20T09:22:55.766Z",
    "ok": true,
    "count": 43,
    "note": "",
-   "lastSuccess": "2026-12-19T09:12:58.422Z",
+   "lastSuccess": "2026-12-20T09:22:55.766Z",
    "lastSuccessCount": 43,
    "fails": 0
   },
   "Manga · Soleil": {
-   "lastRun": "2026-12-19T09:13:23.467Z",
+   "lastRun": "2026-12-20T09:23:18.912Z",
    "ok": true,
-   "count": 12,
+   "count": 11,
    "note": "",
-   "lastSuccess": "2026-12-19T09:13:23.467Z",
-   "lastSuccessCount": 12,
+   "lastSuccess": "2026-12-20T09:23:18.912Z",
+   "lastSuccessCount": 11,
    "fails": 0
   }
  }
