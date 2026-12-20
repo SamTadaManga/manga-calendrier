@@ -2177,4 +2177,13 @@
 {"k":"sergent-keroro","n":"Sergent Keroro","e":"Kana","t":"13","isbn":"9782505005926","y":0,"src":"ludum","motif":"trou","statut":"ok"},
 {"k":"sergent-keroro","n":"Sergent Keroro","e":"Kana","t":"15","isbn":"9782505008491","y":0,"src":"ludum","motif":"trou","statut":"ok"},
 {"k":"slam-dunk-deluxe","n":"Slam Dunk - Deluxe","e":"Kana","t":"19","isbn":"9782505197201","y":0,"src":"ludum","motif":"suite","statut":"ok"},
-{"k":"livre-des-demons-le","n":"Le livre des démons","e":"Komikku","t":"5","isbn":"9782372874762","y":0,"src":"cultura","motif":"suite","statut":"ok"}]}
+{"k":"livre-des-demons-le","n":"Le livre des démons","e":"Komikku","t":"5","isbn":"9782372874762","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"angel-sanctuary","n":"Angel Sanctuary","e":"Pika","t":"4","isbn":"9791043311901","y":2026,"src":"bnf","statut":"ok"},
+{"k":"gardienne","n":"Gardienne","e":"Akata","t":"","isbn":"9782385694012","y":2026,"src":"bnf","statut":"ok"},
+{"k":"star-wars","n":"Star Wars","e":"Nobi Nobi !","t":"","isbn":"9791039148436","y":2026,"src":"bnf","statut":"ok"},
+{"k":"x-men","n":"X-Men","e":"Panini","t":"11","isbn":"9791070260814","y":2026,"src":"bnf","statut":"ok"},
+{"k":"x-men","n":"X-Men","e":"Panini","t":"10","isbn":"9791070260791","y":2026,"src":"bnf","statut":"ok"},
+{"k":"demon-slayer","n":"Demon Slayer","e":"Panini Manga","t":"1","isbn":"9791039140447","y":2026,"src":"bnf","statut":"ok"},
+{"k":"eagle","n":"Eagle","e":"Panini Manga","t":"5","isbn":"9791070250211","y":2026,"src":"bnf","statut":"ok"},
+{"k":"l-eclat-des-gardiens","n":"L'éclat des gardiens","e":"Mana Books","t":"","isbn":"9791035509804","y":2026,"src":"bnf","statut":"ok"},
+{"k":"la-bete-du-roi","n":"La Bête du Roi","e":"Crunchyroll","t":"5","isbn":"9782820355188","y":2026,"src":"bnf","statut":"ok"}]}
