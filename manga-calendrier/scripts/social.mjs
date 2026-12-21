@@ -44,7 +44,7 @@ let failures = 0;
 const packs = []; // ce qui a été dessiné aujourd'hui, pour l'e-mail récapitulatif
 
 for (const kind of kinds) {
-  const data = compose({ kind, today, manga, anime, site, coverFor });
+  const data = compose({ kind, today, manga, anime: { episodes: [] }, site, coverFor }); // refonte : plus d'anime dans les posts
   if (!data) { console.log(`[${kind}] rien à publier aujourd'hui.`); continue; }
   const dir = path.join(OUT, data.key);
   mkdirSync(dir, { recursive: true });

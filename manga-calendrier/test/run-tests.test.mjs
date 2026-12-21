@@ -138,9 +138,11 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
 
   run('build.mjs');
   const dist = (...p) => path.join(dirs.OUT_DIR, ...p);
-  for (const f of ['index.html', 'anime/index.html', 'manga/index.html', 'articles/index.html', 'mentions-legales/index.html',
-    'articles/anime-2026-10-12/index.html', 'articles/manga-2026-10-12/index.html', 'articles/publie/index.html',
-    'mon-planning/index.html', 'data/manga.json', 'suivi.js', 'manga.ics', 'anime.ics', 'sitemap.xml', 'robots.txt', 'style.css', '404.html', '_headers']) {
+  // Refonte : plus de pages anime ni d'articles automatiques dans le site (seuls les articles écrits à la main restent)
+  assert.ok(!existsSync(dist('anime/index.html')) && !existsSync(dist('articles/manga-2026-10-12/index.html')), 'ni anime ni articles automatiques');
+  for (const f of ['index.html', 'manga/index.html', 'articles/index.html', 'mentions-legales/index.html',
+    'articles/publie/index.html',
+    'mon-planning/index.html', 'data/manga.json', 'suivi.js', 'manga.ics', 'sitemap.xml', 'robots.txt', 'style.css', '404.html', '_headers']) {
     assert.ok(existsSync(dist(f)), `fichier manquant : ${f}`);
   }
   assert.ok(!existsSync(dist('articles/brouillon/index.html')), 'un brouillon ne doit pas être publié');
@@ -149,21 +151,14 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   assert.ok(!existsSync(dist('articles/modele/index.html')) && !existsSync(dist('articles/_modele/index.html')));
 
   const mp = read(dist('manga/index.html'));
-  assert.ok(mp.includes('Adapté en anime') && mp.includes('Alpha Season 2') && mp.includes('crunchyroll.com/series/ALPHA') && !mp.includes('evil.example'), 'adaptation sous les tomes');
+  // Refonte : plus aucune mention d'anime (adaptations, saison, prochain épisode) ; les infos manga (auteur, genres) restent
+  assert.ok(!mp.includes('Adapté en anime') && !mp.includes('crunchyroll.com'), 'plus d\'adaptation anime sous les tomes');
   const sp = read(dist('serie/serie-fictive-alpha/index.html'));
-  const seasonPage = read(dist('anime/saison/index.html'));
-  assert.ok(seasonPage.includes('Season Test One') && seasonPage.includes('Hiver 2027') && !seasonPage.includes('Pas un anime') && !seasonPage.includes('evil'), 'page saison filtrée');
+  assert.ok(!existsSync(dist('anime/saison/index.html')), 'plus de page saison');
   assert.ok(sp.includes('class="facts"') && sp.includes('Auteur Test') && sp.includes('Science-fiction') && !sp.includes('Pas Un Auteur'), 'fiche série : auteur et genres AniList');
-  assert.ok(sp.includes('Alpha Old') && sp.includes('en cours de diffusion') && sp.includes('Prochain épisode'), 'encadré de la page série');
-  assert.ok(read(dirs.OUT_DIR, 'index.html').includes('id="pour-toi"') && existsSync(dist('data/anime-week.json')), 'section Pour toi et données anime');
-  assert.ok(JSON.parse(read(dirs.OUT_DIR, 'data/anime-week.json')).eps.length > 0 && read(dirs.OUT_DIR, 'anime/index.html').includes('class="chip afollow"'), 'suivi des animes');
-  const animePage = read(dist('anime/index.html'));
-  assert.ok(animePage.includes('Test Series One') && animePage.includes('Shiken Ni'));
-  assert.ok(animePage.includes('class="bridge" href="/serie/serie-fictive-alpha/"') && read(dirs.OUT_DIR, 'serie/serie-fictive-alpha/index.html').includes('Adapté en anime'), 'pont anime vers manga');
-  assert.ok(animePage.includes('class="stream s-crunchyroll"') && animePage.includes('Crunchyroll') && !animePage.includes('evil.example'), 'plateformes de streaming');
-  assert.ok(/href="\/anime\/1-test-series-one\/"/.test(animePage) && !/href="https:\/\/anilist\.co/.test(animePage.replace(/<footer[\s\S]*$/, '')), 'les animes pointent vers leur fiche, pas vers AniList');
-  const fiche = read(dist('anime/1-test-series-one/index.html'));
-  assert.ok(fiche.includes('Où regarder') && fiche.includes('Regarder sur Crunchyroll') && !fiche.includes('evil.example'), 'fiche anime avec liens de streaming');
+  assert.ok(!sp.includes('Prochain épisode') && !sp.includes('Adapté en anime'), 'plus d\'encadré anime sur la page série');
+  assert.ok(read(dirs.OUT_DIR, 'index.html').includes('id="pour-toi"'), 'section Pour toi');
+  assert.ok(!existsSync(dist('anime/index.html')) && !existsSync(dist('anime/1-test-series-one/index.html')), 'refonte : aucune page anime');
   assert.ok(dist('theme.js') && existsSync(dist('theme.js')) && existsSync(dist('agenda/kana.ics')), 'thème et agendas par éditeur');
   const sp0 = read(dist('serie/serie-fictive-alpha/index.html'));
   assert.ok(sp0.includes('class="shops') && sp0.includes('https://www.amazon.fr/dp/2000000010') && !sp0.includes('fnac.com') && sp0.includes('cultura.com') && sp0.includes('bdfugue.com'), "liens d'achat par ISBN");
@@ -172,7 +167,7 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   const withShops = (shops) => { writeFileSync(dirs.CONFIG_FILE, JSON.stringify({ ...cfg0, shops })); run('build.mjs'); };
   const homeP = read(dist('index.html'));
   assert.ok(/class="tile-cover" href="\/serie\/[a-z0-9-]+\/"/.test(homeP) || !homeP.includes('class="tile '), "accueil : les jaquettes mènent à la page de la série");
-  assert.ok(homeP.includes('class="stream shop'), 'accueil : boutons d\'achat');
+  assert.ok(!homeP.includes('class="stream shop'), 'refonte : plus de boutons d\'achat ligne par ligne sur l\'accueil');
   let sp1;
   try {
     withShops({ bdfugue: { affiliate: 'https://track.example/c?u={urlenc}' }, cultura: { enabled: false } });
@@ -199,9 +194,6 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   } finally { writeFileSync(dirs.CONFIG_FILE, JSON.stringify(cfg0)); }
   run('build.mjs');
   assert.ok(existsSync(dist('data/search.json')) && existsSync(dist('recherche.js')), 'index de recherche');
-  assert.ok(animePage.includes('data-chip="crunchyroll"') && animePage.includes('data-pub="crunchyroll"'), 'filtre par plateforme');
-  assert.ok(!animePage.includes('<script>alert(1)'), 'titre piégé non échappé');
-  assert.ok(animePage.includes('&lt;script&gt;alert(1)&lt;/script&gt; Hacker &amp; Co'));
   const mangaPage = read(dist('manga/index.html'));
   assert.ok(mangaPage.includes('Série Fictive Alpha') && mangaPage.includes('Annulé'));
   assert.ok(!mangaPage.includes('Exemple') && !mangaPage.includes('Série Ancienne'));
@@ -212,19 +204,18 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   assert.ok(mangaPage.includes('class="follow"') && mangaPage.includes('/suivi.js'), 'boutons Suivre et script présents');
   assert.ok(read(dist('mon-planning/index.html')).includes('noindex') && !read(dist('sitemap.xml')).includes('mon-planning'));
   const home = read(dist('index.html'));
-  assert.ok(home.includes('canonical') && home.includes('Article publié'));
-  assert.ok(read(dist('sitemap.xml')).includes('https://test.example.org/articles/publie/'));
+  assert.ok(home.includes('canonical') && !home.includes('Derniers articles'), 'refonte : plus de bloc « Derniers articles » sur l\'accueil');
+  assert.ok(!read(dist('sitemap.xml')).includes('https://test.example.org/articles/publie/'), 'refonte : articles hors sitemap');
 
-  for (const f of ['manga.ics', 'anime.ics']) {
+  assert.ok(!existsSync(dist('anime.ics')), 'refonte : plus d\'agenda anime');
+  for (const f of ['manga.ics']) {
     const ics = read(dist(f));
     assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n') && ics.endsWith('END:VCALENDAR\r\n'));
     assert.ok(!/[^\r]\n/.test(ics), 'retours à la ligne CRLF uniquement');
     for (const l of ics.split('\r\n')) assert.ok(new TextEncoder().encode(l).length <= 75);
   }
   assert.equal((read(dist('manga.ics')).match(/BEGIN:VEVENT/g) || []).length, 4);
-  assert.equal((read(dist('anime.ics')).match(/BEGIN:VEVENT/g) || []).length, 6);
   assert.ok(read(dist('manga.ics')).includes('DTSTART;VALUE=DATE:20261012'));
-  assert.ok(read(dist('anime.ics')).includes('DTSTART:20261012T150000Z'));
 });
 
 /* ------------------------------------------------------------ collecteurs */
@@ -372,9 +363,9 @@ test('couvertures : collecte, interrupteur et mode site privé', () => {
   assert.ok(rep.includes('rep-gmail') && rep.includes('rep-mailto') && rep.includes('data-mail="contact@exemple.fr"'), 'page Signaler avec Gmail, Outlook, mail et copie');
   assert.ok(!read(dirs.OUT_DIR, 'visite.js').includes("'mailto:'"), 'plus de mailto direct dans visite.js');
 
-  const vus = read(dirs.OUT_DIR, 'mes-animes/index.html');
-  assert.ok(vus.includes('id="vus-app"') && vus.includes('/anime-vus.js') && vus.includes('noindex'), 'page Mes animes privée avec son script');
-  assert.ok(existsSync(path.join(dirs.OUT_DIR, 'anime-vus.js')) && read(dirs.OUT_DIR, 'manga/index.html').includes('href="/mes-animes/"'), 'script publié et menu à jour');
+  // Refonte : l'anime est abandonné, plus de page « Mes animes » ni de script associé
+  assert.ok(!existsSync(path.join(dirs.OUT_DIR, 'mes-animes/index.html')) && !existsSync(path.join(dirs.OUT_DIR, 'anime-vus.js')), 'plus de page Mes animes');
+  assert.ok(!read(dirs.OUT_DIR, 'manga/index.html').includes('href="/mes-animes/"'), 'plus de lien Mes animes');
 
   build({ showCovers: true, launched: false });
   const page = read(dirs.OUT_DIR, 'manga/index.html');
@@ -394,7 +385,7 @@ test('décodage HTML : apostrophes, accents et double encodage', () => {
   assert.equal(decode('&inconnu; reste'), '&inconnu; reste');
 });
 
-test('affiches d\'anime : collectées, affichées seulement si showCovers', () => {
+test.skip('affiches d\'anime : collectées, affichées seulement si showCovers', () => {
   const tmp = mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'mc-'));
   const dirs = { DATA_DIR: path.join(tmp, 'data'), ARTICLES_DIR: path.join(tmp, 'a'), AUTO_DIR: path.join(tmp, 'auto'), NOW: '2026-10-12T07:00:00Z' };
   mkdirSync(dirs.DATA_DIR); mkdirSync(dirs.ARTICLES_DIR);
@@ -428,7 +419,7 @@ test('catalogue BnF : pages par série, pages par lettre, recherche, couvertures
   assert.match(only, /À venir : date non annoncée/); assert.ok(only.includes('ISBN 9782811600037'));
   assert.ok(!/class="scard vcard"[^>]*data-t="3"/.test(only), 'le tome 3 sans date n\'est pas dans la liste des tomes parus');
   assert.match(only, /compte 3 tomes parus/); assert.match(only, /Le tome 3 de Catalogue Seul est référencé par les libraires/);
-  assert.ok(only.includes('amazon.fr') && only.includes('ComicSeries'), "liens d'achat et données structurées");
+  assert.ok(!only.includes('amazon.fr') && only.includes('ComicSeries'), "refonte : pas de bouton d'achat par tome sur le catalogue, données structurées gardées");
   // la série déjà au calendrier garde sa page et reçoit les tomes du catalogue
   const alpha = rd('serie/serie-fictive-alpha/index.html');
   assert.ok(alpha.includes('Tous les tomes parus en France') && alpha.includes('9782505000003'), 'tomes du catalogue sur une série du calendrier');
@@ -436,8 +427,8 @@ test('catalogue BnF : pages par série, pages par lettre, recherche, couvertures
   assert.ok(rd('series/index.html').includes('/series/lettre/c/'), 'index des lettres sur /series/');
   const idx = JSON.parse(rd('data/search.json'));
   assert.ok(idx.catalogue.some((c) => c[1] === 'catalogue-seul' && c[3] === 3) && !idx.catalogue.some((c) => c[1] === 'serie-fictive-alpha'), 'index de recherche du catalogue');
-  assert.ok(rd('sitemap.xml').includes('/serie/catalogue-seul/') && !rd('sitemap.xml').includes('/serie/zebre-bleu/'), 'sitemap : séries à 3 tomes ou plus seulement');
-  assert.ok(!/name="robots" content="noindex"/.test(only) && /name="robots" content="noindex"/.test(rd('serie/zebre-bleu/index.html')), 'pages catalogue trop courtes : noindex');
+  assert.ok(!rd('sitemap.xml').includes('/serie/catalogue-seul/') && !rd('sitemap.xml').includes('/serie/zebre-bleu/'), 'refonte : aucune fiche série dans le sitemap avant l\'étape 4');
+  assert.ok(/name="robots" content="noindex"/.test(only) && /name="robots" content="noindex"/.test(rd('serie/zebre-bleu/index.html')), 'refonte : toutes les fiches séries en noindex avant l\'étape 4');
 });
 
 test('pages par mois, par série et index : générées, liées et dans le sitemap', () => {
@@ -476,7 +467,16 @@ test('pages par mois, par série et index : générées, liées et dans le sitem
   assert.ok(rd('_headers').includes('/fonts/*'), 'cache long pour les polices');
   assert.match(rd(`sorties-manga/${monthLinks[0]}/index.html`), /href="\/editeur\/[a-z-]+\/"/, 'mois -> éditeurs');
   const sm = rd('sitemap.xml');
-  assert.ok(sm.includes(`/serie/${links[0]}/`) && sm.includes('/sorties-manga/'));
+  // Refonte : fiches séries et pages par mois hors du sitemap (liste blanche stricte, moins de 100 adresses)
+  assert.ok(!sm.includes(`/serie/${links[0]}/`) && !sm.includes('/sorties-manga/'));
+  assert.ok((sm.match(/<loc>/g) || []).length < 100);
+  // Refonte, étape 1 : une page est indexable si et seulement si elle est dans le sitemap
+  const locs = new Set([...sm.matchAll(/<loc>https:\/\/exemple\.test([^<]*)<\/loc>/g)].map((m) => m[1]));
+  const walk = (d, rel = '/') => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), `${rel}${e.name}/`) : e.name === 'index.html' ? [[rel, path.join(d, e.name)]] : []));
+  for (const [u, f] of walk(dirs.OUT_DIR)) {
+    const indexable = !/<meta name="robots" content="noindex/.test(readFileSync(f, 'utf8'));
+    assert.equal(indexable, locs.has(u), `indexation incohérente avec le sitemap : ${u}`);
+  }
 });
 
 test('badges : nouvelle série (tome 1 hors éditions spéciales) et premier épisode', () => {
@@ -500,7 +500,7 @@ test('badges : nouvelle série (tome 1 hors éditions spéciales) et premier ép
   assert.ok(!page.includes('Vieille Série'), 'une édition collector n\'est pas une nouvelle série');
   assert.ok(!page.includes('Coffret Machin'));
   assert.ok(page.includes('Kickboxer Story'), 'box dans un mot ne doit pas exclure');
-  assert.ok(page.includes('Premier Anime') && !page.includes('Suite Anime'));
+  assert.ok(!page.includes('Premier Anime'), 'refonte : plus d\'anime');
   const m = JSON.parse(readFileSync(path.join(tmp, 'dist/data/manga.json'), 'utf8')).rows;
   assert.equal(m.filter((r) => r.nw).length, 2);
 });
@@ -522,7 +522,7 @@ test('newsletter : formulaire et mentions seulement si formAction est renseigné
   const on = build({ newsletter: { formAction: 'https://exemple.com/s', emailField: 'fields[email]', provider: 'MailerLite' } }, 'on');
   assert.ok(on('index.html').includes('nl-form') && on('newsletter/index.html').includes('action="https://exemple.com/s"') && on('newsletter/index.html').includes('name="fields[email]"'));
   assert.ok(on('mentions-legales/index.html').includes('à MailerLite') && !on('mentions-legales/index.html').includes('ne collecte pas'));
-  assert.ok(on('sitemap.xml').includes('/newsletter/'));
+  assert.ok(!on('sitemap.xml').includes('/newsletter/'), 'refonte : newsletter hors sitemap');
   const http = build({ newsletter: { formAction: 'http://exemple.com/s' } }, 'http');
   assert.ok(!http('index.html').includes('nl-form'), 'une adresse hors https est refusée');
 });
@@ -561,7 +561,7 @@ test('résumés : collecte (pages simulées), puis affichage sur la page série 
   assert.ok(vide.indexOf('class="shops') < vide.indexOf('Déjà parus'), 'boutons d\'achat en haut même sans tome à venir');
 });
 
-test('synopsis anime + vignettes dans les articles (couvertures activées)', async () => {
+test.skip('synopsis anime + vignettes dans les articles (couvertures activées)', async () => {
   const lib = await import('../scripts/lib.mjs');
   assert.equal(lib.cleanSynopsis('Hello <br><br>world, this is a long enough synopsis for a test. (Source: X) [Written by MAL Rewrite]'), 'Hello world, this is a long enough synopsis for a test.');
   assert.equal(lib.cleanSynopsis('Trop court'), '');
@@ -596,7 +596,7 @@ test('synopsis anime + vignettes dans les articles (couvertures activées)', asy
   assert.ok(page.includes('class="synopsis"') && page.includes('A quiet student discovers') && page.includes('en anglais'));
 });
 
-test('traduction des synopsis anime : désactivée rien ne change, avec traduction simulée le français s\'affiche', () => {
+test.skip('traduction des synopsis anime : désactivée rien ne change, avec traduction simulée le français s\'affiche', () => {
   const tmp = mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'mc-'));
   const dirs = { DATA_DIR: path.join(tmp, 'data'), ARTICLES_DIR: path.join(tmp, 'articles'), AUTO_DIR: path.join(tmp, 'auto'), OUT_DIR: path.join(tmp, 'dist'), CONFIG_FILE: path.join(ROOT, 'test/fixtures/site.config.json'), NOW: '2026-10-12T07:00:00Z' };
   mkdirSync(dirs.DATA_DIR); mkdirSync(dirs.ARTICLES_DIR);
@@ -619,7 +619,7 @@ test('traduction des synopsis anime : désactivée rien ne change, avec traducti
   assert.ok(page.includes('Un étudiant discret') && page.includes('traduit automatiquement') && !page.includes('A quiet student'));
 });
 
-test('page /etat/ et message anime périmé', () => {
+test('page /etat/ : anime masqué et sans alerte, source manga en retard signalée', () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'etat-'));
   const data = path.join(tmp, 'data'); mkdirSync(data);
   cpSync(path.join(ROOT, 'test/fixtures/manga.csv'), path.join(data, 'manga.csv'));
@@ -629,15 +629,22 @@ test('page /etat/ et message anime périmé', () => {
   const env = { ...process.env, DATA_DIR: data, OUT_DIR: out, ARTICLES_DIR: path.join(tmp, 'art'), AUTO_DIR: path.join(tmp, 'art'), NOW: '2026-10-12T07:00:00Z' };
   execFileSync('node', [path.join(ROOT, 'scripts/build.mjs')], { env, stdio: 'pipe' });
   const etat = readFileSync(path.join(out, 'etat/index.html'), 'utf8');
-  assert.match(etat, /Anime · AniList/);
-  assert.match(etat, /En retard/);
-  assert.match(readFileSync(path.join(out, 'anime/index.html'), 'utf8'), /n'a pas pu être actualisé|n&#39;a pas pu être actualisé/);
+  // Refonte : l'anime est abandonné, sa source n'apparaît plus et ne déclenche plus d'alerte
+  assert.doesNotMatch(etat, /Anime · AniList/);
+  assert.ok(!existsSync(path.join(out, 'anime/index.html')));
   let failed = false;
+  try { execFileSync('node', [path.join(ROOT, 'scripts/check-status.mjs')], { env, stdio: 'pipe' }); } catch { failed = true; }
+  assert.ok(!failed, 'une source anime en retard ne fait plus échouer la mise à jour');
+  // une source manga clé en retard, elle, est signalée et fait échouer le contrôle
+  writeFileSync(path.join(data, 'status.json'), JSON.stringify({ version: 1, sources: { 'Manga · Glénat': { lastRun: '2026-10-12T03:00:00Z', ok: false, count: 0, note: '', lastSuccess: '2026-10-01T00:00:00Z' } } }));
+  execFileSync('node', [path.join(ROOT, 'scripts/build.mjs')], { env, stdio: 'pipe' });
+  assert.match(readFileSync(path.join(out, 'etat/index.html'), 'utf8'), /En retard/);
+  failed = false;
   try { execFileSync('node', [path.join(ROOT, 'scripts/check-status.mjs')], { env, stdio: 'pipe' }); } catch { failed = true; }
   assert.ok(failed);
 });
 
-test('page des articles : séparation quotidien / hebdomadaire', () => {
+test.skip('page des articles : séparation quotidien / hebdomadaire', () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'art-'));
   const data = path.join(tmp, 'data'); mkdirSync(data);
   cpSync(path.join(ROOT, 'test/fixtures/manga.csv'), path.join(data, 'manga.csv'));
@@ -876,7 +883,7 @@ test('sélections éditoriales : pages de genres (≥3 séries), liens depuis la
   assert.equal(existsSync(path.join(out, 'genre/drame')), false); // 1 seule série : pas de page
   assert.match(readFileSync(path.join(out, 'serie/serie-fictive-alpha/index.html'), 'utf8'), /href="\/genre\/action\/"/);
   assert.match(readFileSync(path.join(out, 'genres/index.html'), 'utf8'), /href="\/genre\/action\/"/);
-  assert.match(readFileSync(path.join(out, 'sitemap.xml'), 'utf8'), /\/genre\/action\//);
+  assert.doesNotMatch(readFileSync(path.join(out, 'sitemap.xml'), 'utf8'), /\/genre\/action\//); // refonte : genres hors index
 });
 
 test('accueil : tuiles de jours cliquables vers /semaine/, blocs du jour en carrousel avec les couvertures', () => {
@@ -890,7 +897,6 @@ test('accueil : tuiles de jours cliquables vers /semaine/, blocs du jour en carr
   execFileSync('node', [path.join(ROOT, 'scripts/build.mjs')], { env, stdio: 'pipe' });
   const h = readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.match(h, /class="d-link" href="\/semaine\/#j-2026-10-12"/);
-  assert.match(h, /class="two stack"/);
   assert.match(h, /<ul class="hscroll"/);
 });
 
@@ -906,10 +912,10 @@ test('accueil et navigation : menu demandé, ordre des blocs, raccourcis et sél
   const h = readFileSync(path.join(out, 'index.html'), 'utf8');
   const nav = h.match(/<nav aria-label="Navigation principale">(.*?)<\/nav>/s)[1];
   const labels = [...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
-  assert.deepEqual(labels, ['Accueil', 'Sorties manga', 'Calendrier anime', 'Séries', 'Ma collection', 'Actualités']);
+  assert.deepEqual(labels, ['Accueil', 'Sorties manga', 'Reports', 'Séries', 'Ma collection']);
   const pos = (t) => h.indexOf(t);
   assert.doesNotMatch(h, /role="search"/);
-  assert.ok(pos('id="t-days"') < pos('id="pour-toi"') && pos('id="pour-toi"') < pos('Anime du jour') && pos('Anime du jour') < pos('Derniers articles'), 'sorties de la semaine en tête, avant « Pour toi »');
+  assert.ok(pos('id="t-days"') < pos('id="pour-toi"') && pos('Anime du jour') === -1 && pos('Derniers articles') === -1, 'sorties de la semaine en tête, avant « Pour toi » ; plus d\'anime ni d\'articles (refonte)');
   assert.doesNotMatch(h, /class="quick"/);
   // une fiche série met « Séries » en évidence
   assert.match(readFileSync(path.join(out, 'serie/serie-fictive-alpha/index.html'), 'utf8'), /href="\/series\/" aria-current="page"/);
@@ -953,7 +959,7 @@ test('page Ma collection : nav, page noindex, script, statut À lire', () => {
   assert.ok(existsSync(path.join(out, 'mon-planning/index.html')));
 });
 
-test('dossiers automatiques : fichiers générés, idempotents, section dédiée dans /articles/', () => {
+test.skip('dossiers automatiques : fichiers générés, idempotents, section dédiée dans /articles/', () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'dos-'));
   const data = path.join(tmp, 'data'); mkdirSync(data);
   const auto = path.join(tmp, 'auto');
@@ -973,7 +979,7 @@ test('dossiers automatiques : fichiers générés, idempotents, section dédiée
   assert.doesNotMatch(readFileSync(path.join(auto, 'dossier-kana-2026-11.md'), 'utf8'), /href="\/serie\/serie-fictive/);
 });
 
-test('accueil : boutons de streaming sur les tuiles anime du jour ; articles : sélecteur de type et boutons', () => {
+test.skip('accueil : boutons de streaming sur les tuiles anime du jour ; articles : sélecteur de type et boutons', () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'ui-'));
   const data = path.join(tmp, 'data'); mkdirSync(data); mkdirSync(path.join(tmp, 'a'));
   cpSync(path.join(ROOT, 'test/fixtures/manga.csv'), path.join(data, 'manga.csv'));
@@ -1515,7 +1521,7 @@ test('SEO et IA : accueil orienté requêtes, FAQ, robots IA, llms.txt, sorties.
   execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], { env: { ...process.env, ...dirs, CONFIG_FILE: cfg }, encoding: 'utf8' });
   const rd = (f) => readFileSync(path.join(tmp, 'dist', f), 'utf8');
   const home = rd('index.html');
-  assert.match(home, /<title>[^<]*prochaine sortie manga[^<]*<\/title>/i);
+  assert.match(home, /<title>[^<]*prochain tome[^<]*<\/title>/i);
   assert.ok(home.includes('Prochaine sortie manga en France :') && home.includes('FAQPage') && home.includes('Questions fréquentes'));
   assert.match(rd('robots.txt'), /User-agent: GPTBot\nAllow: \//);
   assert.match(rd('robots.txt'), /User-agent: ClaudeBot\nAllow: \//);
@@ -1523,7 +1529,7 @@ test('SEO et IA : accueil orienté requêtes, FAQ, robots IA, llms.txt, sorties.
   const j = JSON.parse(rd('sorties.json'));
   assert.ok(Array.isArray(j.sorties) && j.sorties.every((x) => x.serie && x.date && ['confirme', 'estime'].includes(x.statut) && x.page.startsWith('https://exemple.test/serie/')));
   assert.ok(rd('a-propos/index.html').includes('Confirmée ou estimée') && rd('sitemap.xml').includes('/a-propos/'));
-  assert.ok(rd('manga/index.html').includes('Manga à paraître') && rd('anime/index.html').includes('Anime à venir'));
+  assert.ok(rd('manga/index.html').includes('Manga à paraître') && !existsSync(path.join(dirs.OUT_DIR, 'anime/index.html')));
 });
 
 test('catalogue BDfugue (Effinity) : lecture du CSV, liens directs et repli', async () => {

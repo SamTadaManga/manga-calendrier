@@ -53,7 +53,7 @@ const gridBlock = (list, W, H, top, rows, cols = 3) => {
   return `<div style="position:absolute;left:0;right:0;top:${(top * u).toFixed(1)}px;display:grid;grid-template-columns:repeat(${cols},${(w * u).toFixed(1)}px);justify-content:center;gap:${(gap * u).toFixed(1)}px">${list.map((i) => cell(i, W)).join('')}</div>`;
 };
 const cell = (i, W, w) => `<div class="cv" style="--pc:${i.color};${w ? `width:${w}` : ''}">${i.nouveau ? '<span class="nw">NOUVEAU</span>' : ''}<div class="cover"><span class="ph">${esc(i.serie)}</span>${i.cover ? `<img src="${esc(i.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div><div class="lb"><b>${esc(i.serie)}</b><i>${i.tome ? `Tome ${esc(i.tome)} · ` : ''}${esc(i.editeur)}</i></div></div>`;
-const bannerHtml = (site) => `<div class="banner"><span class="u">${esc(site.replace(/^https?:\/\//, ''))}</span><span class="t">Toutes les sorties manga<br>et anime, jour par jour</span></div>`;
+const bannerHtml = (site) => `<div class="banner"><span class="u">${esc(site.replace(/^https?:\/\//, ''))}</span><span class="t">Toutes les sorties manga,<br>jour par jour</span></div>`;
 // Pictogramme du logo (scripts/assets/logo) à gauche du nom ; variante claire sur fond jaune, variante sombre sur fond sombre.
 const ICONE = (v) => `data:image/svg+xml;base64,${readFileSync(path.join(ROOT, 'scripts/assets/logo', `icone-${v}.svg`)).toString('base64')}`;
 const brandHtml = (T) => `<div class="brand"><img class="ico" src="${ICONE(T && T.bg === '#121214' ? 'sombre' : 'clair')}" alt="">PROCHAIN TOME</div>`;
@@ -99,7 +99,7 @@ ${gridBlock(list, W, H, 480, 2)}`;
 <div style="position:absolute;left:${p(684)};top:${p(96)};display:flex;align-items:flex-start">${list.map((i, k) => { const o = list.length === 3 ? k : k + 1; return `<div style="width:${p(150)};margin-left:${k ? p(-34) : 0};transform:rotate(${rot[o]}deg) translateY(${p(dy[o])})">${cell(i, W).replace('class="lb"', 'class="lb" hidden')}</div>`; }).join('')}</div>`;
   }
   const hasBanner = layout !== 'wide';
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${css(W, H, T)}</style></head><body><div class="rays"></div><div class="dots"></div>${body}${hasBanner ? bannerHtml(site) : `<div class="banner" style="height:${p(70)}"><span class="u" style="font-size:${p(34)}">${esc(site.replace(/^https?:\/\//, ''))}</span><span class="t" style="font-size:${p(22)}">Toutes les sorties manga et anime</span></div>`}</body></html>`;
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${css(W, H, T)}</style></head><body><div class="rays"></div><div class="dots"></div>${body}${hasBanner ? bannerHtml(site) : `<div class="banner" style="height:${p(70)}"><span class="u" style="font-size:${p(34)}">${esc(site.replace(/^https?:\/\//, ''))}</span><span class="t" style="font-size:${p(22)}">Toutes les sorties manga</span></div>`}</body></html>`;
 }
 
 /** Jeux d'images d'une publication. `swipe` : un carrousel (accroche, grilles, appel à l'action) pour Instagram et TikTok. */

@@ -34,25 +34,9 @@ jobs:
       - name: Résumés des mangas (pages des éditeurs)
         run: node scripts/collect-synopsis.mjs
         continue-on-error: true
-      - name: Adaptations animées des séries manga
+      - name: Infos des séries manga (auteur, genres, statut au Japon via AniList ; plus aucun anime affiché)
         run: node scripts/fetch-adaptations.mjs
         continue-on-error: true
-      - name: Anime de la saison
-        run: node scripts/fetch-season.mjs
-        continue-on-error: true
-      - name: Épisodes d'anime
-        run: node scripts/fetch-anime.mjs
-      - name: Traduction des synopsis d'anime en français
-        run: node scripts/translate-synopsis.mjs
-        continue-on-error: true
-        env:
-          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
-      - name: Articles du jour
-        run: node scripts/daily-articles.mjs
-      - name: Dossiers éditoriaux automatiques
-        run: node scripts/dossiers-auto.mjs
       - name: Vérification de la construction
         run: node scripts/build.mjs
       - name: Enregistrer les changements
