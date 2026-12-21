@@ -30,7 +30,9 @@ const base = siteUrlOk ? config.siteUrl.replace(/\/+$/, '') : '';
 const host = siteUrlOk ? new URL(base).hostname : 'manga-calendrier.local';
 
 const showCovers = config.showCovers === true;
-const isPrivate = config.launched === false; // site privé : non indexé tant que « launched » n'est pas passé à true
+// Copie de travail (branche refonte, PREVIEW=1) : toujours privée, quelle que soit la config.
+const isPreview = process.env.PREVIEW === '1';
+const isPrivate = isPreview || config.launched === false; // site privé : non indexé tant que « launched » n'est pas passé à true
 const manga = loadAllManga(P.dataDir);
 const anime = readAnime(P.dataDir);
 /* Fraîcheur des données (data/status.json, écrit par les collecteurs) */
@@ -131,7 +133,7 @@ const THEME_BOOT = `<script>try{var t=localStorage.getItem('mc-theme');if(t==='l
 const assetV = (f) => { try { return createHash('md5').update(readFileSync(path.join(SCRIPTS, f))).digest('hex').slice(0, 8); } catch { return '0'; } };
 const av = (f) => `/${f}?v=${assetV(f)}`;
 /* Mesure d'audience : Cloudflare Web Analytics (sans cookie, sans donnée personnelle). Activée si "analytics": { "cloudflareToken": "..." } est dans site.config.json */
-const CF_TOKEN = String(config.analytics?.cloudflareToken || '').trim();
+const CF_TOKEN = process.env.PREVIEW === '1' ? '' : String(config.analytics?.cloudflareToken || '').trim(); // la copie de travail ne pollue pas les statistiques du site en ligne
 const ANALYTICS = /^[a-f0-9]{32}$/i.test(CF_TOKEN)
   ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_TOKEN}"}'></script>`
   : '';

@@ -14,5 +14,16 @@
   "durable_objects": { "bindings": [{ "name": "AUDIENCE", "class_name": "Audience" }] },
   "migrations": [{ "tag": "audience-v1", "new_sqlite_classes": ["Audience"] }],
   // Déclencheurs horaires (UTC) : reconstruction du site après minuit à Paris, publication du matin. Voir worker/planification.js.
-  "triggers": { "crons": ["5 22,23 * * *", "12 6 * * *"] }
+  "triggers": { "crons": ["5 22,23 * * *", "12 6 * * *"] },
+  // Copie de travail privée de la refonte (wrangler deploy --env preview) : Worker séparé « manga-calendrier-preview »,
+  // servi uniquement sur son adresse workers.dev, sans domaine, sans déclencheur horaire (aucune publication ni reconstruction du site en ligne),
+  // avec ses propres compteurs (stockages distincts de ceux du site en ligne).
+  "env": {
+    "preview": {
+      "workers_dev": true,
+      "kv_namespaces": [{ "binding": "CLICS" }],
+      "durable_objects": { "bindings": [{ "name": "AUDIENCE", "class_name": "Audience" }] },
+      "triggers": { "crons": [] }
+    }
+  }
 }
