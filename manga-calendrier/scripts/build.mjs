@@ -267,12 +267,22 @@ const changes = readChanges(path.join(P.dataDir, 'changes.json'));
 // Refonte : une seule ligne par changement (plusieurs éditions d'un même tome donnaient des doublons, ex. « Alt » ×3)
 const events = (() => {
   const seen = new Set();
-  return [...changes.events].sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0)).filter((e) => {
+  const uniq = [...changes.events].sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0)).filter((e) => {
     const k = [e.day, e.type, e.s, e.t, e.from || '', e.to || ''].join('|');
     if (seen.has(k)) return false;
     seen.add(k);
     return true;
   });
+  // Allers-retours de date le même jour pour un même tome (avancé puis reporté d'autant) : bruit de collecte, on n'affiche rien
+  const groups = new Map();
+  for (const e of uniq) if (e.type === 'date') { const g = `${e.day}|${e.s}|${e.t}`; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(e); }
+  const annule = new Set();
+  for (const list of groups.values()) {
+    if (list.length < 2) continue;
+    const a = list.map((e) => e.from).sort().join(','), b = list.map((e) => e.to).sort().join(',');
+    if (a === b) for (const e of list) annule.add(e);
+  }
+  return uniq.filter((e) => !annule.has(e));
 })();
 const moves = new Map(); // tome -> dernier changement de date récent
 for (const ev of [...changes.events].sort((a, b) => (a.day < b.day ? -1 : 1))) {
@@ -336,6 +346,7 @@ const DIRECT_BDF = (() => { try { return directFrom(JSON.parse(readFileSync(path
 const DIRECT_LUD = (() => { try { return directFrom(JSON.parse(readFileSync(path.join(P.dataDir, 'ludum-liens.json'), 'utf8'))); } catch { return null; } })();
 const SHOPLIST = shopsFrom(config).map((x) => (x.id === 'cultura' && x.sponsored && DIRECT ? { ...x, direct: DIRECT } : (x.id === 'bdfugue' && x.sponsored && DIRECT_BDF ? { ...x, direct: DIRECT_BDF } : (x.id === 'ludum' ? { ...x, direct: DIRECT_LUD } : x)))).filter((x) => x.id !== 'ludum' || x.direct);
 const AFFILIATE_ON = SHOPLIST.some((x) => x.sponsored);
+const CATALOGUE_BUY = false; // refonte : plus de bouton d'achat sur les pages catalogue, donc pas de mention d'affiliation
 const CART = '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M1 1.5h2l1.2 6h5.6l1-4H3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="5" cy="10" r="1" fill="currentColor"/><circle cx="9" cy="10" r="1" fill="currentColor"/></svg>';
 const buyBox = (r, size = '') => {
   if (size !== 'lg') return ''; // refonte : un seul bloc d'achat par page (celui du prochain tome), plus de boutons ligne par ligne
@@ -1023,7 +1034,7 @@ ${(() => { const r = resumeCat(c.k); return r ? `<section class="synopsis"><h2>R
 </div></div>
 <h2>Les tomes</h2>${volList(c, sortis, holesOf(c))}
 ${pendBox(c, pend)}
-${AFFILIATE_ON ? `<p class="muted affil-note">Certains liens d'achat sont des liens d'affiliation : ils ne changent pas le prix pour toi, mais peuvent rapporter une petite commission au site. <a href="/mentions-legales/#affiliation">En savoir plus</a></p>` : ''}
+${AFFILIATE_ON && CATALOGUE_BUY ? `<p class="muted affil-note">Certains liens d'achat sont des liens d'affiliation : ils ne changent pas le prix pour toi, mais peuvent rapporter une petite commission au site. <a href="/mentions-legales/#affiliation">En savoir plus</a></p>` : ''}
 <section class="faq faq-serie"><h2>Questions fréquentes sur ${esc(c.n)}</h2><h3>Quand sort le prochain tome de ${esc(c.n)} ?</h3><p>${pend.length ? `Le ${esc(volLabel(pend[0]).toLowerCase())} de ${esc(c.n)} est référencé par les libraires (ISBN ${esc(pend[0][1])}), mais sa date de sortie n'est pas encore annoncée.` : `Aucun nouveau tome de ${esc(c.n)} n'est annoncé pour le moment dans les plannings des éditeurs que nous suivons.`}</p><h3>Combien de tomes de ${esc(c.n)} sont parus en France ?</h3><p>${esc(plural(n, 'tome est paru', 'tomes sont parus'))} en France${c.e ? ` chez ${esc(c.e)}` : ''}${y1 ? `, le dernier en ${y1}` : ''}.</p></section>
 <p class="muted facts-src">Liste des tomes : <a href="https://catalogue.bnf.fr" rel="noopener nofollow">catalogue général de la BnF</a> (licence ouverte). Les dates exactes de sortie ne sont connues que pour les séries suivies dans les plannings.</p>
 <p class="chiprow">${prev ? `<a class="chip" href="/serie/${prev.k}/">← ${esc(prev.n)}</a>` : ''}${next ? `<a class="chip" href="/serie/${next.k}/">${esc(next.n)} →</a>` : ''}</p>
@@ -1340,7 +1351,7 @@ if (ANIME_ON) page('/mes-animes/', {
     title: 'Tomes reportés : changements de date des sorties manga',
     description: `${reports.length ? `${plural(reports.length, 'tome reporté', 'tomes reportés')} cette semaine. ` : ''}Tomes reportés, avancés, nouvellement annoncés ou retirés des plannings des éditeurs, relevés chaque jour.`,
     body: `<h1>Tomes reportés et changements de date</h1>
-${recents.length ? `<p class="lead"><strong>Ces 7 derniers jours</strong> : ${[reports.length ? `${plural(reports.length, 'tome reporté', 'tomes reportés')}` : '', avances.length ? `${plural(avances.length, 'tome avancé', 'tomes avancés')}` : '', nvx.length ? `${plural(nvx.length, 'tome annoncé', 'tomes annoncés')}` : '', retires.length ? `${plural(retires.length, 'tome retiré du planning', 'tomes retirés du planning')}` : ''].filter(Boolean).map(esc).join(', ')}.${reports.length ? ` Reportés : ${reports.slice(0, 5).map((e) => `${esc(nomTome(e))} (au ${esc(frShort(e.to))})`).join(', ')}${reports.length > 5 ? ' et d\'autres' : ''}.` : ''}</p>` : ''}
+${recents.length ? `<p class="lead"><strong>Ces 7 derniers jours</strong> : ${[reports.length ? `${plural(reports.length, 'tome reporté', 'tomes reportés')}` : '', avances.length ? `${plural(avances.length, 'tome avancé', 'tomes avancés')}` : '', nvx.length ? `${plural(nvx.length, 'tome annoncé', 'tomes annoncés')}` : '', retires.length ? `${plural(retires.length, 'tome retiré du planning', 'tomes retirés du planning')}` : ''].filter(Boolean).map(esc).join(', ')}.${reports.length ? (() => { const vus = new Set(); const u = reports.filter((e) => { const k = nomTome(e); if (vus.has(k)) return false; vus.add(k); return true; }); return ` Reportés : ${u.slice(0, 5).map((e) => `${esc(nomTome(e))} (au ${esc(frShort(e.to))})`).join(', ')}${u.length > 5 ? ' et d\'autres' : ''}.`; })() : ''}</p>` : ''}
 <p class="muted verif">Mis à jour le <time datetime="${majIso}">${esc(majFr)}</time>.</p>
 <p class="lead">Chaque nuit, le site compare les plannings de Glénat, Kana, Pika, Ki-oon, Akata, Delcourt, Soleil, Kazé, Kurokawa, Meian, Mangetsu et Panini Manga avec ceux de la veille. Quand un tome est reporté, avancé, annoncé ou disparaît, c'est ici.</p>
 ${events.length ? content : `<p class="empty">Aucun changement détecté pour le moment. ${esc(since)} Cette page se remplit quand un éditeur modifie son planning.</p>`}
