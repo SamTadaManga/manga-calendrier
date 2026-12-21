@@ -10,12 +10,12 @@ Pika publie 20 références manga en janvier 2027, dont 2 nouvelles séries. Les
 
 - **mer. 6 janv.** · [Destiny Unchain Online tome 5](/serie/destiny-unchain-online/)
 - **mer. 6 janv.** · [Four Knights of the Apocalypse tome 23](/serie/four-knights-of-the-apocalypse/)
-- **mer. 6 janv.** · [I'm the Queen in This Life tome 4](/serie/i-m-the-queen-in-this-life/)
 - **mer. 6 janv.** · [Kingdom of Quartz tome 5](/serie/kingdom-of-quartz/)
 - **mer. 6 janv.** · [Omniscient Reader's Viewpoint tome 12](/serie/omniscient-reader-s-viewpoint/)
 - **mer. 6 janv.** · [Triage X tome 31](/serie/triage-x/)
 - **mer. 6 janv.** · [Wistoria - Wand and Sword tome 15](/serie/wistoria-wand-and-sword/)
 - **mer. 13 janv.** · [Duchess in Ruins tome 1](/serie/duchess-in-ruins/) · nouvelle série
+- **mer. 13 janv.** · [I'm the Queen in This Life tome 4](/serie/i-m-the-queen-in-this-life/)
 - **mer. 13 janv.** · [Tomb Raider King tome 10](/serie/tomb-raider-king/)
 - **mer. 13 janv.** · [Une belle-fille à croquer tome 8](/serie/une-belle-fille-a-croquer/)
 - **mer. 13 janv.** · [Une réincarnation presque ordinaire tome 2](/serie/une-reincarnation-presque-ordinaire/)

@@ -529,15 +529,20 @@
    }
   },
   "craque-pour-moi-medaka": {
-   "c": "2026-12-14",
+   "c": "2026-12-21",
    "a": [
     {
      "id": 188892,
-     "t": "Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai 2nd Season",
+     "t": "Medaka Kuroiwa is Impervious to My Charms Season 2",
      "st": "NOT_YET_RELEASED",
      "f": "TV",
      "u": "https://anilist.co/anime/188892",
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/G4PH0WJJG/medaka-kuroiwa-is-impervious-to-my-charms"
+      }
+     ]
     },
     {
      "id": 177552,
@@ -1311,7 +1316,7 @@
    }
   },
   "mission-yozakura-family": {
-   "c": "2026-12-14",
+   "c": "2026-12-21",
    "a": [
     {
      "id": 213657,
@@ -2366,7 +2371,7 @@
    }
   },
   "wistoria-wand-and-sword": {
-   "c": "2026-12-14",
+   "c": "2026-12-21",
    "a": [
     {
      "id": 213656,
@@ -35818,5 +35823,5 @@
    "i": null
   }
  },
- "generatedAt": "2026-12-20T09:24:36.533Z"
+ "generatedAt": "2026-12-21T10:35:25.446Z"
 }
