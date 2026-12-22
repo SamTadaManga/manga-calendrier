@@ -59,7 +59,7 @@
       var li = h('li'); li.setAttribute('role', 'option'); li.id = 'rep-o' + i;
       /* couverture (tome 1 de la série) à gauche du nom ; repli neutre si l'image manque */
       var th = h('span', 'rep-th');
-      if (x.c && /^(https:\/\/|\/cdn-cgi\/)/.test(x.c)) { var ti = h('img'); ti.src = x.c; ti.alt = ''; ti.width = 32; ti.height = 48; ti.loading = 'lazy'; ti.decoding = 'async'; ti.referrerPolicy = 'no-referrer'; ti.onerror = function () { this.remove(); }; th.appendChild(ti); }
+      couverture(th, x, 32, 48, '');
       li.appendChild(th);
       li.appendChild(h('strong', 'rep-nm', x.n));
       li.appendChild(h('span', 'muted', x.x ? (x.x.t ? 'tome ' + x.x.t + ' · ' : '') + frShort(x.x.d) : x.es ? 'estimé ' + estTxt(x.es) : (x.nb ? x.nb + (x.nb > 1 ? ' tomes parus' : ' tome paru') : '')));
@@ -82,15 +82,31 @@
     try { history.replaceState(null, '', '/?s=' + encodeURIComponent(x.k)); } catch (e) { /* sans importance */ }
   }
 
+  // Couverture avec secours : vignette du catalogue, puis couverture de l'éditeur, puis une vignette au nom de la série.
+  var okUrl = function (u) { return u && /^(https:\/\/|\/cdn-cgi\/)/.test(u); };
+  function sansCouv(box, x) {
+    box.classList.add('no-cov');
+    var mots = x.n.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+    box.appendChild(h('span', 'cov-ini', (mots.length > 1 ? mots[0][0] + mots[1][0] : (mots[0] || '?').slice(0, 2)).toUpperCase()));
+    if (box.classList.contains('rep-cover')) box.appendChild(h('span', 'cov-nm', x.n));
+  }
+  function couverture(box, x, w, hgt, alt) {
+    var urls = [x.c, x.c2].filter(okUrl);
+    if (!urls.length) return sansCouv(box, x);
+    var im = h('img'); im.alt = alt; im.width = w; im.height = hgt; im.loading = 'lazy'; im.decoding = 'async'; im.referrerPolicy = 'no-referrer';
+    var i = 0;
+    im.onerror = function () { i++; if (i < urls.length) im.src = urls[i]; else { im.remove(); sansCouv(box, x); } };
+    im.src = urls[0];
+    box.appendChild(im);
+  }
+
   function show(x) {
     card.textContent = '';
     card.hidden = false;
     var wrap = h('div', 'rep-in');
-    if (x.c && /^(https:\/\/|\/cdn-cgi\/)/.test(x.c)) {
-      var im = h('img', 'rep-cover'); im.src = x.c; im.alt = 'Couverture de ' + x.n; im.width = 120; im.height = 180; im.referrerPolicy = 'no-referrer';
-      im.onerror = function () { im.remove(); };
-      wrap.appendChild(im);
-    }
+    var cv = h('span', 'rep-cover');
+    couverture(cv, x, 120, 180, 'Couverture de ' + x.n);
+    wrap.appendChild(cv);
     var t = h('div', 'rep-txt');
     t.appendChild(h('p', 'rep-serie', x.n + (x.e ? ' · ' + x.e : '')));
     var ans = h('p', 'rep-ans');

@@ -506,6 +506,7 @@ const dots = (rows) => [...new Set(rows.map((r) => pubKey(r.editeur)))]
   // à partir de /data/reponses.json ; ?s=<série> l'affiche d'emblée (liens des réseaux), l'adresse canonique reste « / ».
   const body = `
 <section class="rep-hero" aria-labelledby="t-rep">
+<div class="rep-center">
 <h1 id="t-rep" class="logo"><span class="lg-a">Quand sort le</span> <span class="lg-b"><b>prochain tome</b></span> <span class="lg-c">de ta série ?</span></h1>
 <form id="rep-form" class="rep-form" role="search" action="/recherche/" method="get" autocomplete="off">
 <label class="sr" for="rep-q">Nom de la série</label>
@@ -514,6 +515,9 @@ const dots = (rows) => [...new Set(rows.map((r) => pubKey(r.editeur)))]
 <ul id="rep-sug" class="rep-sug" role="listbox" hidden></ul>
 </form>
 <div id="rep-card" class="rep-card panel" aria-live="polite" hidden></div>
+</div>
+</section>
+<section class="rep-after">
 ${HOME_ANSWER}
 <p class="updated muted" id="updated" data-t="${esc(updatedIso)}">Mis à jour le ${esc(frDate(parisKey(new Date(updatedIso))))}</p>
 </section>
@@ -1110,7 +1114,11 @@ ${AFFILIATE_ON && CATALOGUE_BUY ? `<p class="muted affil-note">Certains liens d'
           a: [S.cat && S.cat.n !== S.name ? S.cat.n : '', ...((infoOf(S.name) || {}).au || [])].filter(Boolean).join(' '),
           nb: totalParus(S),
           p: (infoOf(S.name) || {}).p || (adaptations[S.k]?.a || []).length * 1000, // en attendant la popularité AniList : chaque adaptation animée (saison, film) vaut un bonus
-          c: S.cat ? bnfThumb(S.cat, 200) : ((n && /^https:\/\//.test(n.cover || '')) ? n.cover : ''),
+          ...((() => { // couverture : vignette du catalogue, sinon celle de l'éditeur ; c2 = la seconde en secours si la première ne charge pas
+            const ed = ([...S.rows].reverse().find((r) => /^https:\/\//.test(r.cover || '')) || {}).cover || '';
+            const c = S.cat ? bnfThumb(S.cat, 200) : ed;
+            return c ? (ed && ed !== c ? { c, c2: ed } : { c }) : (ed ? { c: ed } : { c: '' });
+          })()),
           x: n ? { t: n.tome || '', d: n.date, s: stCode(n), b: amz && isIsbn13(n.isbn) && hasLink(amz, n.isbn) && n.date <= addDays(today, 30) ? buyUrl(amz, n.isbn) : '' } : null,
           l: lp ? { t: lp.tome || '', d: lp.date } : lastVol(sortis),
           ...(!n && rythme(S.k)?.est ? { es: rythme(S.k).est } : {}),

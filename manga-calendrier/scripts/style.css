@@ -744,7 +744,8 @@ ul.hscroll .tile-body>.t-shops{padding-top:4px}
 .rep-sug li.on .muted,.rep-sug li:hover .muted{color:#111}
 .rep-card{margin:0 0 1.2rem;padding:1.1rem}
 .rep-in{display:flex;gap:1.1rem;align-items:flex-start}
-.rep-cover{width:120px;height:auto;aspect-ratio:2/3;object-fit:cover;border:2px solid var(--ink);border-radius:6px;flex:none}
+.rep-cover{display:block;width:120px;aspect-ratio:2/3;border:2px solid var(--ink);border-radius:6px;flex:none;overflow:hidden;background:var(--paper)}
+.rep-cover img{display:block;width:100%;height:100%;object-fit:cover}
 .rep-txt{min-width:0}
 .rep-serie{margin:0 0 .3rem;font-weight:700}
 .rep-ans{margin:0 0 .4rem;font-size:1.3rem;line-height:1.35}
@@ -797,3 +798,21 @@ ul.hscroll .tile-body>.t-shops{padding-top:4px}
 .ind-chart .bar{fill:var(--brand);stroke:var(--ink);stroke-width:2}
 .ind-chart .val{font:700 13px system-ui,sans-serif;fill:var(--ink)}
 .ind-chart .lab{font:12px system-ui,sans-serif;fill:var(--ink)}
+
+/* Accueil : titre énorme et recherche au centre du premier écran */
+.rep-hero{max-width:none;padding:0;min-height:calc(100svh - 150px);display:flex;align-items:center;justify-content:center}
+.rep-center{width:fit-content;max-width:100%;margin:0 auto}
+.rep-hero .rep-form input{max-width:none;flex:1 1 auto}
+.rep-hero h1.logo{font-size:clamp(2.3rem,10.3vw,7.4rem);margin:0 0 .35em}
+.rep-hero .logo .lg-c{font-size:.5em;letter-spacing:.1em}
+.rep-hero .rep-form{margin:0 0 1rem;gap:.8rem}
+.rep-hero .rep-form input{font-size:clamp(1.15rem,2.6vw,1.9rem);padding:clamp(.85rem,1.8vw,1.35rem) clamp(1rem,2vw,1.6rem);border-radius:16px;box-shadow:6px 6px 0 var(--ink)}
+.rep-hero .rep-form button{font-size:clamp(1.05rem,2.4vw,1.7rem);padding:0 clamp(1.1rem,2.6vw,2.2rem);border-radius:16px;box-shadow:6px 6px 0 var(--ink)}
+.rep-after{max-width:46rem;margin-top:1rem}
+/* Séries sans couverture : vignette au nom de la série */
+.no-cov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;text-align:center;background:var(--brand) radial-gradient(rgba(17,17,17,.18) 1px,transparent 1.5px);background-size:6px 6px;color:#111}
+.rep-th.no-cov{background-color:var(--brand)}
+.cov-ini{font-family:var(--display);font-weight:400;font-size:.95rem;line-height:1;letter-spacing:-.03em}
+.rep-cover .cov-ini{font-size:2.6rem}
+.cov-nm{font-size:.72rem;font-weight:700;line-height:1.15;padding:0 .4em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+@media (max-width:560px){.rep-hero{min-height:calc(100svh - 120px)}.rep-hero .rep-form{flex-direction:column}.rep-hero .rep-form button{padding:.8rem}}
