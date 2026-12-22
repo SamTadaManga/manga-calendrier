@@ -2118,3 +2118,19 @@ test('alertes : liens d\'achat comptés via /api/aller, uniquement vers les bout
   assert.equal(m.type, 'alerte');
   assert.match(m.html, /https:\/\/prochaintome\.fr\/api\/aller\?k=blue-box&amp;u=https%3A%2F%2Fwww\.amazon\.fr/);
 });
+
+test('indice : textes X (≤ 280 caractères) et Instagram, visuel carré', async () => {
+  const { postIndice } = await import(path.join(ROOT, 'scripts/indice.mjs'));
+  const { indiceHtml } = await import(path.join(ROOT, 'scripts/social-visuels.mjs'));
+  const editeurs = ['Glénat', 'Kana', 'Pika', 'Ki-oon', 'Akata', 'Delcourt'].map((e, i) => ({ e, suivis: 10 + i, reportes: i % 3, taux: Math.round(((i % 3) / (10 + i)) * 1000) / 10, retard: 12, avances: 0 }));
+  const ind = { publie: true, edition: '2027-01', mois: { '2027-01': { suivis: 120, reportes: 6, avances: 1, taux: 5, retard: 18, editeurs: [...editeurs].sort((a, b) => b.taux - a.taux), series: [] } } };
+  const p = postIndice(ind, 'https://prochaintome.fr');
+  assert.ok([...p.x].length <= 280, `X : ${[...p.x].length} caractères`);
+  assert.match(p.x, /prochaintome\.fr\/indice-des-reports\//);
+  assert.match(p.instagram, /Le classement des éditeurs/);
+  assert.match(p.instagram, /lien en bio/);
+  const html = indiceHtml(p, 'https://prochaintome.fr');
+  assert.match(html, /INDICE<br>DES REPORTS/);
+  assert.match(html, /janvier 2027/);
+  assert.match(html, /prochaintome\.fr\/indice/);
+});

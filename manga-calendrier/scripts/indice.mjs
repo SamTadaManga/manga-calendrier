@@ -38,7 +38,18 @@ export function postIndice(ind, site) {
   const lien = `${String(site).replace(/^https?:\/\//, '').replace(/\/+$/, '')}/indice-des-reports/`;
   const text = [`Indice des reports manga, ${nom}`, `${pct(x.taux)} des ${x.suivis} tomes prévus ont été repoussés${x.reportes ? ` (retard moyen : ${x.retard} jours)` : ''}.`,
     pire ? `Le plus touché : ${pire.e} (${pct(pire.taux)}).` : '', `Tous les chiffres par éditeur : ${lien}`].filter(Boolean).join('\n');
-  return { key: `indice-${m}`, text, link: { text: lien, url: `https://${lien}` } };
+  // Textes à publier à la main (e-mail du matin) : X (280 caractères, lien compris) et Instagram (légende, lien en bio)
+  const classe = x.editeurs.filter((e) => e.suivis >= 3).sort((a, b) => b.taux - a.taux || b.suivis - a.suivis);
+  const fiables = [...classe].filter((e) => e.suivis >= 5).sort((a, b) => a.taux - b.taux || b.suivis - a.suivis)[0];
+  const xTxt = [`📅 Indice des reports manga, ${nom}`, `${pct(x.taux)} des ${x.suivis} tomes prévus en France ont été repoussés${x.reportes ? `, ${x.retard} jours de retard en moyenne` : ''}.`,
+    pire ? `Le plus touché : ${pire.e} (${pct(pire.taux)}).` : '', fiables && fiables !== pire ? `Le plus ponctuel : ${fiables.e} (${pct(fiables.taux)}).` : '', `👉 ${lien}`].filter(Boolean).join('\n');
+  const insta = [`📅 INDICE DES REPORTS MANGA · ${nom.toUpperCase()}`, '',
+    `${pct(x.taux)} des ${x.suivis} tomes de manga prévus en France ce mois-là ont été repoussés${x.reportes ? ` (${x.reportes} tome${x.reportes > 1 ? 's' : ''}, ${x.retard} jours de retard en moyenne)` : ''}${x.avances ? `, et ${x.avances} avancé${x.avances > 1 ? 's' : ''}` : ''}.`, '',
+    ...(classe.length ? ['Le classement des éditeurs (part des tomes repoussés) :', ...classe.slice(0, 8).map((e, i) => `${i + 1}. ${e.e} : ${pct(e.taux)} (${e.reportes}/${e.suivis})`), ''] : []),
+    'Chaque nuit, Prochain Tome relève les plannings officiels des éditeurs et note chaque changement de date.',
+    'Tous les chiffres et la méthode : lien en bio (prochaintome.fr/indice-des-reports).', '',
+    '#manga #mangafr #mangatheque #sortiesmanga #glenat #kana #pika #kioon #delcourt #prochaintome'].join('\n');
+  return { key: `indice-${m}`, text, link: { text: lien, url: `https://${lien}` }, x: xTxt, instagram: insta, nom, classe, mois: x };
 }
 
 /** Tomes déjà parus (base ISBN, dates au jour près depuis 2026) : le calendrier ne garde que les sorties à venir. */

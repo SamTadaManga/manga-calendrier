@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { paths, loadAllManga, readAnime, loadConfig, parisKey, now, weekdayOfKey } from './lib.mjs';
 import { compose } from './social-contenu.mjs';
-import { jobs, render } from './social-visuels.mjs';
+import { jobs, render, indiceHtml } from './social-visuels.mjs';
 import { postBluesky, postX, postInstagram, postThreads, postPinterest, blueskyReady, xReady, instagramReady, threadsReady, pinterestReady } from './social-publier.mjs';
 import { r2Client } from './r2.mjs';
 import { loadBnf } from './catalogue-bnf.mjs';
@@ -82,9 +82,34 @@ for (const kind of kinds.filter((k) => k !== 'indice')) {
     } catch (e) { failures++; console.error(`  ${p} : ÉCHEC — ${e.message}`); }
   }
 }
+// Indice des reports (refonte, étape 5) : le 5 du mois, un visuel carré, une publication Bluesky (jamais deux fois la même édition),
+// et les textes X / Instagram ajoutés à l'e-mail du matin.
+let indicePack = null;
+if (kinds.includes('indice') || (requested === 'auto' && today.slice(8, 10) === '05')) {
+  const ind = calculerIndice(nettoyerEvenements(readChanges(path.join(P.dataDir, 'changes.json')).events), [...chargerHistorique(P.dataDir, readFileSync, path.join), ...manga], today, keyOf);
+  const post = postIndice(ind, site);
+  if (!post) console.log('[indice] pas encore publié (3 mois complets d\'historique requis).');
+  else {
+    const dir = path.join(OUT, post.key);
+    mkdirSync(dir, { recursive: true });
+    let carre = null;
+    try { [carre] = await render([{ name: 'carre', W: 1080, H: 1080, html: indiceHtml(post, site) }], dir); console.log(`[indice] visuel : ${carre.file}`); }
+    catch (e) { console.error(`[indice] visuel : ÉCHEC — ${e.message}`); }
+    writeFileSync(path.join(dir, 'textes.md'), `# ${post.key}\n\n## Bluesky\n\n${post.text}\n\n## X (image carre.jpg)\n\n${post.x}\n\n## Instagram (image carre.jpg)\n\n${post.instagram}\n`);
+    indicePack = { post, carre };
+    const alt = `Indice des reports manga, ${post.nom} : ${String(post.mois.taux).replace('.', ',')} % des tomes prévus ont été repoussés, classement des éditeurs.`;
+    if (posted[post.key]?.bluesky && !FORCE) console.log(`[indice] ${post.key} : déjà publié sur Bluesky.`);
+    else if (!READY.bluesky || !want.includes('bluesky')) console.log('[indice] Bluesky non configuré ou non demandé.');
+    else if (DRY) console.log(`[indice] essai à blanc :\n${post.text}\n\n--- X ---\n${post.x}\n\n--- Instagram ---\n${post.instagram}`);
+    else {
+      try { const res = await postBluesky({ text: post.text, link: post.link, images: carre ? [{ buf: readFileSync(carre.file), alt, w: 1080, h: 1080 }] : [] }, env); posted[post.key] = { ...(posted[post.key] || {}), bluesky: { at: new Date().toISOString(), id: res?.id || '' } }; console.log(`[indice] ${post.key} : publié sur Bluesky.`); }
+      catch (e) { failures++; console.error(`[indice] Bluesky : ÉCHEC — ${e.message}`); }
+    }
+  }
+}
 // E-mail du matin : images et textes à publier à la main. Par défaut X, Bluesky et Instagram (Threads et Pinterest reprennent les posts Instagram ; pas de TikTok).
 // Variables : SMTP_USER (adresse Gmail), SMTP_PASS (mot de passe d'application), MAIL_TO (défaut : SMTP_USER), MAIL_PLATFORMS (défaut : x,bluesky,instagram ; autres valeurs possibles : threads, pinterest, tiktok)
-if (!DRY && env.SMTP_USER && env.SMTP_PASS && packs.length) {
+if (!DRY && env.SMTP_USER && env.SMTP_PASS && (packs.length || indicePack)) {
   const wanted = (env.MAIL_PLATFORMS || 'x,bluesky,instagram').split(',').map((x) => x.trim()).filter(Boolean);
   if (posted[`mail-${today}`] && !FORCE) console.log('  e-mail : déjà envoyé.');
   else {
@@ -100,23 +125,19 @@ if (!DRY && env.SMTP_USER && env.SMTP_PASS && packs.length) {
       if (wanted.includes('threads')) { sections.push(`--- Threads (image conseillée : ${data.key}-instagram-1.jpg)\n\n${t.threads}`); add('instagram-1'); }
       if (wanted.includes('instagram')) { files.filter((f) => f.name.startsWith('instagram-')).forEach((f) => add(f.name)); sections.push(`--- Instagram (carrousel : ${data.key}-instagram-*.jpg)\n\n${t.instagram}`); }
     }
+    if (indicePack) {
+      const { post, carre } = indicePack, img = `${post.key}-carre.jpg`;
+      if (carre) att.set(img, carre.file);
+      sections.push(`=============== ${post.key} ===============`);
+      sections.push(`--- Bluesky : publié automatiquement${carre ? ` (image ${img})` : ''}.`);
+      if (wanted.includes('x')) sections.push(`--- X (image : ${img})\n\n${post.x}`);
+      if (wanted.includes('instagram')) sections.push(`--- Instagram (image carrée : ${img} ; mets le lien prochaintome.fr/indice-des-reports en bio ou en story)\n\n${post.instagram}`);
+      if (wanted.includes('threads')) sections.push(`--- Threads (image : ${img})\n\n${post.x}`);
+    }
     try {
-      await sendMail({ user: env.SMTP_USER, pass: env.SMTP_PASS, to: env.MAIL_TO || env.SMTP_USER, from: `Prochain Tome <${env.SMTP_USER}>`, subject: `À publier aujourd'hui : ${packs.map((k) => k.data.title.join(' ').toLowerCase()).join(' + ')} (${today})`, text: sections.join('\n\n'), attachments: [...att].map(([filename, f]) => ({ filename, type: 'image/jpeg', content: readFileSync(f) })) });
+      await sendMail({ user: env.SMTP_USER, pass: env.SMTP_PASS, to: env.MAIL_TO || env.SMTP_USER, from: `Prochain Tome <${env.SMTP_USER}>`, subject: `À publier aujourd'hui : ${[...packs.map((k) => k.data.title.join(' ').toLowerCase()), ...(indicePack ? [`indice des reports ${indicePack.post.nom}`] : [])].join(' + ')} (${today})`, text: sections.join('\n\n'), attachments: [...att].map(([filename, f]) => ({ filename, type: 'image/jpeg', content: readFileSync(f) })) });
       posted[`mail-${today}`] = { at: new Date().toISOString() }; console.log(`  e-mail : envoyé (${att.size} images).`);
     } catch (e) { failures++; console.error(`  e-mail : ÉCHEC — ${e.message}`); }
-  }
-}
-// Indice des reports (refonte, étape 5) : le 5 du mois, une publication Bluesky par édition (jamais deux fois la même)
-if (kinds.includes('indice') || (requested === 'auto' && today.slice(8, 10) === '05')) {
-  const ind = calculerIndice(nettoyerEvenements(readChanges(path.join(P.dataDir, 'changes.json')).events), [...chargerHistorique(P.dataDir, readFileSync, path.join), ...manga], today, keyOf);
-  const post = postIndice(ind, site);
-  if (!post) console.log('[indice] pas encore publié (3 mois complets d\'historique requis).');
-  else if (posted[post.key]?.bluesky && !FORCE) console.log(`[indice] ${post.key} : déjà publié sur Bluesky.`);
-  else if (!READY.bluesky || !want.includes('bluesky')) console.log('[indice] Bluesky non configuré ou non demandé.');
-  else if (DRY) console.log(`[indice] essai à blanc :\n${post.text}`);
-  else {
-    try { const res = await postBluesky({ text: post.text, link: post.link, images: [] }, env); posted[post.key] = { bluesky: { at: new Date().toISOString(), id: res?.id || '' } }; console.log(`[indice] ${post.key} : publié sur Bluesky.`); }
-    catch (e) { failures++; console.error(`[indice] Bluesky : ÉCHEC — ${e.message}`); }
   }
 }
 const cutoff = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);

@@ -102,6 +102,26 @@ ${gridBlock(list, W, H, 480, 2)}`;
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${css(W, H, T)}</style></head><body><div class="rays"></div><div class="dots"></div>${body}${hasBanner ? bannerHtml(site) : `<div class="banner" style="height:${p(70)}"><span class="u" style="font-size:${p(34)}">${esc(site.replace(/^https?:\/\//, ''))}</span><span class="t" style="font-size:${p(22)}">Toutes les sorties manga</span></div>`}</body></html>`;
 }
 
+/** Visuel carré de l'indice des reports (Instagram, X, Bluesky) : le chiffre du mois et le classement des éditeurs. post = postIndice(). */
+export function indiceHtml(post, site, W = 1080, H = 1080) {
+  const T = THEMES.jaune, u = W / 1080, p = (n) => `${(n * u).toFixed(1)}px`;
+  const pct = (v) => `${String(v).replace('.', ',')}\u202f%`;
+  const x = post.mois, rang = post.classe.slice(0, 5), max = Math.max(1, ...rang.map((e) => e.taux));
+  const barres = rang.map((e) => `<div style="display:grid;grid-template-columns:${p(230)} 1fr ${p(120)};align-items:center;gap:${p(16)};margin:${p(10)} 0">
+<span style="font-weight:900;font-size:${p(30)};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(e.e)}</span>
+<span style="height:${p(34)};background:${T.card};border:${p(4)} solid #111;box-shadow:${p(4)} ${p(4)} 0 #111;position:relative"><i style="position:absolute;left:0;top:0;bottom:0;width:${Math.max(2, Math.round((e.taux / max) * 100))}%;background:${e === rang[0] && e.taux > 0 ? '#e4361b' : '#111'}"></i></span>
+<span style="font-family:Dela;font-size:${p(30)};text-align:right">${esc(pct(e.taux))}</span></div>`).join('');
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${css(W, H, T)}</style></head><body><div class="rays"></div><div class="dots"></div>
+<div style="position:absolute;left:${p(54)};top:${p(46)}">${brandHtml(T)}</div>
+<div class="title" style="position:absolute;left:${p(54)};top:${p(128)};font-size:${p(88)}">INDICE<br>DES REPORTS</div>
+<span class="sticker" style="position:absolute;right:${p(58)};top:${p(40)};font-size:${p(36)}">${esc(post.nom)}</span>
+<div style="position:absolute;left:${p(54)};right:${p(54)};top:${p(352)};display:flex;align-items:center;gap:${p(30)};background:${T.card};border:${p(5)} solid #111;box-shadow:${p(9)} ${p(9)} 0 #111;padding:${p(18)} ${p(30)}">
+<span style="font-family:Dela;font-size:${p(128)};line-height:1;white-space:nowrap">${esc(pct(x.taux))}</span>
+<span style="font-size:${p(32)};font-weight:900;line-height:1.2">des ${x.suivis} tomes prévus<br>ont été repoussés<br><span style="font-weight:700;font-size:${p(25)};color:#3a3300">${x.reportes ? `retard moyen : ${x.retard} jours` : 'aucun retard ce mois-ci'}${x.avances ? ` · ${x.avances} avancé${x.avances > 1 ? 's' : ''}` : ''}</span></span></div>
+<div style="position:absolute;left:${p(54)};right:${p(54)};top:${p(590)}"><div style="font-family:Dela;font-size:${p(30)};margin-bottom:${p(8)}">PART DES TOMES REPOUSSÉS PAR ÉDITEUR</div>${barres || `<p style="font-size:${p(30)}">Pas assez de tomes par éditeur ce mois-ci.</p>`}</div>
+<div class="banner"><span class="u" style="font-size:${p(40)}">${esc(String(site).replace(/^https?:\/\//, '').replace(/\/+$/, ''))}/indice</span><span class="t">La fiabilité des dates<br>des éditeurs manga</span></div></body></html>`;
+}
+
 /** Jeux d'images d'une publication. `swipe` : un carrousel (accroche, grilles, appel à l'action) pour Instagram et TikTok. */
 export function jobs(data) {
   const out = [];
@@ -135,7 +155,7 @@ export async function render(list, dir) {
     for (const j of list) {
       const page = await browser.newPage({ viewport: { width: j.W, height: j.H }, deviceScaleFactor: 1 });
       const tmp = path.join(tmpdir(), `social-${process.pid}-${j.name}.html`);
-      writeFileSync(tmp, slideHtml(j.layout, j.W, j.H, j.data, j.opt));
+      writeFileSync(tmp, j.html || slideHtml(j.layout, j.W, j.H, j.data, j.opt));
       await page.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; setTimeout(r, 12000); })))));
