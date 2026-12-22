@@ -1,13 +1,13 @@
 // Alertes e-mail du matin (refonte, étape 3). Lancé par le déclencheur horaire « 30 6 * * * » (7 h 30 à Paris l'hiver).
 // Lit /data/alertes.json (préparé par la construction du site de la nuit) et /data/manga.json (récap du lundi),
-// puis envoie au plus UN e-mail par personne et par jour, qui regroupe tout ce qui concerne ses séries suivies.
-// Chaque alerte n'est envoyée qu'une fois (table alerts_log) ; plafond quotidien sous la limite gratuite de Brevo.
+// puis envoie (par Resend) au plus UN e-mail par personne et par jour, qui regroupe tout ce qui concerne ses séries suivies.
+// Chaque alerte n'est envoyée qu'une fois (table alerts_log) ; plafond quotidien sous la limite gratuite de Resend.
 
 import { envoyer, gabarit } from './courriel.js';
 import { schema, PREFS_DEFAUT } from './compte.js';
 
 export const CRON_ALERTES = '30 6 * * *'; // alertes e-mail du matin (7 h 30 à Paris l'hiver, 8 h 30 l'été) ; même valeur que dans wrangler.jsonc
-export const PLAFOND_JOUR = 290; // Brevo gratuit : 300 e-mails par jour, on garde une marge pour les liens de connexion
+export const PLAFOND_JOUR = 90; // Resend gratuit : 100 e-mails par jour, on garde une marge pour les liens de connexion
 const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const court = (d) => { const p = String(d || '').split('-'); return p.length === 3 ? `${+p[2]} ${MOIS[+p[1] - 1]}` : ''; };
 export const jourParis = (date = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(date);

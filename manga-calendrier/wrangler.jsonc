@@ -15,7 +15,7 @@
   "migrations": [{ "tag": "audience-v1", "new_sqlite_classes": ["Audience"] }],
   // Déclencheurs horaires (UTC) : reconstruction du site après minuit à Paris, publication du matin. Voir worker/planification.js.
   // Comptes et alertes (refonte, étape 3) : base D1 créée automatiquement au premier déploiement (liaison DB).
-  // Secrets à ajouter dans Cloudflare (Workers > manga-calendrier > Paramètres > Variables) : BREVO_API_KEY ; facultatif EMAIL_FROM.
+  // Secrets à ajouter dans Cloudflare (Workers > manga-calendrier > Paramètres > Variables) : RESEND_API_KEY ; facultatif EMAIL_FROM.
   "d1_databases": [{ "binding": "DB", "database_name": "prochaintome-comptes" }],
   "triggers": { "crons": ["5 22,23 * * *", "12 6 * * *", "30 6 * * *"] },
   // Copie de travail privée de la refonte (wrangler deploy --env preview) : Worker séparé « manga-calendrier-preview »,
