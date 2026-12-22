@@ -157,7 +157,7 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   assert.ok(!existsSync(dist('anime/saison/index.html')), 'plus de page saison');
   assert.ok(sp.includes('class="facts"') && sp.includes('Auteur Test') && sp.includes('Science-fiction') && !sp.includes('Pas Un Auteur'), 'fiche série : auteur et genres AniList');
   assert.ok(!sp.includes('Prochain épisode') && !sp.includes('Adapté en anime'), 'plus d\'encadré anime sur la page série');
-  assert.ok(read(dirs.OUT_DIR, 'index.html').includes('id="pour-toi"'), 'section Pour toi');
+  assert.ok(!read(dirs.OUT_DIR, 'index.html').includes('id="pour-toi"'), 'accueil : plus de section Pour toi');
   assert.ok(!existsSync(dist('anime/index.html')) && !existsSync(dist('anime/1-test-series-one/index.html')), 'refonte : aucune page anime');
   assert.ok(dist('theme.js') && existsSync(dist('theme.js')) && existsSync(dist('agenda/kana.ics')), 'thème et agendas par éditeur');
   const sp0 = read(dist('serie/serie-fictive-alpha/index.html'));
@@ -329,7 +329,7 @@ test('changements : chaîne complète (collecte, articles du jour, pages)', () =
   assert.ok(page.includes('Reporté') && page.includes('Übel Blatt II') && page.includes('Annoncé') && page.includes('Nouvelle Série'));
   const mangaPage = readFileSync(path.join(dirs.OUT_DIR, 'manga/index.html'), 'utf8');
   assert.ok(/Reporté \(avant : /.test(mangaPage), 'badge de report sur la page manga');
-  assert.ok(readFileSync(path.join(dirs.OUT_DIR, 'index.html'), 'utf8').includes('Tomes décalés cette semaine'), 'refonte : les 5 derniers reports sous la recherche');
+  assert.ok(!readFileSync(path.join(dirs.OUT_DIR, 'index.html'), 'utf8').includes('Tomes décalés cette semaine'), 'accueil : plus de bloc des tomes décalés');
 });
 
 /* ------------------------------------------------------------ couvertures */
@@ -896,13 +896,15 @@ test('accueil : tuiles de jours cliquables vers /semaine/, blocs du jour en carr
   const env = { ...process.env, DATA_DIR: data, OUT_DIR: out, CONFIG_FILE: cfg, ARTICLES_DIR: path.join(tmp, 'n'), AUTO_DIR: path.join(tmp, 'n2'), NOW: '2026-10-12T07:00:00Z' };
   execFileSync('node', [path.join(ROOT, 'scripts/build.mjs')], { env, stdio: 'pipe' });
   const h = readFileSync(path.join(out, 'index.html'), 'utf8');
-  assert.match(h, /class="d-link" href="\/semaine\/#j-2026-10-12"/);
+  assert.doesNotMatch(h, /class="strip"/, 'accueil : plus de sorties de la semaine');
   // Refonte, étape 2 : la recherche-réponse remplace les carrousels du jour
   assert.match(h, /id="rep-form"/);
   assert.match(h, /\/reponse\.js/);
   const rep = JSON.parse(readFileSync(path.join(out, 'data/reponses.json'), 'utf8'));
   const alpha = rep.r.find((x) => x.k === 'serie-fictive-alpha');
   assert.ok(alpha && alpha.x && alpha.x.d >= '2026-10-12' && ['c', 'a', 'e'].includes(alpha.x.s), 'réponse : prochain tome daté avec son statut');
+  assert.ok(rep.sh && /\{i\}/.test(rep.sh.a) && /tag=prochaintome-21/.test(rep.sh.a), 'modèle d\'adresse Amazon avec le tag');
+  assert.ok(rep.r.some((x) => x.ba || x.bi), 'des séries ont un bouton Amazon');
   assert.ok(!readFileSync(path.join(out, 'manga/index.html'), 'utf8').includes('/reponse.js'), 'script chargé sur l\'accueil seulement');
 });
 
@@ -921,7 +923,7 @@ test('accueil et navigation : menu demandé, ordre des blocs, raccourcis et sél
   assert.deepEqual(labels, ['Accueil', 'Sorties manga', 'Reports', 'Séries', 'Ma collection', 'Mon compte']);
   const pos = (t) => h.indexOf(t);
   assert.match(h, /role="search"/);
-  assert.ok(pos('id="rep-form"') < pos('id="pour-toi"') && pos('id="pour-toi"') < pos('id="t-days"') && pos('Anime du jour') === -1 && pos('Derniers articles') === -1, 'refonte : la recherche en tête, puis tes séries, puis les sorties de la semaine');
+  assert.ok(pos('id="rep-form"') > -1 && pos('id="pour-toi"') === -1 && pos('id="t-days"') === -1 && pos('rep-form') < pos('id="faq"') && pos('Anime du jour') === -1 && pos('Derniers articles') === -1, 'refonte : la recherche en tête, puis tes séries, puis les sorties de la semaine');
   assert.doesNotMatch(h, /class="quick"/);
   // une fiche série met « Séries » en évidence
   assert.match(readFileSync(path.join(out, 'serie/serie-fictive-alpha/index.html'), 'utf8'), /href="\/series\/" aria-current="page"/);

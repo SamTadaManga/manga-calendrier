@@ -133,18 +133,23 @@
       if (x.l && (x.l.t || x.l.y || x.l.d)) t.appendChild(h('p', 'muted', 'Dernier tome paru en France : ' + (x.l.t ? (/^\d/.test(x.l.t) ? 'tome ' + x.l.t : x.l.t) : '') + (x.l.d ? ' (' + frShort(x.l.d) + ')' : x.l.y ? ' (' + x.l.y + ')' : '') + (x.nb ? ' · ' + x.nb + (x.nb > 1 ? ' tomes parus' : ' tome paru') : '') + '.'));
     }
     var act = h('div', 'rep-act');
-    if (x.x && x.x.b) {
-      var a = h('a', 'stream shop stream-lg s-amazon', (x.x.d > today ? 'Précommander' : 'Acheter') + ' sur Amazon');
-      a.href = x.x.b; a.rel = 'sponsored noopener'; a.target = '_blank';
-      a.setAttribute('data-sh', 'amazon'); a.setAttribute('data-k', x.k);
-      act.appendChild(a);
-    }
     var f = h('button', 'follow', 'Suivre'); f.type = 'button'; f.setAttribute('data-s', x.k); f.setAttribute('data-n', x.n);
     act.appendChild(f);
+    // boutons d'affiliation, à gauche de « Voir la fiche complète »
+    var sh = data.sh || {}, aff = false;
+    function bouton(id, nom, modele, cle, pre) {
+      if (!modele || !cle) return;
+      var a = h('a', 'stream shop rep-shop s-' + id, (pre ? 'Précommander' : 'Acheter') + ' sur ' + nom);
+      a.href = modele.replace('{i}', cle); a.rel = 'sponsored noopener'; a.target = '_blank';
+      a.setAttribute('data-sh', id); a.setAttribute('data-k', x.k);
+      act.appendChild(a); aff = true;
+    }
+    if (x.ba) bouton('amazon', 'Amazon', sh.a, x.ba, x.bp); else bouton('amazon', 'Amazon', sh.as, x.bi, x.bp);
+    bouton('ludum', 'Ludum', sh.l, x.bl, x.lp);
     var fiche = h('a', 'rep-fiche', 'Voir la fiche complète'); fiche.href = '/serie/' + x.k + '/';
     act.appendChild(fiche);
     t.appendChild(act);
-    if (x.x && x.x.b) t.appendChild(h('p', 'muted rep-affil', 'Lien d\'affiliation : il ne change pas le prix, mais peut rapporter une petite commission au site.'));
+    if (aff) t.appendChild(h('p', 'muted rep-affil', 'Lien d\'affiliation : il ne change pas le prix, mais peut rapporter une petite commission au site.'));
     wrap.appendChild(t);
     card.appendChild(wrap);
     if (window.mcPaint) window.mcPaint();

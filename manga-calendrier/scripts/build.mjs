@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { readChanges, keyOf } from './changes.mjs';
 import { calculerIndice, indiceCsv, nettoyerEvenements, chargerHistorique } from './indice.mjs';
-import { isIsbn13, shopsFrom, buyUrl, directFrom, hasLink } from './shops.mjs';
+import { isIsbn13, isbn10Of, shopsFrom, buyUrl, directFrom, hasLink } from './shops.mjs';
 import { empreinte } from './resumes-ia-lib.mjs';
 import {
   paths, now, parisKey, parisHM, addDays, frDate, frLongDate, frDayMonth, frShort, frMonth, ucfirst,
@@ -521,14 +521,7 @@ const dots = (rows) => [...new Set(rows.map((r) => pubKey(r.editeur)))]
 ${HOME_ANSWER}
 <p class="updated muted" id="updated" data-t="${esc(updatedIso)}">Mis à jour le ${esc(frDate(parisKey(new Date(updatedIso))))}</p>
 </section>
-<section class="pour-toi" id="pour-toi" aria-labelledby="t-pt" hidden><h2 id="t-pt">Tes séries cette semaine</h2><div id="pt-body"></div></section>
 <div class="since panel" id="since" hidden></div>
-${strip ? `<section aria-labelledby="t-days">
-<h2 id="t-days">Les sorties de la semaine</h2>
-<ul class="strip">${strip}</ul>
-<p class="more"><a href="/semaine/">Voir la semaine en détail</a></p>
-</section>` : ''}
-${DECALES_HOME}
 ${FAQ_HTML}`;
   page('/', { title: config.siteName, description: config.homeDescription || "Prochaine sortie manga en France : la date du prochain tome de chaque série, confirmée ou estimée, et les sorties de la semaine.", body,
     extraHead: siteUrlOk ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: config.siteName, alternateName: ['ProchainTome', 'prochaintome.fr'], url: `${base}/`, inLanguage: 'fr', publisher: { '@type': 'Organization', name: config.siteName, url: `${base}/`, sameAs: SAME_AS, logo: { '@type': 'ImageObject', url: `${base}/icon-512.png?v=2`, width: 512, height: 512 } }, potentialAction: { '@type': 'SearchAction', target: `${base}/recherche/?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }).replace(/</g, '\\u003c')}</script><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c')}</script>` : '' });
@@ -1104,6 +1097,27 @@ ${AFFILIATE_ON && CATALOGUE_BUY ? `<p class="muted affil-note">Certains liens d'
       const stCode = (r) => (r.statut === 'confirme' ? 'c' : r.statut === 'annonce' ? 'a' : 'e');
       const lastVol = (vols) => { if (!vols.length) return null; const v = [...vols].sort((a, b) => (numTome(a) - numTome(b)) || ((a[2] || 0) - (b[2] || 0))).pop(); return { t: String(v[0] || ''), y: v[2] || Math.max(0, ...vols.map((x) => x[2] || 0)) || null }; };
       const rep = [];
+      // Boutons d'achat de la carte réponse : Amazon (ISBN-10 du tome visé) et Ludum (fiche du flux), au plus proche du prochain tome.
+      // Candidats triés : prochain tome s'il sort dans les 60 jours, puis les tomes parus du plus récent au plus ancien, puis le prochain tome même lointain.
+      const lud = SHOPLIST.find((x) => x.id === 'ludum');
+      const tomeNum = (t) => Number(String(t || '').replace(/[^\d.]/g, '')) || 0;
+      const achat = (rows, vols) => {
+        const up = rows.filter((r) => r.date >= today && isIsbn13(r.isbn)).sort((a, b) => a.date.localeCompare(b.date));
+        const past = [
+          ...rows.filter((r) => r.date < today && isIsbn13(r.isbn)).sort((a, b) => b.date.localeCompare(a.date)).map((r) => ({ i: r.isbn, p: 0 })),
+          ...[...vols].filter((v) => isIsbn13(v[1])).sort((a, b) => (tomeNum(b[0]) - tomeNum(a[0])) || ((b[2] || 0) - (a[2] || 0))).map((v) => ({ i: v[1], p: 0 })),
+        ];
+        const proche = up.filter((r) => r.date <= addDays(today, 60)).map((r) => ({ i: r.isbn, p: 1 }));
+        const loin = up.filter((r) => r.date > addDays(today, 60)).map((r) => ({ i: r.isbn, p: 1 }));
+        const cands = [...proche, ...past, ...loin];
+        const o = {};
+        // ISBN-10 → fiche Amazon ; ISBN en 979 (pas d'ISBN-10) → recherche Amazon par ISBN
+        const a = amz && (cands.find((c) => isbn10Of(c.i)) || cands[0]);
+        if (a) { if (isbn10Of(a.i)) o.ba = isbn10Of(a.i); else o.bi = a.i; if (a.p) o.bp = 1; }
+        const l = lud && cands.find((c) => hasLink(lud, c.i));
+        if (l) { o.bl = lud.direct.liens[l.i]; if (l.p) o.lp = 1; }
+        return o;
+      };
       for (const S of seriesList) {
         const n = S.next;
         const past = S.rows.filter((r) => r.date < today);
@@ -1122,13 +1136,16 @@ ${AFFILIATE_ON && CATALOGUE_BUY ? `<p class="muted affil-note">Certains liens d'
           x: n ? { t: n.tome || '', d: n.date, s: stCode(n), b: amz && isIsbn13(n.isbn) && hasLink(amz, n.isbn) && n.date <= addDays(today, 30) ? buyUrl(amz, n.isbn) : '' } : null,
           l: lp ? { t: lp.tome || '', d: lp.date } : lastVol(sortis),
           ...(!n && rythme(S.k)?.est ? { es: rythme(S.k).est } : {}),
+          ...achat(S.rows, sortis),
         });
       }
       for (const c of catOnly) {
         const { sortis } = enAttente(c.v);
-        rep.push({ n: c.n, k: c.k, e: c.e || '', a: '', nb: nbTomes(sortis), p: (infoOf(c.n) || {}).p || (adaptations[c.k]?.a || []).length * 1000, c: bnfThumb(c, 200), x: null, l: lastVol(sortis), ...(rythme(c.k)?.est ? { es: rythme(c.k).est } : {}) });
+        rep.push({ n: c.n, k: c.k, e: c.e || '', a: '', nb: nbTomes(sortis), p: (infoOf(c.n) || {}).p || (adaptations[c.k]?.a || []).length * 1000, c: bnfThumb(c, 200), x: null, l: lastVol(sortis), ...(rythme(c.k)?.est ? { es: rythme(c.k).est } : {}), ...achat([], sortis) });
       }
-      write('data/reponses.json', JSON.stringify({ today, r: rep }));
+      // Modèles d'adresse des boutiques : la carte y remplace {i} par l'ISBN-10 (Amazon) ou le nom de la fiche (Ludum).
+      const shopT = { ...(amz ? { a: buyUrl(amz, '9782723492430').replace(isbn10Of('9782723492430'), '{i}'), as: buyUrl(amz, '9791032700006').replace('9791032700006', '{i}') } : {}), ...(lud ? { l: `${lud.direct.base}{i}${lud.aff ? `?aff=${lud.aff}` : ''}` } : {}) };
+      write('data/reponses.json', JSON.stringify({ today, sh: shopT, r: rep }));
     }
 
     // pages par lettre (240 séries par page)
