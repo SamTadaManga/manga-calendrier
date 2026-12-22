@@ -842,7 +842,9 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
   const CTRL_OK = Object.keys(CTRL_VUS).length > 0;
   const couvertureRepli = (c) => {
     if (!ISBN_BASE || !CTRL_OK || CTRL_VUS[`series/${c.k}`] || !(`series/${c.k}` in CTRL_VUS)) return '';
-    const tomes = (c.v || []).filter((v) => ISBN_R2.has(v[1]) || CTRL_VUS[`isbn/${v[1]}`]).sort((a, b) => (Number(a[0]) || 1e6) - (Number(b[0]) || 1e6));
+    // tome au plus grand numéro : le catalogue mélange parfois plusieurs éditions sous un même nom (un « tome 1 » de film, de guide…),
+    // le dernier tome numéroté appartient presque toujours à la série principale
+    const tomes = (c.v || []).filter((v) => ISBN_R2.has(v[1]) || CTRL_VUS[`isbn/${v[1]}`]).sort((a, b) => (Number(b[0]) || -1) - (Number(a[0]) || -1) || ((b[2] || 0) - (a[2] || 0)));
     // image de série absente et aucun tome en R2 : pas d'adresse (sinon l'image renvoie une erreur 404)
     return tomes.length ? `${ISBN_BASE}${tomes[0][1]}.webp` : 'aucune';
   };
