@@ -2107,3 +2107,14 @@ test('fiabilité des estimations : recalcul sur l\'historique, seulement le tome
   assert.equal(fiabilite(new Map([['reg', reg]]), '2026-04-20', 24).mois['2026-04'], undefined, 'le mois en cours ne compte pas');
   assert.equal(estimer([[1, '2025-01-10'], [2, '2025-04-10']], '2025-05-01'), null, 'moins de 3 tomes : pas d\'estimation');
 });
+
+test('alertes : liens d\'achat comptés via /api/aller, uniquement vers les boutiques connues', async () => {
+  const { boutiqueDe, composer } = await import(path.join(ROOT, 'worker/alertes.js'));
+  assert.equal(boutiqueDe('https://www.amazon.fr/dp/2344071121?tag=x'), 'amazon');
+  assert.equal(boutiqueDe('https://www.ludum.fr/mangas/x?aff=168'), 'ludum');
+  assert.equal(boutiqueDe('https://evil.example/www.amazon.fr'), '', 'autre domaine refusé');
+  assert.equal(boutiqueDe('http://www.amazon.fr/dp/1'), '', 'http refusé');
+  const m = composer({ email: 'a@b.fr', unsub: 'u', hebdo: [], items: [{ type: 'precommande', k: 'blue-box', n: 'Blue Box', t: '20', d: '2027-01-20', u: 'https://www.amazon.fr/dp/2344071121?tag=x' }] }, 'https://prochaintome.fr');
+  assert.equal(m.type, 'alerte');
+  assert.match(m.html, /https:\/\/prochaintome\.fr\/api\/aller\?k=blue-box&amp;u=https%3A%2F%2Fwww\.amazon\.fr/);
+});

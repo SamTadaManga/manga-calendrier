@@ -5,9 +5,15 @@
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export async function envoyer(env, { to, subject, html, text, headers }, fetchFn = fetch) {
+/** Compteur d'e-mails envoyés par jour et par type (alerte, connexion, prevenance), pour le tableau de bord. Ne bloque jamais l'envoi. */
+async function compter(env, type) {
+  if (!env.DB || !type) return;
+  try { await env.DB.prepare('INSERT INTO envois (day, type, n) VALUES (?, ?, 1) ON CONFLICT (day, type) DO UPDATE SET n = n + 1').bind(new Date().toISOString().slice(0, 10), type).run(); } catch (e) { /* table absente : sans importance */ }
+}
+
+export async function envoyer(env, { to, subject, html, text, headers, type }, fetchFn = fetch) {
   if (!env.RESEND_API_KEY) {
-    if (env.DEV_MAGIC_LINK === '1') { console.log(`courriel (essai, non envoyé) -> ${to} : ${subject}`); return { ok: true, dev: true }; }
+    if (env.DEV_MAGIC_LINK === '1') { console.log(`courriel (essai, non envoyé) -> ${to} : ${subject}`); await compter(env, type); return { ok: true, dev: true }; }
     throw new Error('secret RESEND_API_KEY absent : aucun e-mail ne peut partir');
   }
   const r = await fetchFn('https://api.resend.com/emails', {
@@ -16,6 +22,7 @@ export async function envoyer(env, { to, subject, html, text, headers }, fetchFn
     body: JSON.stringify({ from: `Prochain Tome <${env.EMAIL_FROM || 'alertes@prochaintome.fr'}>`, to: [to], subject, html, text, ...(headers ? { headers } : {}) }),
   });
   if (!r.ok) throw new Error(`Resend ${r.status} : ${(await r.text()).slice(0, 200)}`);
+  await compter(env, type);
   return { ok: true };
 }
 

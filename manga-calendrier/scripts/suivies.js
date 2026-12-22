@@ -64,7 +64,7 @@
         tri.forEach(function (k) {
           var x = m[k], nom = x ? x.n : k.replace(/-/g, ' ');
           var suppr = h('button', { type: 'button', cls: 'cs-x', 'aria-label': 'Ne plus suivre ' + nom, title: 'Ne plus suivre', text: '×' });
-          suppr.addEventListener('click', function () { suppr.disabled = true; retirer(k).then(function () { liste.splice(liste.indexOf(k), 1); dessiner(); }); });
+          suppr.addEventListener('click', function () { suppr.disabled = true; retirer(k).then(function () { var i = liste.indexOf(k); if (i > -1) { liste.splice(i, 1); dessiner(); } }); });
           var lien = h('a', { href: '/?s=' + encodeURIComponent(k), cls: 'cs-lien' }, [vignette(x, nom), h('strong', { cls: 'cs-nom', text: nom }), h('span', { cls: 'cs-info' + (x && x.x ? ' cs-date' : ''), text: infoTome(x) })]);
           if (opts.surClic) lien.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); opts.surClic(k); });
           piste.appendChild(h('li', { cls: 'cs-card' }, [lien, suppr]));
@@ -77,6 +77,10 @@
       });
     }
     dessiner();
+    // mise à jour en direct (bouton Suivre / Suivi ailleurs sur la page) : la série arrive en tête, ou disparaît
+    sec.ajouter = function (k) { if (liste.indexOf(k) < 0) { liste.unshift(k); dessiner(); } };
+    sec.retirer = function (k) { var i = liste.indexOf(k); if (i > -1) { liste.splice(i, 1); dessiner(); } };
+    sec.taille = function () { return liste.length; };
     return sec;
   };
 
@@ -86,13 +90,28 @@
   var ls = function (key, fb) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fb : v; } catch (e) { return fb; } };
   var connecte = /(?:^|;\s*)pt_c=1/.test(document.cookie);
   var api = function (chemin, body) { return fetch('/api/compte/' + chemin, body ? { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-  (connecte ? api('moi').then(function (me) { return me && me.ok ? me.suivies : ls('mc-suivi', []); }) : Promise.resolve(ls('mc-suivi', []))).then(function (liste) {
-    if (!Array.isArray(liste) || !liste.length) return;
-    place.appendChild(window.ptCarrousel(liste.slice(), function (k) {
-      var loc = ls('mc-suivi', []), i = loc.indexOf(k);
-      if (i > -1) { loc.splice(i, 1); try { localStorage.setItem('mc-suivi', JSON.stringify(loc)); } catch (e) { /* plein */ } }
-      return connecte ? api('suivre', { s: k, on: false }) : Promise.resolve();
-    }, { cls: 'cs-box cs-home', titre: 'h2', compact: true, surClic: function (k) { if (window.repChoisir) window.repChoisir(k); } }));
-    place.hidden = false;
+  var car = null;
+  // retrait par la croix : passe par suivi.js (même liste, mêmes boutons « Suivi », compte mis à jour)
+  function retirer(k) {
+    if (window.ptSuivre) { window.ptSuivre(k, false); return Promise.resolve(); }
+    var loc = ls('mc-suivi', []), i = loc.indexOf(k);
+    if (i > -1) { loc.splice(i, 1); try { localStorage.setItem('mc-suivi', JSON.stringify(loc)); } catch (e) { /* plein */ } }
+    return connecte ? api('suivre', { s: k, on: false }) : Promise.resolve();
+  }
+  function creer(liste) {
+    car = window.ptCarrousel(liste.slice(), retirer, { cls: 'cs-box cs-home', titre: 'h2', compact: true, surClic: function (k) { if (window.repChoisir) window.repChoisir(k); } });
+    place.textContent = ''; place.appendChild(car); place.hidden = false;
+  }
+  var pret = (connecte ? api('moi').then(function (me) { return me && me.ok ? me.suivies : ls('mc-suivi', []); }) : Promise.resolve(ls('mc-suivi', []))).then(function (liste) {
+    if (Array.isArray(liste) && liste.length) creer(liste);
+  });
+  // clic sur « Suivre » / « Suivi » (carte réponse, fiches…) : le carrousel suit sans recharger la page
+  window.addEventListener('pt-suivi', function (e) {
+    var d = e.detail || {};
+    if (!d.k) return;
+    pret.then(function () {
+      if (d.on) { if (car) car.ajouter(d.k); else creer([d.k]); }
+      else if (car) { car.retirer(d.k); if (!car.taille()) { place.hidden = true; place.textContent = ''; car = null; } }
+    });
   });
 })();

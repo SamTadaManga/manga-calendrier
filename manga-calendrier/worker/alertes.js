@@ -47,14 +47,28 @@ export function preparer({ day, ev, semaine }, lignes, dejaEnvoye, lundi) {
   return out;
 }
 
+/** Boutique d'un lien d'achat (liste fermée : rien d'autre n'est accepté par /api/aller, pour ne pas servir de redirection ouverte). */
+export function boutiqueDe(u) {
+  let h;
+  try { const x = new URL(u); if (x.protocol !== 'https:') return ''; h = x.hostname; } catch { return ''; }
+  if (h === 'www.amazon.fr' || h === 'amazon.fr') return 'amazon';
+  if (h === 'www.ludum.fr') return 'ludum';
+  if (h === 'www.awin1.com' || h === 'www.cultura.com') return 'cultura';
+  if (h === 'track.effiliation.com' || h === 'www.bdfugue.com') return 'bdfugue';
+  return '';
+}
+
 export function composer(m, origin) {
   const fiche = (k) => `${origin}/serie/${k}/`;
-  const elements = m.items.map((e) => ({ ...decrire(e), lien: fiche(e.k), achat: e.u || '', achatTexte: e.type === 'sortie' ? 'Acheter' : 'Précommander' }));
+  // lien d'achat compté (clics affiliés venus des e-mails) puis renvoyé vers la boutique : /api/aller
+  const achat = (e) => (e.u && boutiqueDe(e.u) ? `${origin}/api/aller?k=${encodeURIComponent(e.k)}&u=${encodeURIComponent(e.u)}` : e.u || '');
+  const elements = m.items.map((e) => ({ ...decrire(e), lien: fiche(e.k), achat: achat(e), achatTexte: e.type === 'sortie' ? 'Acheter' : 'Précommander' }));
   const lignes = [];
   if (m.hebdo.length) lignes.push(`Cette semaine pour tes séries : ${m.hebdo.map((r) => `${r.s}${r.t ? ` tome ${r.t}` : ''} (${court(r.d)})`).join(', ')}.`);
   const sujet = m.items.length === 1 ? `${elements[0].titre} : ${elements[0].texte}` : m.items.length ? `${m.items.length} nouvelles pour tes séries` : 'Tes sorties manga de la semaine';
   const desinscription = `${origin}/api/compte/desinscription?u=${m.unsub}`;
   return {
+    type: 'alerte',
     to: m.email,
     subject: sujet.length > 110 ? `${sujet.slice(0, 107)}…` : sujet,
     headers: { 'List-Unsubscribe': `<${desinscription}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },

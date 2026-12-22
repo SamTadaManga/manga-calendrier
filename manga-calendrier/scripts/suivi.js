@@ -22,7 +22,14 @@
     if (i > -1) list.splice(i, 1); else list.push(k);
     save();
     synchro(k, i < 0);
+    try { window.dispatchEvent(new CustomEvent('pt-suivi', { detail: { k: k, on: i < 0 } })); } catch (e) { /* navigateur ancien */ }
   }
+  // suivre / ne plus suivre depuis un autre script (croix du carrousel) : même liste, boutons repeints
+  window.ptSuivre = function (k, on) {
+    if (on === has(k)) return;
+    toggle(k);
+    if (window.mcPaint) window.mcPaint();
+  };
 
   /* ------------------------------------------------ compte (refonte, étape 3)
      Connecté (drapeau pt_c) : chaque « Suivre » est aussi enregistré sur le compte, pour les alertes e-mail,

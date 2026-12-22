@@ -130,6 +130,10 @@ td a{color:inherit}
 <div class="grid">
 <section class="card"><h2>Recherches sur le site</h2><p class="sub">Ce que les visiteurs tapent dans la recherche</p><ul class="list" id="recherches"></ul></section>
 <section class="card"><h2>Pages introuvables (404)</h2><p class="sub">Liens cassés à corriger · site d'origine</p><ul class="list" id="introuvables"></ul></section></div>
+<section class="card full" id="cbox" hidden><h2>Comptes et alertes e-mail</h2><p class="sub">Comptes créés, séries suivies, e-mails envoyés et clics d'achat venus des e-mails, sur la période choisie</p>
+<div class="kpis" id="ckpis"></div>
+<div class="grid"><div><h2>E-mails envoyés</h2><ul class="list" id="cenvois"></ul><h2 style="margin-top:16px">Inscriptions par jour</h2><ul class="list" id="cinscr"></ul></div>
+<div><h2>Séries les plus suivies</h2><ul class="list" id="csuivies"></ul></div></div></section>
 <div class="grid">
 <section class="card"><h2>Clics d'achat <span class="note" id="ctaux"></span></h2><p class="sub">Par boutique (compteur de clics anonyme)</p><ul class="list" id="boutiques"></ul></section>
 <section class="card"><h2>Séries les plus cliquées</h2><p class="sub">Clics vers une boutique</p><ul class="list" id="cseries"></ul></section></div>
@@ -189,6 +193,7 @@ function load(){
 
 function delta(cur,prev,lowerIsBetter,isRate){
   var d=el('div','d');
+  if(prev===null){return d;}
   if(!prev&&!cur){d.textContent='—';return d;}
   if(!prev){d.textContent='nouveau sur la période';return d;}
   var diff=isRate?(cur-prev):(cur-prev)/prev;
@@ -232,6 +237,20 @@ function render(d){
   list('recherches',d.recherches.map(function(r){return{k:r.cle,href:'/recherche/?q='+encodeURIComponent(r.cle),n:r.n};}),'Aucune recherche sur la période.');
   list('introuvables',d.introuvables.map(function(r){return{k:r.cle,n:r.n,s:r.ref?'depuis '+r.ref:''};}),'Aucune page introuvable. 👍');
   list('direct',d.direct.pages.map(function(r){return{k:r.cle,href:r.cle,n:r.n};}),'Personne en ce moment.');
+  var c=d.comptes;$('cbox').hidden=!c;
+  if(c){
+    var ck=$('ckpis');ck.textContent='';
+    ck.appendChild(kpi('Comptes',n(c.total),0,null,'Comptes existants aujourd\'hui · '+n(c.pseudos)+' avec un pseudo'));
+    ck.appendChild(kpi('Nouveaux comptes',n(c.nouveaux),0,null,'Créés sur la période choisie'));
+    ck.appendChild(kpi('Séries suivies par compte',String(c.suivies.mediane).replace('.',','),0,null,'Médiane · moyenne '+c.suivies.moyenne.toFixed(1).replace('.',',')+' · '+n(c.suivies.total)+' suivis au total · '+n(c.suivies.sansSerie)+' compte(s) sans série'));
+    ck.appendChild(kpi('E-mails envoyés',n(c.envoisTotal),0,null,'Alertes, liens de connexion et prévenances, sur la période'));
+    ck.appendChild(kpi('Clics depuis les e-mails',n(d.clics?d.clics.email:0),0,null,'Liens d\'achat des alertes (compteur /api/aller)'));
+    ck.appendChild(kpi('Alertes coupées',n(c.silencieux),0,null,'Comptes sans aucune alerte cochée (désinscription en un clic ou tout décoché)',true));
+    var L={alerte:'Alertes de sortie',connexion:'Liens de connexion',prevenance:'Prévenances avant suppression'};
+    list('cenvois',Object.keys(c.envois).map(function(t){return{k:L[t]||t,n:c.envois[t]};}),'Aucun e-mail sur la période.');
+    list('cinscr',c.inscriptions.slice().reverse().map(function(r){return{k:DFL.format(new Date(r[0]+'T12:00:00Z')),n:r[1]};}),'Aucune inscription sur la période.');
+    list('csuivies',c.top.map(function(r){return{k:r[0],href:'/serie/'+r[0]+'/',n:r[1]};}),'Aucune série suivie pour le moment.');
+  }
   if(d.clics){
     $('ctaux').textContent=t.sessions?n(clics)+' clics · '+PF.format(clics/t.sessions)+' des visites':n(clics)+' clics';
     list('boutiques',d.clics.boutiques.map(function(r){return{k:r[0],n:r[1]};}),'Aucun clic d\'achat sur la période.');

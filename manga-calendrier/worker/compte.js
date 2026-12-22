@@ -32,6 +32,7 @@ const SCHEMA = [
   'CREATE INDEX IF NOT EXISTS alerts_day ON alerts_log (day)',
   'CREATE TABLE IF NOT EXISTS limites (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, fin TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS purge (user INTEGER PRIMARY KEY, warned TEXT NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS envois (day TEXT NOT NULL, type TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, type))',
 ];
 const prets = new WeakMap();
 /** Crée les tables au premier appel pour cette base (sans effet si elles existent déjà). */
@@ -132,6 +133,7 @@ async function lien(request, env, url) {
     .bind(await empreinte(token), email, b.consent ? 1 : 0, retourSur(b.retour), plus(LIEN_MINUTES * 60e3)).run();
   const lienUrl = `${url.origin}/api/compte/connexion?t=${token}`;
   const r = await envoyer(env, {
+    type: 'connexion',
     to: email,
     subject: existe ? 'Ton lien de connexion à Prochain Tome' : 'Confirme ton compte Prochain Tome',
     ...gabarit({
@@ -293,7 +295,7 @@ export async function purgerInactifs(env, { now = new Date(), origin = env.SITE_
   const { results: aPrevenir } = await env.DB.prepare('SELECT u.id, u.email FROM users u LEFT JOIN purge p ON p.user = u.id WHERE p.user IS NULL AND u.last_seen < ? LIMIT ?').bind(plus(-INACTIF_JOURS * 864e5, now), max).all();
   for (const u of aPrevenir) {
     try {
-      await envoyer(env, { to: u.email, subject: 'Ton compte Prochain Tome sera supprimé dans 30 jours', ...gabarit({
+      await envoyer(env, { type: 'prevenance', to: u.email, subject: 'Ton compte Prochain Tome sera supprimé dans 30 jours', ...gabarit({
         titre: 'On garde ton compte ?',
         lignes: ['Tu ne t\'es pas connecté à Prochain Tome depuis presque deux ans. Pour ne pas garder de données inutiles, ton compte et tes séries suivies seront supprimés dans 30 jours.', 'Pour le garder, il suffit de te connecter une fois d\'ici là.'],
         bouton: { texte: 'Garder mon compte', url: `${origin}/mon-compte/` },
@@ -314,4 +316,27 @@ async function desinscription(env, url) {
     if (u) await env.DB.prepare('UPDATE users SET prefs = ? WHERE id = ?').bind(JSON.stringify(prefsPropres({})), u.id).run();
   }
   return Response.redirect(`${url.origin}/mon-compte/?desinscrit=1`, 302);
+}
+
+/** Chiffres des comptes pour le tableau de bord (/api/stats) : comptes, séries suivies par compte, e-mails envoyés sur la période. */
+export async function statsComptes(env, de, a) {
+  if (!env.DB) return null;
+  await schema(env.DB);
+  const fin = `${a}T23:59:59.999Z`;
+  const u = await env.DB.prepare('SELECT COUNT(*) AS total, SUM(created >= ? AND created <= ?) AS nouveaux, SUM(pseudo IS NOT NULL) AS pseudos FROM users').bind(de, fin).first();
+  const { results: parCompte } = await env.DB.prepare('SELECT u.id, COUNT(f.serie) AS n FROM users u LEFT JOIN follows f ON f.user = u.id GROUP BY u.id').all();
+  const ns = parCompte.map((r) => r.n).sort((x, y) => x - y);
+  // sans aucune alerte cochée (désinscription en un clic ou tout décoché)
+  const { results: pr } = await env.DB.prepare('SELECT prefs FROM users').all();
+  const silencieux = pr.filter((r) => { try { return !Object.values(JSON.parse(r.prefs || '{}')).some(Boolean); } catch { return false; } }).length;
+  const med = ns.length ? (ns.length % 2 ? ns[(ns.length - 1) / 2] : (ns[ns.length / 2 - 1] + ns[ns.length / 2]) / 2) : 0;
+  const { results: top } = await env.DB.prepare('SELECT serie, COUNT(*) AS n FROM follows GROUP BY serie ORDER BY n DESC, serie LIMIT 10').all();
+  const { results: env_ } = await env.DB.prepare('SELECT type, SUM(n) AS n FROM envois WHERE day >= ? AND day <= ? GROUP BY type').bind(de, a).all();
+  const { results: jours } = await env.DB.prepare("SELECT substr(created, 1, 10) AS d, COUNT(*) AS n FROM users WHERE created >= ? AND created <= ? GROUP BY d ORDER BY d").bind(de, fin).all();
+  const envois = Object.fromEntries(env_.map((r) => [r.type, r.n]));
+  return {
+    total: u.total || 0, nouveaux: u.nouveaux || 0, silencieux, pseudos: u.pseudos || 0,
+    suivies: { total: ns.reduce((x, y) => x + y, 0), mediane: med, moyenne: ns.length ? ns.reduce((x, y) => x + y, 0) / ns.length : 0, sansSerie: ns.filter((x) => !x).length },
+    top: top.map((r) => [r.serie, r.n]), envois, envoisTotal: Object.values(envois).reduce((x, y) => x + y, 0), inscriptions: jours.map((r) => [r.d, r.n]),
+  };
 }

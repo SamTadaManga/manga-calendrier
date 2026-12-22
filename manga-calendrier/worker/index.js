@@ -12,13 +12,13 @@
 import { Audience, BOT, cleanEvent, parisParts, shiftDay } from './audience.js';
 import { TABLEAU } from './tableau.js';
 import { repondre as repondreApi } from './api.js';
-import { compte, purgerInactifs } from './compte.js';
-import { envoyerAlertes, CRON_ALERTES } from './alertes.js';
+import { compte, purgerInactifs, statsComptes } from './compte.js';
+import { envoyerAlertes, CRON_ALERTES, boutiqueDe } from './alertes.js';
 
 export { Audience };
 
 export const SHOPS = ['amazon', 'fnac', 'cultura', 'bdfugue', 'ludum', 'goodies'];
-export const PAGES = ['home', 'manga', 'serie', 'anime', 'mon-planning', 'recherche', 'editeur', 'sorties-manga', 'semaine', 'articles', 'autre'];
+export const PAGES = ['home', 'manga', 'serie', 'anime', 'mon-planning', 'mon-compte', 'email', 'recherche', 'editeur', 'sorties-manga', 'semaine', 'articles', 'autre'];
 const TTL = 60 * 60 * 24 * 400;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const day = (d = new Date()) => d.toISOString().slice(0, 10);
@@ -114,8 +114,9 @@ async function stats(env, url) {
   if (env.CLICS) {
     const rows = (await collect(env)).filter((x) => x.d >= de && x.d <= a);
     const s = summarize(rows, a);
-    out.clics = { total: s.total, boutiques: s.shops, series: s.series.slice(0, 15), pages: s.pages };
+    out.clics = { total: s.total, boutiques: s.shops, series: s.series.slice(0, 15), pages: s.pages, email: s.pages.filter(([p]) => p === 'email').reduce((x, [, n]) => x + n, 0) };
   }
+  try { out.comptes = await statsComptes(env, de, a); } catch (e) { console.error('stats comptes', e && e.message); }
   return out;
 }
 
@@ -154,6 +155,13 @@ export default {
       return new Response(TABLEAU, { headers: { 'content-type': 'text/html; charset=utf-8', ...NOSTORE,
         'Content-Security-Policy': "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'",
         'Referrer-Policy': 'no-referrer' } });
+    }
+    // Lien d'achat des e-mails d'alerte : le clic est compté (page « email »), puis renvoi vers la boutique (liste fermée de domaines)
+    if (url.pathname === '/api/aller' && request.method === 'GET') {
+      const u = url.searchParams.get('u') || '', sh = boutiqueDe(u), k = (url.searchParams.get('k') || '').slice(0, 100);
+      if (!sh) return new Response('Lien inconnu', { status: 404, headers: NOSTORE });
+      if (env.CLICS && !BOT.test(request.headers.get('User-Agent') || '')) ctx.waitUntil(record(env, { sh, k: /^[a-z0-9-]*$/.test(k) ? k : '', p: 'email' }).catch(() => null));
+      return new Response(null, { status: 302, headers: { Location: u, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex' } });
     }
     if (url.pathname === '/api/clic' && request.method === 'POST') {
       // La réponse est toujours 204 (un compteur ne doit jamais gêner la navigation) ; l'en-tête X-Clic indique ce qui s'est passé : ok, ignore, nokv ou erreur

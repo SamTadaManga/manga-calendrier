@@ -4,3 +4,4 @@ node_modules/
 rapports/
 social-out/
 .wrangler/
+.dev.vars
