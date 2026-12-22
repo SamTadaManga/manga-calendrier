@@ -2094,3 +2094,16 @@ test('collection du compte : fusion sans perte entre appareils', async () => {
   assert.deepEqual(f['mc-tome']['blue-box'], { 3: 'p', 4: 'a' });
   assert.equal(f['mc-statut'].frieren, 'en-cours');
 });
+
+test('fiabilité des estimations : recalcul sur l\'historique, seulement le tome suivant, mois complets', async () => {
+  const { fiabilite, estimer } = await import(path.join(ROOT, 'scripts/estimation.mjs'));
+  // série régulière : un tome tous les 90 jours → l'estimation tombe juste ; série irrégulière : le tome 5 arrive 1 an plus tard → raté
+  const reg = new Map([[1, '2025-01-10'], [2, '2025-04-10'], [3, '2025-07-09'], [4, '2025-10-07'], [5, '2026-01-05'], [6, '2026-04-05']]);
+  const irr = new Map([[1, '2025-01-10'], [2, '2025-04-10'], [3, '2025-07-09'], [4, '2025-10-07'], [5, '2026-10-07']]);
+  const f = fiabilite(new Map([['reg', reg], ['irr', irr]]), '2026-12-22', 24);
+  assert.equal(f.total, 5, 'tomes 4, 5, 6 de la série régulière, tomes 4 et 5 de l\'irrégulière');
+  assert.equal(f.ok, 4, 'seul le tome 5 de l\'irrégulière est raté');
+  assert.ok(f.ecartMoyen > 6, 'le raté est loin de la fourchette');
+  assert.equal(fiabilite(new Map([['reg', reg]]), '2026-04-20', 24).mois['2026-04'], undefined, 'le mois en cours ne compte pas');
+  assert.equal(estimer([[1, '2025-01-10'], [2, '2025-04-10']], '2025-05-01'), null, 'moins de 3 tomes : pas d\'estimation');
+});

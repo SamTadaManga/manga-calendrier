@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { readChanges, keyOf } from './changes.mjs';
 import { calculerIndice, indiceCsv, nettoyerEvenements, chargerHistorique } from './indice.mjs';
 import { isIsbn13, isbn10Of, shopsFrom, buyUrl, directFrom, hasLink } from './shops.mjs';
+import { estimer, fiabilite } from './estimation.mjs';
 import { empreinte } from './resumes-ia-lib.mjs';
 import {
   paths, now, parisKey, parisHM, addDays, frDate, frLongDate, frDayMonth, frShort, frMonth, ucfirst,
@@ -113,6 +114,7 @@ const write = (rel, content) => {
 
 /* ----------------------------------------------------------------- layout */
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+const pctFr = (x) => `${Math.round(x * 100)} %`;
 /** Titre de page au style de l'accueil : une première ligne, un mot surligné en jaune, une ligne en petites capitales. */
 const heroH1 = (a, b, c) => `<h1 class="logo pg-logo"><span class="lg-a">${esc(a)}</span> <span class="lg-b"><b>${esc(b)}</b></span>${c ? ` <span class="lg-c">${esc(c)}</span>` : ''}</h1>`;
 const NAV = [['/', 'Accueil'], ['/manga/', 'Sorties manga'], ['/changements/', 'Reports'], ['/series/', 'Séries'], ['/mon-compte/', 'Mon compte']];
@@ -237,6 +239,7 @@ const SEO_URLS = [];
 // Les pages éditeurs y sont ajoutées si elles ont au moins une sortie à venir ; les fiches séries reviendront à l'étape 4.
 const INDEX = new Set(['/', '/manga/', '/semaine/', '/changements/', '/editeurs/', '/a-propos/', '/mentions-legales/', '/api-publique/']);
 const AUTO_INDEX = config.indexAutoArticles === true; // "indexAutoArticles": true dans site.config.json pour indexer à nouveau les articles automatiques
+let FIAB = { total: 0, ok: 0, taux: 0, ecartMoyen: 0, mois: {} }; // fiabilité des estimations (page À propos), calculée avec le catalogue
 let NB_CAT = 0, NB_SERIES = 0; // renseignés quand le catalogue est chargé, repris par la page « À propos »
 const CAT_MIN = Math.max(1, Number(config.catalogueIndexMin) || 15); // tomes minimum pour qu'une page catalogue seule soit indexée (« catalogueIndexMin » dans site.config.json)
 const PUBS = { glenat: 'Glénat', kana: 'Kana', pika: 'Pika', 'ki-oon': 'Ki-oon', akata: 'Akata', delcourt: 'Delcourt', soleil: 'Soleil', kaze: 'Kazé', kurokawa: 'Kurokawa', meian: 'Meian', mangetsu: 'Mangetsu', 'panini-manga': 'Panini Manga' };
@@ -785,22 +788,11 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
     const byT = DATES_TOMES.get(k);
     if (!byT || byT.size < 3) return null;
     const pts = [...byT].sort((a, b) => a[0] - b[0]).filter(([, d]) => d < today);
-    if (pts.length < 3) return null;
-    const iv = [];
-    for (let i = 1; i < pts.length; i++) {
-      const gap = pts[i][0] - pts[i - 1][0], dj = jours(pts[i - 1][1], pts[i][1]);
-      if (gap > 0 && dj > 0) iv.push(dj / gap); // tome manquant dans les données : l'intervalle est réparti
-    }
-    const recent = iv.slice(-4).sort((a, b) => a - b);
-    if (recent.length < 2) return null;
-    const med = Math.round(recent.length % 2 ? recent[(recent.length - 1) / 2] : (recent[recent.length / 2 - 1] + recent[recent.length / 2]) / 2);
-    const [lt, ld] = pts[pts.length - 1];
-    const ecart = Math.max(20, Math.round(med * 0.25)), mid = plusJours(ld, med);
-    const pause = jours(ld, today) > 2 * med;
-    const a = plusJours(mid, -ecart), b = plusJours(mid, ecart);
-    const est = !pause && med >= 20 && med <= 730 && b >= today ? { a: (a < today ? today : a).slice(0, 7), b: b.slice(0, 7) } : null;
-    return { nb: pts.length, med, last: { t: String(lt), d: ld }, est, pause };
+    const r = estimer(pts, today);
+    return r && { nb: pts.length, med: r.med, last: { t: String(r.last[0]), d: r.last[1] }, est: r.est, pause: r.pause };
   };
+  // Fiabilité des estimations, mesurée sur l'historique (page À propos)
+  FIAB = fiabilite(DATES_TOMES, today, 12);
   const moisFr = (ym) => frMonth(`${ym}-01`);
   const estTexte = (e) => (e.a === e.b ? `en ${moisFr(e.a)}` : `entre ${moisFr(e.a).replace(/ \d{4}$/, e.a.slice(0, 4) === e.b.slice(0, 4) ? '' : ` ${e.a.slice(0, 4)}`)} et ${moisFr(e.b)}`);
   const dureeFr = (j) => (j < 45 ? `${Math.round(j / 7)} semaines` : j < 335 ? `${Math.round(j / 30.4)} mois` : `${(j / 365).toFixed(1).replace('.0', '').replace('.', ',')} an${j >= 548 ? 's' : ''}`);
@@ -1001,7 +993,7 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
     const statutTxt = n ? (n.statut === 'confirme' ? 'Date confirmée par l\'éditeur' : n.statut === 'annonce' ? 'Date prévue au planning de l\'éditeur, peut encore bouger' : 'Date estimée, peut encore bouger') : '';
     const rythmeBox = R ? `<section class="rythme panel" aria-labelledby="t-ry"><h2 id="t-ry">Rythme de parution</h2>
 <p>En France, un tome de ${esc(S.name)} sort en moyenne tous les <strong>${esc(dureeFr(R.med))}</strong> (médiane des derniers intervalles, sur ${R.nb} tomes datés). Dernier tome paru : tome ${esc(R.last.t)}, le ${esc(frDate(R.last.d))}.</p>
-${!n && R.est ? `<p class="estim"><strong>Estimation Prochain Tome : ${esc(estTexte(R.est))}.</strong> Calculée d'après le rythme de la série, elle n'est pas annoncée par l'éditeur.</p>` : ''}${!n && R.pause ? `<p class="muted">Aucun tome depuis plus de deux fois le rythme habituel : la série semble en pause, pas d'estimation.</p>` : ''}
+${!n && R.est ? `<p class="estim"><strong>Estimation Prochain Tome : ${esc(estTexte(R.est))}.</strong> Calculée d'après le rythme de la série, elle n'est pas annoncée par l'éditeur.${FIAB.total >= 30 ? ` Nos estimations tombent juste pour ${esc(pctFr(FIAB.taux))} des tomes (<a href="/a-propos/#fiabilite">méthode et chiffres</a>).` : ''}</p>` : ''}${!n && R.pause ? `<p class="muted">Aucun tome depuis plus de deux fois le rythme habituel : la série semble en pause, pas d'estimation.</p>` : ''}
 </section>` : '';
     const coverRow = showCovers ? [...S.rows].reverse().find((r) => r.cover) : null;
     const hero = coverRow ? `<div class="cover series-cover"><img class="cover-img" src="${esc(coverRow.cover)}" alt="Couverture de ${esc(mangaLabel(coverRow))}" width="160" height="240" decoding="async" referrerpolicy="no-referrer"></div>` : (S.cat && bnfCover(S.cat) ? `<div class="cover series-cover"><span class="ph" aria-hidden="true">${esc(S.name)}</span>${r2img(S.cat, `Couverture de ${S.name}`, 160, 240)}</div>` : '');
@@ -1092,7 +1084,7 @@ ${AFFILIATE_ON && (GOODIES_ON || S.rows.some((r) => isIsbn13(r.isbn))) ? `<p cla
         image: bnfCover(c),
         body: `<div class="series-head">${hero}<div>
 <h1>${esc(c.n)} : tous les tomes</h1>
-<p class="lead"><strong>${esc(c.n)}</strong> compte ${esc(plural(n, 'tome paru', 'tomes parus'))} en France${c.e ? ` chez ${pubLink(c.e)}` : ''}${esc(years)}.${others} ${pend.length ? `${esc(plural(pend.length, 'tome est référencé', 'tomes sont référencés'))} par les libraires (${esc(pend.map(volLabel).join(', '))}), sans date de sortie annoncée.` : 'Aucune sortie n\'est annoncée pour le moment dans nos plannings.'}${rythme(c.k)?.est ? ` <strong>Estimation Prochain Tome : ${esc(estTexte(rythme(c.k).est))}</strong>, d'après le rythme de la série (un tome tous les ${esc(dureeFr(rythme(c.k).med))} environ), non annoncée par l'éditeur.` : ''}</p>
+<p class="lead"><strong>${esc(c.n)}</strong> compte ${esc(plural(n, 'tome paru', 'tomes parus'))} en France${c.e ? ` chez ${pubLink(c.e)}` : ''}${esc(years)}.${others} ${pend.length ? `${esc(plural(pend.length, 'tome est référencé', 'tomes sont référencés'))} par les libraires (${esc(pend.map(volLabel).join(', '))}), sans date de sortie annoncée.` : 'Aucune sortie n\'est annoncée pour le moment dans nos plannings.'}${rythme(c.k)?.est ? ` <strong>Estimation Prochain Tome : ${esc(estTexte(rythme(c.k).est))}</strong>, d'après le rythme de la série (un tome tous les ${esc(dureeFr(rythme(c.k).med))} environ), non annoncée par l'éditeur.${FIAB.total >= 30 ? ` Nos estimations tombent juste pour ${esc(pctFr(FIAB.taux))} des tomes (<a href="/a-propos/#fiabilite">méthode et chiffres</a>).` : ''}` : ''}</p>
 ${infoBox(c.n)}
 ${(() => { const r = resumeCat(c.k); return r ? `<section class="synopsis"><h2>Résumé${r.ia ? '' : (r.n ? ` du tome ${esc(r.n)}` : '')}</h2><p>${esc(r.t)}</p><p class="muted syn-src">${r.ia ? 'Résumé rédigé automatiquement par une IA à partir du résumé de l\'éditeur : il peut comporter des imperfections.' : 'Résumé de l\'éditeur, repris du catalogue de BDfugue.'}</p></section>` : ''; })()}
 </div></div>
@@ -1859,6 +1851,12 @@ else{msg.select();done('Sélectionne et copie le texte.');}});
 <p>Les dates de sortie sont relevées <strong>chaque jour</strong> sur les plannings et fiches officiels de ${esc(ed.slice(0, -1).join(', '))} et ${esc(ed[ed.length - 1])}. Le site ne devine rien : une date qui n'apparaît dans aucun planning d'éditeur n'est pas affichée.</p>
 <h2>Confirmée ou estimée</h2>
 <p>Une date est <strong>confirmée</strong> quand l'éditeur la publie sur la fiche du livre. Elle est <strong>estimée</strong> quand elle vient du planning général de l'éditeur : elle peut encore avancer ou reculer. Chaque changement de date est conservé et visible sur la page <a href="/changements/">Changements de date</a>. Une date « estimée » passe en « confirmée » dès que l'éditeur la confirme.</p>
+${FIAB.total >= 30 ? `<h2 id="fiabilite">Fiabilité de nos estimations</h2>
+<p>Quand aucun tome n'est annoncé, le site estime le prochain à partir du rythme de la série, en fourchette de mois. <strong>Sur les 12 derniers mois, ${esc(pctFr(FIAB.taux))} des tomes sont sortis dans la fourchette estimée</strong> (${esc(FIAB.ok.toLocaleString('fr-FR'))} sur ${esc(FIAB.total.toLocaleString('fr-FR'))}).${FIAB.total > FIAB.ok ? ` Quand l'estimation se trompe, la vraie sortie tombe en moyenne à ${esc(String(Math.round(FIAB.ecartMoyen * 10) / 10).replace('.', ','))} mois de la fourchette.` : ''}</p>
+<div class="table-wrap"><table class="ind-table fiab-table"><thead><tr><th>Mois de sortie</th><th>Tomes vérifiés</th><th>Dans la fourchette</th><th>Taux de réussite</th></tr></thead><tbody>
+${Object.keys(FIAB.mois).sort().reverse().map((m) => `<tr><td>${esc(frMonth(`${m}-01`))}</td><td>${FIAB.mois[m].total}</td><td>${FIAB.mois[m].ok}</td><td><strong>${esc(pctFr(FIAB.mois[m].taux))}</strong></td></tr>`).join('')}
+</tbody></table></div>
+<p class="muted">Méthode : pour chaque tome paru, on recalcule l'estimation que le site aurait affichée le lendemain de la sortie du tome précédent, avec les seuls tomes déjà parus (médiane des 4 derniers intervalles, fourchette de plus ou moins 25 %, au moins 20 jours), puis on regarde si la vraie date tombe dans la fourchette. Les tomes pour lesquels le site n'aurait rien affiché (série en pause, moins de 3 tomes datés) ne comptent pas. Chiffres recalculés automatiquement, sur les mois complets.</p>` : ''}
 <h2>Sources</h2>
 <ul><li>Plannings et fiches des éditeurs de manga listés ci-dessus.</li><li>Catalogue général de la <a href="https://catalogue.bnf.fr" rel="noopener nofollow">Bibliothèque nationale de France</a> (licence ouverte) pour les tomes déjà parus.</li></ul>
 <p>L'état de chaque source (dernière mise à jour réussie) est public : <a href="/etat/">État des données</a>.</p>
