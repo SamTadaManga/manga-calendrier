@@ -787,3 +787,13 @@ ul.hscroll .tile-body>.t-shops{padding-top:4px}
 .pt-invite{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:50;max-width:min(36rem,calc(100% - 2rem));padding:.8rem 2.4rem .8rem 1rem;box-shadow:4px 4px 0 var(--ink)}
 .pt-invite a{font-weight:700}
 .pt-x{position:absolute;right:.4rem;top:.3rem;border:0;background:none;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+/* Refonte, étape 5 : indice des reports */
+.ind-table{width:100%;border-collapse:collapse}
+.ind-table th,.ind-table td{padding:.5rem .6rem;border-bottom:1.5px solid var(--line,#ccc);text-align:left}
+.ind-table th{font-size:.85rem;text-transform:uppercase;letter-spacing:.03em}
+.table-wrap{overflow-x:auto}
+.ind-chart{margin:1rem 0;max-width:42rem}
+.ind-chart svg{max-width:100%;height:auto}
+.ind-chart .bar{fill:var(--brand);stroke:var(--ink);stroke-width:2}
+.ind-chart .val{font:700 13px system-ui,sans-serif;fill:var(--ink)}
+.ind-chart .lab{font:12px system-ui,sans-serif;fill:var(--ink)}

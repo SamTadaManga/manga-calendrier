@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { readChanges, keyOf } from './changes.mjs';
+import { calculerIndice, indiceCsv } from './indice.mjs';
 import { isIsbn13, shopsFrom, buyUrl, directFrom, hasLink } from './shops.mjs';
 import { empreinte } from './resumes-ia-lib.mjs';
 import {
@@ -954,12 +955,12 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
     const fichiers = construireApi({
       series: seriesList.map((S) => ({ k: S.k, name: S.name, editeur: S.editeur, rows: S.rows, sortis: S.cat ? etatCat(S).sortis : [] })),
       catalogue: catOnly.map((c) => ({ k: c.k, n: c.n, e: c.e, sortis: enAttente(c.v).sortis })),
-      eps, base, today, genere: updatedIso, siteName: config.siteName,
+      eps: [], base, today, genere: updatedIso, siteName: config.siteName, // refonte : plus d'anime dans l'API
     });
     for (const [chemin, contenu] of fichiers) write(chemin, contenu);
     page('/api-publique/', {
       title: 'API publique : sorties manga en France (JSON)',
-      description: "API gratuite et sans clé : dates de sortie des tomes de manga en France, catalogue des séries par ISBN, éditeurs et épisodes d'anime, au format JSON.",
+      description: "API gratuite et sans clé : dates de sortie des tomes de manga en France, catalogue des séries par ISBN, éditeurs et indice des reports, au format JSON.",
       body: `<h1>API publique de ${esc(config.siteName)}</h1>
 <p class="lead">Les dates de sortie des mangas publiés en France, accessibles par n'importe quel programme : bot Discord, application, tableur, site de fans. Gratuite, sans clé, sans inscription, en lecture seule.</p>
 <h2>Utilisation</h2>
@@ -972,7 +973,7 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
 <li><code>/api/v1/series/{identifiant}</code> : une série, son prochain tome et tous ses tomes. L'identifiant est celui de l'adresse de la page, par exemple <code>one-piece</code>.</li>
 <li><code>/api/v1/tomes/{isbn13}</code> : un tome à partir de son ISBN-13.</li>
 <li><code>/api/v1/editeurs</code> : les éditeurs et leur nombre de séries.</li>
-<li><code>/api/v1/anime</code> : les épisodes d'anime de la semaine (heure de Paris), avec la série manga d'origine. Paramètre : <code>jour</code>.</li>
+<li><code>/api/v1/indice</code> : l'indice des reports, mois par mois (tomes suivis, reportés, avancés, taux de report, retard moyen, par éditeur).</li>
 </ul>
 <h2>Sens des champs</h2>
 <p><code>statut</code> vaut <code>confirme</code> quand la date est publiée par l'éditeur sur la fiche du livre, <code>estime</code> quand elle vient de son planning et peut encore bouger, <code>paru</code> pour un tome déjà sorti. Les tomes anciens du catalogue n'ont qu'une année, sans jour précis.</p>
@@ -1465,12 +1466,71 @@ if (ANIME_ON) page('/mes-animes/', {
   const days = [...new Set(events.map((e) => e.day))];
   const content = days.map((d) => `<section class="daygroup"><h2>${esc(ucfirst(frDayMonth(d)))}</h2><ul class="list panel">${events.filter((e) => e.day === d).map(changeItem).join('')}</ul></section>`).join('\n');
   const since = changes.since ? `Suivi commencé le ${frDate(changes.since)}.` : '';
+  /* ---------------- Refonte, étape 5 : indice des reports (scripts/indice.mjs) */
+  let INDICE_OK = false;
+  {
+    // tomes déjà parus : le calendrier ne garde que les sorties à venir, la base ISBN donne les mois passés
+    const histo = [];
+    try {
+      const txt = readFileSync(path.join(P.dataDir, 'base-isbn.csv'), 'utf8').replace(/^\uFEFF/, '');
+      const [head, ...lines] = txt.split(/\r?\n/);
+      const col = head.split(';');
+      const iI = col.indexOf('isbn13'), iS = col.indexOf('serie'), iT = col.indexOf('tome'), iE = col.indexOf('editeur'), iD = col.indexOf('date_sortie');
+      for (const l of lines) { const c = l.split(';'); if (/^\d{4}-\d{2}-\d{2}$/.test(c[iD] || '') && c[iD] >= '2026-01-01') histo.push({ date: c[iD], editeur: c[iE], serie: c[iS], tome: c[iT], isbn: c[iI], statut: '' }); }
+    } catch { /* sans base ISBN */ }
+    const IND = calculerIndice(events, [...histo, ...manga], today, keyOf);
+    const voir = IND.publie || isPreview; // avant 3 mois complets d'historique : visible seulement sur la copie de travail
+    write('_api/indice.json', JSON.stringify({ methode: 'https://prochaintome.fr/indice-des-reports/#methode', debut: IND.debut, publie: IND.publie, mois: IND.mois }));
+    if (voir && IND.complets.length) {
+      write('indice-des-reports/donnees.csv', indiceCsv(IND));
+      const moisLong = (m) => frMonth(`${m}-01`);
+      const pct = (x) => `${String(x).replace('.', ',')} %`;
+      const svg = (() => { // évolution du taux de report, une barre par mois
+        const ms = IND.complets, max = Math.max(5, ...ms.map((m) => IND.mois[m].taux));
+        const w = 64, hgt = 160, top = 22;
+        const MC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+        const W = ms.length * w + 20, H = hgt + top + 34;
+        return `<figure class="ind-chart"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Taux de report par mois">${ms.map((m, i) => {
+          const v = IND.mois[m].taux, h = Math.round((v / max) * hgt), x = 10 + i * w;
+          return `<rect x="${x + 10}" y="${top + hgt - h}" width="${w - 20}" height="${Math.max(h, 1)}" rx="3" class="bar"/><text x="${x + w / 2}" y="${top + hgt - h - 6}" text-anchor="middle" class="val">${esc(pct(v))}</text><text x="${x + w / 2}" y="${top + hgt + 20}" text-anchor="middle" class="lab">${esc(MC[Number(m.slice(5, 7)) - 1])} ${m.slice(2, 4)}</text>`;
+        }).join('')}</svg><figcaption class="muted">Part des tomes dont la date de sortie prévue a été repoussée, mois par mois.</figcaption></figure>`;
+      })();
+      const corps = (m, archive) => {
+        const x = IND.mois[m];
+        const tableEd = x.editeurs.filter((e) => e.suivis >= 3);
+        return `<h1>${archive ? `Indice des reports : ${esc(moisLong(m))}` : 'Indice des reports des éditeurs de manga'}</h1>
+${IND.publie ? '' : '<p class="estim">Aperçu de travail : la première édition publique paraîtra quand l\'historique couvrira trois mois complets.</p>'}
+<p class="lead"><strong>${esc(pct(x.taux))} des tomes de manga prévus en ${esc(moisLong(m))} ont été repoussés</strong> : ${x.reportes} sur ${x.suivis} tomes suivis${x.reportes ? `, avec un retard moyen de ${x.retard} jours` : ''}. ${x.avances ? `${x.avances} ${x.avances > 1 ? 'tomes ont été avancés' : 'tome a été avancé'}.` : ''}</p>
+${tableEd.length ? `<h2>Par éditeur</h2>
+<div class="table-wrap"><table class="ind-table"><thead><tr><th>Éditeur</th><th>Tomes suivis</th><th>Reportés</th><th>Taux de report</th><th>Retard moyen</th><th>Avancés</th></tr></thead><tbody>
+${tableEd.map((e) => `<tr><td>${esc(e.e)}</td><td>${e.suivis}</td><td>${e.reportes}</td><td><strong>${esc(pct(e.taux))}</strong></td><td>${e.reportes ? `${e.retard} j` : '–'}</td><td>${e.avances}</td></tr>`).join('')}
+</tbody></table></div><p class="muted">Éditeurs avec au moins 3 tomes prévus dans le mois.</p>` : ''}
+${x.series.length ? `<h2>Les tomes les plus décalés</h2><ul class="list panel">${x.series.map((t) => `<li><a href="/serie/${esc(slugify(t.s))}/">${esc(t.s)}${t.t ? ` tome ${esc(t.t)}` : ''}</a> <span class="muted">(${esc(t.e)})</span> : repoussé de ${t.jours} jours, du ${esc(frShort(t.from))} au ${esc(frShort(t.to))}</li>`).join('')}</ul>` : ''}`;
+      };
+      const ed = IND.edition || IND.complets[IND.complets.length - 1];
+      page('/indice-des-reports/', {
+        title: `Indice des reports manga : ${moisLong(ed)}`,
+        description: `Fiabilité des dates de sortie manga en France : ${pct(IND.mois[ed].taux)} des tomes prévus en ${moisLong(ed)} ont été repoussés. Classement des éditeurs, retard moyen, tomes les plus décalés.`,
+        body: `${corps(ed, false)}
+<h2>Évolution</h2>
+${svg}
+<h2 id="methode">Méthode</h2>
+<p>Chaque nuit, ${esc(config.siteName)} relève les plannings officiels des éditeurs et note chaque changement de date. Un tome compte pour le mois où sa sortie était prévue au départ. Il est « reporté » si sa date finale est plus tardive que la première date connue, « avancé » si elle est plus tôt ; plusieurs changements pour un même tome ne comptent qu'une fois, et un aller-retour ne compte pas. Les tomes retirés des plannings ne sont pas comptés. Seuls les mois complets d'historique sont publiés ; une nouvelle édition paraît le 5 de chaque mois.</p>
+<p>Données libres de réutilisation avec mention de la source : <a href="/indice-des-reports/donnees.csv">télécharger le CSV</a> ou interroger <a href="/api-publique/">l'API</a> (<code>/api/v1/indice</code>).</p>
+${IND.complets.length > 1 ? `<h2>Éditions précédentes</h2><ul>${[...IND.complets].reverse().filter((m) => m !== ed).map((m) => `<li><a href="/indice-des-reports/${m}/">${esc(moisLong(m))}</a></li>`).join('')}</ul>` : ''}`,
+      });
+      if (IND.publie) INDEX.add('/indice-des-reports/');
+      INDICE_OK = true;
+      for (const m of IND.complets) page(`/indice-des-reports/${m}/`, { title: `Indice des reports manga : ${moisLong(m)}`, description: `Reports de dates de sortie manga en ${moisLong(m)}.`, noindex: true, body: `${corps(m, true)}<p><a href="/indice-des-reports/">Voir la dernière édition</a></p>` });
+    }
+  }
   page('/changements/', {
     title: 'Tomes reportés : changements de date des sorties manga',
     description: `${reports.length ? `${plural(reports.length, 'tome reporté', 'tomes reportés')} cette semaine. ` : ''}Tomes reportés, avancés, nouvellement annoncés ou retirés des plannings des éditeurs, relevés chaque jour.`,
     body: `<h1>Tomes reportés et changements de date</h1>
 ${recents.length ? `<p class="lead"><strong>Ces 7 derniers jours</strong> : ${[reports.length ? `${plural(reports.length, 'tome reporté', 'tomes reportés')}` : '', avances.length ? `${plural(avances.length, 'tome avancé', 'tomes avancés')}` : '', nvx.length ? `${plural(nvx.length, 'tome annoncé', 'tomes annoncés')}` : '', retires.length ? `${plural(retires.length, 'tome retiré du planning', 'tomes retirés du planning')}` : ''].filter(Boolean).map(esc).join(', ')}.${reports.length ? (() => { const vus = new Set(); const u = reports.filter((e) => { const k = nomTome(e); if (vus.has(k)) return false; vus.add(k); return true; }); return ` Reportés : ${u.slice(0, 5).map((e) => `${esc(nomTome(e))} (au ${esc(frShort(e.to))})`).join(', ')}${u.length > 5 ? ' et d\'autres' : ''}.`; })() : ''}</p>` : ''}
 <p class="muted verif">Mis à jour le <time datetime="${majIso}">${esc(majFr)}</time>.</p>
+${INDICE_OK ? '<p class="estim">Quels éditeurs tiennent le mieux leurs dates ? <a href="/indice-des-reports/">Voir l\'indice des reports</a>, mis à jour chaque mois.</p>' : ''}
 <p class="lead">Chaque nuit, le site compare les plannings de Glénat, Kana, Pika, Ki-oon, Akata, Delcourt, Soleil, Kazé, Kurokawa, Meian, Mangetsu et Panini Manga avec ceux de la veille. Quand un tome est reporté, avancé, annoncé ou disparaît, c'est ici.</p>
 ${events.length ? content : `<p class="empty">Aucun changement détecté pour le moment. ${esc(since)} Cette page se remplit quand un éditeur modifie son planning.</p>`}
 <p class="more muted">${events.length ? esc(since) : ''}</p>`,

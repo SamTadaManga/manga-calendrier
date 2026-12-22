@@ -2015,3 +2015,42 @@ test('alertes du matin : un seul e-mail par personne et par jour, jamais deux fo
     DB.raw.prepare('SELECT f.user, f.serie, u.email, u.prefs, u.unsub FROM follows f JOIN users u ON u.id = f.user').all(), new Set(), false);
   assert.equal(m.length, 0, 'après désinscription : aucune alerte');
 });
+
+test('indice des reports : mois complets, un tome compté une fois, allers-retours et retraits ignorés, publication à 3 mois', async () => {
+  const { calculerIndice, moisComplets, editionCourante, indiceCsv } = await import('../scripts/indice.mjs');
+  assert.deepEqual(moisComplets('2026-10-09', '2027-01-12'), ['2026-11', '2026-12'], 'octobre incomplet, janvier en cours');
+  assert.deepEqual(moisComplets('2026-10-01', '2026-11-03'), ['2026-10']);
+  assert.equal(editionCourante(['2026-11', '2026-12'], '2027-01-04'), '2026-11', 'avant le 5 : édition précédente');
+  assert.equal(editionCourante(['2026-11', '2026-12'], '2027-01-05'), '2026-12');
+  const key = (r) => `i:${r.isbn}`;
+  const ev = [
+    { day: '2026-10-09', type: 'nouveau', k: 'i:0', e: 'Kana', s: 'X', t: '1', to: '2026-11-04' },
+    // reporté deux fois : compte une seule fois, de la première à la dernière date (21 jours)
+    { day: '2026-10-20', type: 'date', k: 'i:1', e: 'Kana', s: 'Alpha', t: '3', from: '2026-11-04', to: '2026-11-18' },
+    { day: '2026-11-10', type: 'date', k: 'i:1', e: 'Kana', s: 'Alpha', t: '3', from: '2026-11-18', to: '2026-11-25' },
+    // aller-retour : ne compte pas
+    { day: '2026-10-21', type: 'date', k: 'i:2', e: 'Pika', s: 'Beta', t: '2', from: '2026-11-12', to: '2026-11-19' },
+    { day: '2026-10-28', type: 'date', k: 'i:2', e: 'Pika', s: 'Beta', t: '2', from: '2026-11-19', to: '2026-11-12' },
+    // avancé
+    { day: '2026-10-25', type: 'date', k: 'i:3', e: 'Pika', s: 'Gamma', t: '5', from: '2026-11-26', to: '2026-11-20' },
+    { day: '2026-11-02', type: 'retire', k: 'i:4', e: 'Kana', s: 'Delta', t: '1', from: '2026-11-11' },
+  ];
+  const manga = [
+    { date: '2026-11-04', editeur: 'Kana', serie: 'X', tome: '1', isbn: '0' },
+    { date: '2026-11-25', editeur: 'Kana', serie: 'Alpha', tome: '3', isbn: '1' },
+    { date: '2026-11-12', editeur: 'Pika', serie: 'Beta', tome: '2', isbn: '2' },
+    { date: '2026-11-20', editeur: 'Pika', serie: 'Gamma', tome: '5', isbn: '3' },
+    { date: '2026-11-27', editeur: 'Kana', serie: 'Epsilon', tome: '9', isbn: '5' },
+    { date: '2026-11-28', editeur: 'Kana', serie: 'Annulé', tome: '1', isbn: '6', statut: 'annule' },
+  ];
+  const ind = calculerIndice(ev, manga, '2026-12-06', key);
+  assert.deepEqual(ind.complets, ['2026-11']);
+  assert.equal(ind.publie, false, 'moins de 3 mois complets : pas encore publié');
+  const n = ind.mois['2026-11'];
+  assert.equal(n.suivis, 5, 'X, Alpha, Beta, Gamma, Epsilon (annulé exclu)');
+  assert.equal(n.reportes, 1); assert.equal(n.avances, 1); assert.equal(n.retard, 21); assert.equal(n.taux, 20);
+  assert.deepEqual(n.editeurs.map((e) => [e.e, e.suivis, e.reportes]), [['Kana', 3, 1], ['Pika', 2, 0]]);
+  assert.equal(n.series[0].s, 'Alpha');
+  assert.match(indiceCsv(ind), /2026-11;Tous;5;1;1;20;21/);
+  assert.equal(calculerIndice(ev, manga, '2027-02-06', key).publie, true, '3 mois complets (nov., déc., janv.) : publié');
+});
