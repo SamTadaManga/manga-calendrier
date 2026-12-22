@@ -499,6 +499,12 @@
  },
  "isbn": [],
  "conserver": {
+  "blue-lock": "remise en ligne le 22/12/2026 : faux positif du filtre par mots-clés, série grand public (validé par le propriétaire du site)",
+  "xxxholic": "remise en ligne le 22/12/2026 : faux positif du filtre par mots-clés, série grand public (validé par le propriétaire du site)",
+  "mashle": "remise en ligne le 22/12/2026 : faux positif du filtre par mots-clés, série grand public (validé par le propriétaire du site)",
+  "king-s-game": "remise en ligne le 22/12/2026 : faux positif du filtre par mots-clés, série grand public (validé par le propriétaire du site)",
+  "jagaaan": "remise en ligne le 22/12/2026 : faux positif du filtre par mots-clés, série grand public (validé par le propriétaire du site)",
+  "monster-musume": "remise en ligne le 22/12/2026 : faux positif du filtre par mots-clés, série grand public (validé par le propriétaire du site)",
   "hot-tails": "remise en ligne : faux positif probable du détecteur d'images (e : r18 0.92)",
   "cite-des-gemissements-la": "remise en ligne : faux positif probable du détecteur d'images (1 : r18 0.92)",
   "corps-du-delit-le": "remise en ligne : faux positif probable du détecteur d'images (5 : r18 0.92)",
