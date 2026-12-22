@@ -879,3 +879,12 @@ main select{min-height:44px;border:3px solid var(--ink)!important;border-radius:
 main .list.panel{border:3px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
 .chip-day{border-radius:8px}
 @media (max-width:560px){.cs-home .cs-card{flex-basis:120px}.cs-home .cs-cov{width:120px}}
+/* croix « ne plus suivre » : posée dans le coin de la couverture (le carrousel défile et coupait ce qui dépassait) */
+.cs-x{top:6px;right:6px;width:28px;height:28px;box-shadow:2px 2px 0 var(--ink)}
+.cs-track{padding-top:.6rem}
+/* Lien « /?s=série » : la carte réponse arrive juste après le chargement ; sa place est réservée pour que rien ne bouge (CLS) */
+.rep-s .rep-hero{align-items:flex-start}
+.rep-s #rep-card[hidden]{display:block;visibility:hidden;min-height:256px}
+@media (max-width:560px){.rep-s #rep-card[hidden]{min-height:520px}}
+/* Pied de page : liens assez grands et espacés pour le doigt (cible ≥ 24 px) */
+footer a{display:inline-block;min-height:24px;line-height:24px;padding:2px 0}

@@ -20,10 +20,26 @@
   function estTxt(e) { if (e.a === e.b) return 'en ' + moisFr(e.a); var pa = e.a.split('-'); return 'entre ' + MOIS[+pa[1] - 1] + (pa[0] === e.b.slice(0, 4) ? '' : ' ' + pa[0]) + ' et ' + moisFr(e.b); }
   function tomeLbl(t) { return t ? (/^\d/.test(t) ? 'le tome ' + t : t) : 'le prochain volume'; }
 
+  // Reconstitue le fichier compacté par le build (v: 2) : slug, éditeur, adresses de couvertures.
+  function deplier(j) {
+    if (!j || j.v !== 2 || j._d) return j;
+    var cv = j.cv || {}, ed = j.ed || [];
+    var slug = function (s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
+    var url = function (c, k) { if (!c) return ''; if (c === 's') return cv.s + k + '.webp'; if (c.slice(0, 2) === 's/') return cv.s + c.slice(2) + '.webp'; if (c.slice(0, 2) === 'i/') return cv.i + c.slice(2) + '.webp'; return c; };
+    for (var i = 0; i < j.r.length; i++) {
+      var x = j.r[i];
+      if (!x.k) x.k = slug(x.n);
+      x.e = typeof x.e === 'number' ? ed[x.e] || '' : (x.e || '');
+      x.a = x.a || ''; x.x = x.x || null;
+      x.c = url(x.c, x.k); if (x.c2) x.c2 = url(x.c2, x.k);
+    }
+    j._d = true;
+    return j;
+  }
   function load() {
     if (data) return Promise.resolve(data);
     if (!loading) loading = fetch('/data/reponses.json').then(function (r) { return r.json(); }).then(function (j) {
-      data = j;
+      data = deplier(j); j = data;
       for (var i = 0; i < j.r.length; i++) { var x = j.r[i]; x._n = norm(x.n); x._q = squash(x.n); x._a = norm(x.a); }
       return j;
     });

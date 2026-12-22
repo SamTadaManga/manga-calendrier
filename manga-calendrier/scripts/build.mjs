@@ -137,7 +137,7 @@ ${Object.entries(NL.extra).filter(([k, v]) => /^[\w.\[\]-]{1,60}$/.test(k) && ty
 <button type="submit" class="chip chip-go">Je m'abonne</button>
 <p class="muted nl-legal"><label><input type="checkbox" required> J'accepte de recevoir la newsletter de ${esc(config.siteName)} (un e-mail par semaine). Je peux me désabonner à tout moment depuis chaque e-mail. <a href="/mentions-legales/#newsletter">Données personnelles</a></label></p>
 </form>`;
-const THEME_BOOT = `<script>try{var t=localStorage.getItem('mc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>`;
+const THEME_BOOT = `<script>try{var t=localStorage.getItem('mc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}if(location.pathname==='/'&&/[?&]s=/.test(location.search))document.documentElement.className+=' rep-s'</script>`;
 
 const assetV = (f) => { try { return createHash('md5').update(readFileSync(path.join(SCRIPTS, f))).digest('hex').slice(0, 8); } catch { return '0'; } };
 const av = (f) => `/${f}?v=${assetV(f)}`;
@@ -1164,7 +1164,26 @@ ${AFFILIATE_ON && CATALOGUE_BUY ? `<p class="muted affil-note">Certains liens d'
       }
       // Modèles d'adresse des boutiques : la carte y remplace {i} par l'ISBN-10 (Amazon) ou le nom de la fiche (Ludum).
       const shopT = { ...(amz ? { a: buyUrl(amz, '9782723492430').replace(isbn10Of('9782723492430'), '{i}'), as: buyUrl(amz, '9791032700006').replace('9791032700006', '{i}') } : {}), ...(lud ? { l: `${lud.direct.base}{i}${lud.aff ? `?aff=${lud.aff}` : ''}` } : {}) };
-      write('data/reponses.json', JSON.stringify({ today, sh: shopT, r: rep }));
+      // Fichier compacté (~40 % plus léger) : adresses de couvertures raccourcies, éditeurs en table, slug omis quand il se déduit du nom.
+      // Le navigateur le reconstitue (deplier() dans reponse.js et suivies.js) : même contenu qu'avant pour l'affichage.
+      const ED = [...new Set(rep.map((x) => x.e).filter(Boolean))].sort();
+      const edIdx = new Map(ED.map((e, i) => [e, i]));
+      const court = (u) => {
+        if (COVER_BASE && u.startsWith(COVER_BASE) && u.endsWith('.webp')) return `s/${u.slice(COVER_BASE.length, -5)}`;
+        if (ISBN_BASE && u.startsWith(ISBN_BASE) && u.endsWith('.webp')) return `i/${u.slice(ISBN_BASE.length, -5)}`;
+        return u;
+      };
+      const compact = rep.map((x) => {
+        const o = { ...x };
+        if (o.c) { o.c = court(o.c); if (o.c === `s/${o.k}`) o.c = 's'; }
+        if (o.c2) o.c2 = court(o.c2);
+        if (o.e) o.e = edIdx.get(o.e); else delete o.e;
+        if (o.k === slugify(o.n)) delete o.k;
+        for (const f of ['a', 'c', 'nb', 'p']) if (!o[f]) delete o[f];
+        if (o.x === null) delete o.x;
+        return o;
+      });
+      write('data/reponses.json', JSON.stringify({ today, sh: shopT, v: 2, ed: ED, cv: { s: COVER_BASE, i: ISBN_BASE }, r: compact }));
     }
 
     // pages par lettre (240 séries par page)

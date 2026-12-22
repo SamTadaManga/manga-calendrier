@@ -901,7 +901,8 @@ test('accueil : tuiles de jours cliquables vers /semaine/, blocs du jour en carr
   assert.match(h, /id="rep-form"/);
   assert.match(h, /\/reponse\.js/);
   const rep = JSON.parse(readFileSync(path.join(out, 'data/reponses.json'), 'utf8'));
-  const alpha = rep.r.find((x) => x.k === 'serie-fictive-alpha');
+  assert.equal(rep.v, 2, 'fichier compacté');
+  const alpha = rep.r.find((x) => (x.k || x.n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')) === 'serie-fictive-alpha');
   assert.ok(alpha && alpha.x && alpha.x.d >= '2026-10-12' && ['c', 'a', 'e'].includes(alpha.x.s), 'réponse : prochain tome daté avec son statut');
   assert.ok(rep.sh && /\{i\}/.test(rep.sh.a) && /tag=prochaintome-21/.test(rep.sh.a), 'modèle d\'adresse Amazon avec le tag');
   assert.ok(rep.r.some((x) => x.ba || x.bi), 'des séries ont un bouton Amazon');
@@ -1906,7 +1907,8 @@ test('estimation du prochain tome : série régulière estimée, série en pause
   const out = path.join(tmp, 'out');
   execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], { env: { ...process.env, DATA_DIR: data, OUT_DIR: out, CONFIG_FILE: cfg, ARTICLES_DIR: path.join(tmp, 'a'), AUTO_DIR: path.join(tmp, 'b'), NOW: '2026-10-12T07:00:00Z' }, stdio: 'pipe' });
   const rep = JSON.parse(readFileSync(path.join(out, 'data/reponses.json'), 'utf8')).r;
-  const get = (k) => rep.find((x) => x.k === k);
+  const slugT = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const get = (k) => rep.find((x) => (x.k || slugT(x.n)) === k);
   assert.deepEqual(get('serie-reguliere').es, { a: '2026-11', b: '2026-12' }, 'fourchette autour de 90 jours après le dernier tome');
   assert.equal(get('serie-pause').es, undefined, 'série en pause : pas d\'estimation');
   assert.equal(get('serie-courte').es, undefined, 'moins de 3 tomes datés : pas d\'estimation');

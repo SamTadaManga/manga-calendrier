@@ -12,7 +12,23 @@
   function court(d) { var p = d.split('-'); return +p[2] + ' ' + MOIS[+p[1] - 1] + ' ' + p[0]; }
   function mois(ym) { var p = ym.split('-'); return MOIS[+p[1] - 1] + ' ' + p[0]; }
   var donnees = null;
-  function charger() { if (!donnees) donnees = (window.ptRepLoad ? window.ptRepLoad() : fetch('/data/reponses.json').then(function (r) { return r.json(); })).then(function (j) { var m = {}; j.r.forEach(function (x) { m[x.k] = x; }); return m; }).catch(function () { return {}; }); return donnees; }
+  // Reconstitue le fichier compacté par le build (v: 2) : slug, éditeur, adresses de couvertures.
+  function deplier(j) {
+    if (!j || j.v !== 2 || j._d) return j;
+    var cv = j.cv || {}, ed = j.ed || [];
+    var slug = function (s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
+    var url = function (c, k) { if (!c) return ''; if (c === 's') return cv.s + k + '.webp'; if (c.slice(0, 2) === 's/') return cv.s + c.slice(2) + '.webp'; if (c.slice(0, 2) === 'i/') return cv.i + c.slice(2) + '.webp'; return c; };
+    for (var i = 0; i < j.r.length; i++) {
+      var x = j.r[i];
+      if (!x.k) x.k = slug(x.n);
+      x.e = typeof x.e === 'number' ? ed[x.e] || '' : (x.e || '');
+      x.a = x.a || ''; x.x = x.x || null;
+      x.c = url(x.c, x.k); if (x.c2) x.c2 = url(x.c2, x.k);
+    }
+    j._d = true;
+    return j;
+  }
+  function charger() { if (!donnees) donnees = (window.ptRepLoad ? window.ptRepLoad() : fetch('/data/reponses.json').then(function (r) { return r.json(); }).then(deplier)).then(function (j) { var m = {}; j.r.forEach(function (x) { m[x.k] = x; }); return m; }).catch(function () { return {}; }); return donnees; }
   function vignette(x, nom) {
     var box = h('span', { cls: 'cs-cov' });
     var urls = [x && x.c, x && x.c2].filter(function (u) { return u && /^(https:\/\/|\/cdn-cgi\/)/.test(u); });
