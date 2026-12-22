@@ -853,3 +853,6 @@ ul.hscroll .tile-body>.t-shops{padding-top:4px}
 .cs-nav{flex:none;width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;background:var(--brand);color:#111;font-size:1.4rem;line-height:1;cursor:pointer}
 @media (max-width:560px){.cs-nav{display:none}.cs-card{flex-basis:116px}.cs-cov{width:116px}}
 .cs-cov.no-cov{display:flex;background:var(--brand) radial-gradient(rgba(17,17,17,.18) 1px,transparent 1.5px);background-size:6px 6px;color:#111}
+/* Accueil : tout ce qui suit le premier écran est centré sur la même largeur que le titre et la carte */
+.rep-hero ~ *{width:min(100%,52rem);margin-left:auto;margin-right:auto}
+.rep-after{max-width:none}
