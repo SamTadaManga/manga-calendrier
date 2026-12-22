@@ -821,3 +821,13 @@ ul.hscroll .tile-body>.t-shops{padding-top:4px}
 .rep-act .rep-shop{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;font-size:1rem;font-weight:750;text-decoration:none;border:2px solid var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--ink)}
 .rep-act .rep-shop.s-amazon{background:var(--brand);color:#111}
 .rep-act .rep-shop.s-ludum{background:var(--panel);color:var(--ink)}
+/* Carte réponse : numéro du tome en grand, lisible au premier coup d'œil */
+.rep-txt{position:relative}
+.rep-num{float:right;display:flex;flex-direction:column;align-items:center;margin:0 0 .6rem 1rem;padding:.35rem .9rem .45rem;background:var(--brand) radial-gradient(rgba(17,17,17,.2) 1px,transparent 1.5px);background-size:6px 6px;color:#111;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(2deg);line-height:1}
+.rep-num-l{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.rep-num-n{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,6vw,3.6rem);letter-spacing:-.03em;margin-top:.1rem}
+.rep-num-n::before{content:"T.";font-size:.42em;margin-right:.08em;vertical-align:.95em}
+.rep-num-old{background:var(--panel);color:var(--ink)}
+.rep-sug-t{color:var(--ink);font-weight:800}
+.rep-sug li.on .rep-sug-t,.rep-sug li:hover .rep-sug-t{color:#111}
+@media (max-width:560px){.rep-num{float:none;flex-direction:row;align-items:baseline;gap:.5rem;width:max-content;margin:.2rem 0 .7rem}.rep-num-n{font-size:2.4rem}}

@@ -28,7 +28,9 @@ async function main() {
   const fichier = path.join(P.dataDir, 'adulte-purge.json');
   let etat = { faits: [] };
   try { etat = { faits: [], ...JSON.parse(readFileSync(fichier, 'utf8')) }; } catch {}
+  // faits = historique complet des suppressions (le site s'en sert pour savoir quelles images n'existent plus)
   const faits = new Set(etat.faits);
+  const nouveaux = new Set();
   const reste = clesAPurger(P.dataDir).filter((k) => !faits.has(k));
   console.log(`${reste.length} couvertures adultes à supprimer de R2 (déjà faites : ${faits.size}).`);
   const e = process.env;
@@ -37,10 +39,11 @@ async function main() {
   const r2 = r2Client({ accountId: e.R2_ACCOUNT_ID, bucket: e.R2_BUCKET, accessKey: e.R2_ACCESS_KEY_ID, secretKey: e.R2_SECRET_ACCESS_KEY });
   let ok = 0, ko = 0;
   for (const k of reste) {
-    try { await r2.del(k); faits.add(k); ok++; } catch (err) { ko++; if (ko < 5) console.error(`${k} : ${err.message}`); if (ko > 20) break; }
+    try { await r2.del(k); faits.add(k); nouveaux.add(k); ok++; } catch (err) { ko++; if (ko < 5) console.error(`${k} : ${err.message}`); if (ko > 20) break; }
   }
   // La liste des couvertures faites ne doit plus contenir ces tomes (sinon ils seraient considérés comme déjà couverts si le classement change)
-  const isbnFaits = new Set([...faits].filter((k) => k.startsWith('isbn/')).map((k) => k.slice(5, 18)));
+  // seulement les tomes supprimés à l'instant : ceux d'avant ont déjà été retirés, et ceux re-téléchargés depuis (séries rétablies) existent bien
+  const isbnFaits = new Set([...nouveaux].filter((k) => k.startsWith('isbn/')).map((k) => k.slice(5, 18)));
   try {
     const cf = path.join(P.dataDir, 'couvertures-isbn.json');
     const c = JSON.parse(readFileSync(cf, 'utf8'));

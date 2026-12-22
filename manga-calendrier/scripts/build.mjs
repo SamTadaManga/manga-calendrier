@@ -807,7 +807,7 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
   const COVER_BASE = (() => { const u = typeof config.catalogueCovers === 'string' ? config.catalogueCovers.trim() : ''; return /^https:\/\/[^\s"<>]+$/.test(u) ? u.replace(/\/?$/, '/') : ''; })();
   const COVER_ISBN = new Map(manga.filter((r) => r.isbn && /^https:\/\//.test(r.cover || '')).map((r) => [r.isbn, r.cover]));
   // Couverture de série : series/<k>.webp ; si ce fichier manque dans R2 (data/couvertures-controle.json), repli sur la couverture du premier tome rangée dans R2 (isbn/<isbn>.webp).
-  const bnfCover = (c) => (showCovers && COVER_BASE ? (couvertureRepli(c) || `${COVER_BASE}${c.k}.webp`) : '');
+  const bnfCover = (c) => { if (!showCovers || !COVER_BASE) return ''; const r = couvertureRepli(c); return r === 'aucune' ? '' : (r || `${COVER_BASE}${c.k}.webp`); };
   for (const S of seriesList) { // une série du calendrier et la même dans le catalogue : même page
     const c = BNF.byK.get(S.k) || S.rows.map((r) => BNF.byIsbn.get(r.isbn)).find(Boolean);
     if (c && !c.page) { c.page = S.k; S.cat = c; }
@@ -825,12 +825,26 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
   // Les autres éditions (réimpressions) sont dans un menu déroulant, sans JavaScript.
   const ISBN_BASE = COVER_BASE ? COVER_BASE.replace(/series\/?$/, 'isbn/') : '';
   const ISBN_R2 = (() => { try { return new Set(JSON.parse(readFileSync(path.join(P.dataDir, 'couvertures-isbn.json'), 'utf8')).done || []); } catch { return new Set(); } })();
-  const CTRL_VUS = (() => { try { return JSON.parse(readFileSync(path.join(P.dataDir, 'couvertures-controle.json'), 'utf8')).vus || {}; } catch { return {}; } })();
+  // Inventaire des images R2, corrigé des suppressions de la purge 18+ (data/adulte-purge.json) : une image supprimée n'existe plus,
+  // même si l'inventaire l'avait vue avant ; une couverture de tome re-téléchargée depuis (couvertures-isbn.json) compte de nouveau.
+  const CTRL_VUS = (() => {
+    let vus = {};
+    try { vus = JSON.parse(readFileSync(path.join(P.dataDir, 'couvertures-controle.json'), 'utf8')).vus || {}; } catch { return {}; }
+    try {
+      for (const k of JSON.parse(readFileSync(path.join(P.dataDir, 'adulte-purge.json'), 'utf8')).faits || []) {
+        const cle = String(k).replace(/\.webp$/, '');
+        if (cle.startsWith('isbn/') && ISBN_R2.has(cle.slice(5))) continue;
+        vus[cle] = null;
+      }
+    } catch { /* pas de purge */ }
+    return vus;
+  })();
   const CTRL_OK = Object.keys(CTRL_VUS).length > 0;
   const couvertureRepli = (c) => {
-    if (!ISBN_BASE || !CTRL_OK || CTRL_VUS[`series/${c.k}`]) return '';
+    if (!ISBN_BASE || !CTRL_OK || CTRL_VUS[`series/${c.k}`] || !(`series/${c.k}` in CTRL_VUS)) return '';
     const tomes = (c.v || []).filter((v) => ISBN_R2.has(v[1]) || CTRL_VUS[`isbn/${v[1]}`]).sort((a, b) => (Number(a[0]) || 1e6) - (Number(b[0]) || 1e6));
-    return tomes.length ? `${ISBN_BASE}${tomes[0][1]}.webp` : '';
+    // image de série absente et aucun tome en R2 : pas d'adresse (sinon l'image renvoie une erreur 404)
+    return tomes.length ? `${ISBN_BASE}${tomes[0][1]}.webp` : 'aucune';
   };
   const isbn10 = (i) => { if (!/^978\d{10}$/.test(i)) return ''; const d = i.slice(3, 12); let t = 0; for (let k = 0; k < 9; k++) t += (10 - k) * Number(d[k]); const c = (11 - (t % 11)) % 11; return d + (c === 10 ? 'X' : c); };
   // Sources par ISBN, dans l'ordre : couverture de l'éditeur (calendrier), Amazon.fr, Open Library. Le navigateur passe à la suivante si l'image manque.

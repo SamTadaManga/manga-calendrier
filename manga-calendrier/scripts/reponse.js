@@ -62,7 +62,7 @@
       couverture(th, x, 32, 48, '');
       li.appendChild(th);
       li.appendChild(h('strong', 'rep-nm', x.n));
-      li.appendChild(h('span', 'muted', x.x ? (x.x.t ? 'tome ' + x.x.t + ' · ' : '') + frShort(x.x.d) : x.es ? 'estimé ' + estTxt(x.es) : (x.nb ? x.nb + (x.nb > 1 ? ' tomes parus' : ' tome paru') : '')));
+      var meta = h('span', 'muted'); var esT = !x.x && x.es && x.l && /^\d+$/.test(String(x.l.t || '')) ? String(+x.l.t + 1) : ''; if (x.x && x.x.t) meta.appendChild(h('b', 'rep-sug-t', (/^\d/.test(x.x.t) ? 'tome ' : '') + x.x.t)); else if (esT) meta.appendChild(h('b', 'rep-sug-t', 'tome ' + esT + ' · ')); li.appendChild(meta); meta.appendChild(document.createTextNode(x.x ? (x.x.t ? ' · ' : '') + frShort(x.x.d) : x.es ? 'estimé ' + estTxt(x.es) : (x.nb ? x.nb + (x.nb > 1 ? ' tomes parus' : ' tome paru') : '')));
       li.addEventListener('mousedown', function (e) { e.preventDefault(); choose(x); });
       sug.appendChild(li);
     });
@@ -107,10 +107,24 @@
     var cv = h('span', 'rep-cover');
     couverture(cv, x, 120, 180, 'Couverture de ' + x.n);
     wrap.appendChild(cv);
+    var today = data.today;
     var t = h('div', 'rep-txt');
     t.appendChild(h('p', 'rep-serie', x.n + (x.e ? ' · ' + x.e : '')));
+    // Numéro du tome en grand : tome annoncé, sinon le suivant du dernier paru (estimation), sinon le dernier paru.
+    var num = '', lib = '';
+    var court = function (v) { v = String(v || '').trim(); return v && v.length <= 7 ? v.replace(/^tome\s*/i, '') : ''; };
+    if (x.x && court(x.x.t)) { num = court(x.x.t); lib = x.x.d > today ? 'Prochain tome' : 'Nouveau tome'; }
+    else if (x.l && /^\d+$/.test(String(x.l.t || ''))) {
+      if (x.es) { num = String(+x.l.t + 1); lib = 'Prochain tome'; } else { num = String(x.l.t); lib = 'Dernier paru'; }
+    }
+    if (num) {
+      var badge = h('div', 'rep-num' + (lib === 'Dernier paru' ? ' rep-num-old' : ''));
+      badge.appendChild(h('span', 'rep-num-l', lib));
+      badge.appendChild(h('b', 'rep-num-n', num));
+      badge.setAttribute('aria-label', lib + ' : tome ' + num);
+      t.appendChild(badge);
+    }
     var ans = h('p', 'rep-ans');
-    var today = data.today;
     if (x.x) {
       var st = x.x.s === 'c' ? 'Date confirmée par l\'éditeur' : x.x.s === 'a' ? 'Date prévue au planning de l\'éditeur, peut encore bouger' : 'Date estimée, peut encore bouger';
       var lbl = tomeLbl(x.x.t);
