@@ -1873,3 +1873,12 @@ test('API publique : fichiers générés et routes du Worker', async () => {
   const r = await repondre(new Request('https://exemple.fr/api/v1/sorties', { method: 'POST' }), env); assert.equal(r.status, 405);
   for (const t of Object.values(JSON.parse(f.get('_api/s/' + (await import('../worker/api-lib.js')).fichierSerie('serie-a').match(/(\d+)\.json/)[1] + '.json') || '{}'))) assert.ok(!('cover' in t));
 });
+
+test('collecte BDbase : numéro de tome au milieu du titre recoupé avec les séries connues', async () => {
+  const { splitKnownSeries } = await import('../scripts/collectors.mjs');
+  const known = new Set(['one-punch man', 'mob psycho 100']);
+  const k = (s) => known.has(s.toLowerCase());
+  assert.deepEqual(splitKnownSeries('One-Punch Man 36 Incertitude', k), { serie: 'One-Punch Man', tome: '36', titre: 'One-Punch Man 36 Incertitude' });
+  assert.equal(splitKnownSeries('Mob Psycho 100', k), null, 'un nombre qui fait partie du nom n\'est pas un tome');
+  assert.equal(splitKnownSeries('Série Inconnue 4 Titre', k), null, 'série inconnue : pas de découpage');
+});

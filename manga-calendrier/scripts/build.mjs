@@ -830,6 +830,8 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
     return `<div class="carousel" role="region" aria-label="Tomes de ${esc(c.n)}" tabindex="0"><ul class="sgrid carousel-track cat-car">${(() => { const pend = [...holes].sort((a, b) => a - b); const out = []; for (const g of groups.values()) { const t = Number(g[0][0]) || 0; while (t && pend.length && pend[0] < t) out.push(missCard(c, pend.shift())); out.push(card(g)); } for (const n of pend) out.push(missCard(c, n)); return out.join(''); })()}</ul></div>`;
   };
   const numTome = (v) => Number(String(v[0] || '').replace(/\D/g, '')) || 0;
+  /** Nombre de tomes distincts : la BnF a souvent plusieurs ISBN pour un même tome (réimpressions, couvertures spéciales, coffrets). One Piece : 225 ISBN, ~110 tomes. */
+  const nbTomes = (vols) => new Set(vols.map((v) => (String(v[0] || '').trim() ? `t:${String(v[0]).trim().toLowerCase()}` : `i:${v[1]}`))).size;
   /** Tomes du catalogue pas encore sortis : année à venir, numéro au-delà du prochain tome du calendrier, ou sans année et au-delà du dernier tome daté (ajouts des libraires : ISBN réservé, pas de date). */
   const enAttente = (vols, premierAVenir = Infinity) => {
     const an = Number(String(today).slice(0, 4));
@@ -852,7 +854,7 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
     const { pend, sortis } = etatCat(S);
     const vols = sortis.filter((v) => !known.has(v[1]));
     const att = pendBox(S.cat, pend.filter((v) => !known.has(v[1])));
-    return (vols.length ? `<h2>Tous les tomes parus en France</h2><p class="muted">${esc(plural(sortis.length, 'tome', 'tomes'))} au catalogue${S.cat.e ? ` (${esc(S.cat.e)})` : ''}. Source : <a href="https://catalogue.bnf.fr" rel="noopener nofollow">BnF</a>.</p>${volList(S.cat, vols, holesOf(S.cat, S.rows.map((r) => Number(r.tome))))}` : '') + att;
+    return (vols.length ? `<h2>Tous les tomes parus en France</h2><p class="muted">${esc(plural(nbTomes(sortis), 'tome', 'tomes'))} au catalogue${S.cat.e ? ` (${esc(S.cat.e)})` : ''}. Source : <a href="https://catalogue.bnf.fr" rel="noopener nofollow">BnF</a>.</p>${volList(S.cat, vols, holesOf(S.cat, S.rows.map((r) => Number(r.tome))))}` : '') + att;
   };
 
   searchSeries = seriesList.map((S) => ({ n: S.name, u: `/serie/${S.k}/`, d: S.next ? `${S.next.tome ? `tome ${S.next.tome} · ` : ''}${frShort(S.next.date)}` : '', a: [S.editeur, ...((infoOf(S.name) || {}).au || [])].filter(Boolean).join(' '), c: showCovers ? (([...S.rows].reverse().find((r) => /^https:\/\//.test(r.cover || '')) || {}).cover || '') : '', x: [S.editeur, S.rows.filter((r) => r.date >= today).length ? `${S.rows.filter((r) => r.date >= today).length} tome(s) à venir` : 'rien d\'annoncé'].filter(Boolean).join(' · ') }));
@@ -978,7 +980,7 @@ ${upcoming.length ? `<h2>À venir</h2><ul class="vgrid">${upcoming.map((r) => vo
 ${past.length ? `<h2>Déjà parus</h2><ul class="vgrid">${past.map((r) => volTile(r, r === buyRow)).join('')}</ul>` : ''}
 ${catBox(S)}
 ${historyBox(S)}
-${(() => { const tot = Math.max(etatCat(S).sortis.length, past.length); return `<section class="faq faq-serie"><h2>Questions fréquentes sur ${esc(S.name)}</h2><h3>Quand sort le prochain tome de ${esc(S.name)} ?</h3><p>${lead.replace(/<[^>]+>/g, '')}</p>${tot ? `<h3>Combien de tomes de ${esc(S.name)} sont parus en France ?</h3><p>${esc(plural(tot, 'tome est paru', 'tomes sont parus'))} en France${S.editeur ? ` chez ${esc(S.editeur)}` : ''}${lastOut ? `, le dernier étant ${lastOut.tome ? `le tome ${esc(lastOut.tome)}` : 'le dernier volume'} (${esc(frShort(lastOut.date))})` : ''}.</p>` : ''}</section>`; })()}
+${(() => { const tot = Math.max(nbTomes(etatCat(S).sortis), past.length); return `<section class="faq faq-serie"><h2>Questions fréquentes sur ${esc(S.name)}</h2><h3>Quand sort le prochain tome de ${esc(S.name)} ?</h3><p>${lead.replace(/<[^>]+>/g, '')}</p>${tot ? `<h3>Combien de tomes de ${esc(S.name)} sont parus en France ?</h3><p>${esc(plural(tot, 'tome est paru', 'tomes sont parus'))} en France${S.editeur ? ` chez ${esc(S.editeur)}` : ''}${lastOut ? `, le dernier étant ${lastOut.tome ? `le tome ${esc(lastOut.tome)}` : 'le dernier volume'} (${esc(frShort(lastOut.date))})` : ''}.</p>` : ''}</section>`; })()}
 ${relatedBox(S)}
 ${AFFILIATE_ON && (GOODIES_ON || S.rows.some((r) => isIsbn13(r.isbn))) ? `<p class="muted affil-note">Certains liens d'achat sont des liens d'affiliation : ils ne changent pas le prix pour toi, mais peuvent rapporter une petite commission au site. <a href="/mentions-legales/#affiliation">En savoir plus</a></p>` : ''}
 <p class="more">${S.editeur && slugify(S.editeur) ? `<a href="/editeur/${slugify(S.editeur)}/">Autres sorties ${esc(S.editeur)}</a> · ` : ''}<a href="/sorties-manga/${monthSlug((n || S.rows[S.rows.length - 1]).date.slice(0, 7))}/">Toutes les sorties du mois</a> · <a href="/series/">Toutes les séries</a>${reportLink() ? ` · ${reportLink('Une date est fausse ? Signale-le')}` : ''}</p>`,
@@ -996,7 +998,7 @@ ${AFFILIATE_ON && (GOODIES_ON || S.rows.some((r) => isIsbn13(r.isbn))) ? `<p cla
       const { pend, sortis } = enAttente(c.v);
       const [y0, y1] = yearsOf({ ...c, v: sortis.length ? sortis : c.v });
       const years = y0 ? (y0 === y1 ? ` en ${y0}` : ` de ${y0} à ${y1}`) : '';
-      const n = sortis.length;
+      const n = nbTomes(sortis);
       const others = (c.p || []).length ? ` Aussi publié chez ${(c.p || []).map(esc).join(', ')}.` : '';
       const i = idxOf.get(c.k);
       const same = byName.filter((o, j) => o.e && o.e === c.e && j !== i).slice(0, 0);
@@ -1038,7 +1040,7 @@ ${AFFILIATE_ON && CATALOGUE_BUY ? `<p class="muted affil-note">Certains liens d'
       if (n >= CAT_MIN) SEO_URLS.push(`/serie/${c.k}/`);
     }
     // index de recherche : [nom, adresse, éditeur, nombre de tomes]
-    searchCatalogue = byName.map((c) => [c.n, c.k, c.e || '', enAttente(c.v).sortis.length]);
+    searchCatalogue = byName.map((c) => [c.n, c.k, c.e || '', nbTomes(enAttente(c.v).sortis)]);
     // Refonte, étape 2 : index des réponses de l'accueil (« Quand sort le prochain tome de… ? »), chargé à la demande par reponse.js.
     // Une entrée par série : n nom, k adresse, e éditeur, a autres noms et auteurs, nb tomes parus, c couverture,
     // x prochain tome { t, d, s : c(onfirmée) | a(nnoncée) | e(stimée), b lien Amazon si sortie sous 30 jours }, l dernier tome paru { t, d (date) ou y (année) }.
@@ -1055,7 +1057,7 @@ ${AFFILIATE_ON && CATALOGUE_BUY ? `<p class="muted affil-note">Certains liens d'
         rep.push({
           n: S.name, k: S.k, e: S.editeur || '',
           a: [S.cat && S.cat.n !== S.name ? S.cat.n : '', ...((infoOf(S.name) || {}).au || [])].filter(Boolean).join(' '),
-          nb: Math.max(sortis.length, past.length),
+          nb: Math.max(nbTomes(sortis), past.length),
           p: (infoOf(S.name) || {}).p || (adaptations[S.k]?.a || []).length * 1000, // en attendant la popularité AniList : chaque adaptation animée (saison, film) vaut un bonus
           c: S.cat ? bnfThumb(S.cat, 200) : ((n && /^https:\/\//.test(n.cover || '')) ? n.cover : ''),
           x: n ? { t: n.tome || '', d: n.date, s: stCode(n), b: amz && isIsbn13(n.isbn) && hasLink(amz, n.isbn) && n.date <= addDays(today, 30) ? buyUrl(amz, n.isbn) : '' } : null,
@@ -1064,15 +1066,15 @@ ${AFFILIATE_ON && CATALOGUE_BUY ? `<p class="muted affil-note">Certains liens d'
       }
       for (const c of catOnly) {
         const { sortis } = enAttente(c.v);
-        rep.push({ n: c.n, k: c.k, e: c.e || '', a: '', nb: sortis.length, p: (infoOf(c.n) || {}).p || (adaptations[c.k]?.a || []).length * 1000, c: bnfThumb(c, 200), x: null, l: lastVol(sortis) });
+        rep.push({ n: c.n, k: c.k, e: c.e || '', a: '', nb: nbTomes(sortis), p: (infoOf(c.n) || {}).p || (adaptations[c.k]?.a || []).length * 1000, c: bnfThumb(c, 200), x: null, l: lastVol(sortis) });
       }
       write('data/reponses.json', JSON.stringify({ today, r: rep }));
     }
 
     // pages par lettre (240 séries par page)
     const everyone = [
-      ...seriesList.map((S) => ({ k: S.k, n: S.name, e: S.editeur, count: S.cat ? Math.max(etatCat(S).sortis.length + S.rows.filter((r) => r.date >= today).length, S.rows.length) : S.rows.length, sub: S.next ? `${S.next.tome ? `T${S.next.tome} · ` : ''}${frShort(S.next.date)}` : '', nd: S.next ? S.next.date : '', reel: [...S.rows].some((r) => /^https:\/\//.test(r.cover || '')), cover: (([...S.rows].reverse().find((r) => /^https:\/\//.test(r.cover || '')) || {}).cover) || (S.cat ? bnfThumb(S.cat, 300) : ''), live: true })),
-      ...byName.map((c) => ({ k: c.k, n: c.n, e: c.e, count: enAttente(c.v).sortis.length, sub: '', cover: bnfThumb(c, 300), live: false })),
+      ...seriesList.map((S) => ({ k: S.k, n: S.name, e: S.editeur, count: S.cat ? Math.max(nbTomes(etatCat(S).sortis) + S.rows.filter((r) => r.date >= today).length, S.rows.length) : S.rows.length, sub: S.next ? `${S.next.tome ? `T${S.next.tome} · ` : ''}${frShort(S.next.date)}` : '', nd: S.next ? S.next.date : '', reel: [...S.rows].some((r) => /^https:\/\//.test(r.cover || '')), cover: (([...S.rows].reverse().find((r) => /^https:\/\//.test(r.cover || '')) || {}).cover) || (S.cat ? bnfThumb(S.cat, 300) : ''), live: true })),
+      ...byName.map((c) => ({ k: c.k, n: c.n, e: c.e, count: nbTomes(enAttente(c.v).sortis), sub: '', cover: bnfThumb(c, 300), live: false })),
     ].sort((a, b) => nomTri(a.n).localeCompare(nomTri(b.n), 'fr') || a.n.localeCompare(b.n, 'fr'));
     const groups = new Map();
     for (const x of everyone) { const L = letterKey(x.n); if (!groups.has(L)) groups.set(L, []); groups.get(L).push(x); }

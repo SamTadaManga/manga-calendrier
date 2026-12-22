@@ -55,7 +55,11 @@
     input.setAttribute('aria-expanded', items.length ? 'true' : 'false');
     items.forEach(function (x, i) {
       var li = h('li'); li.setAttribute('role', 'option'); li.id = 'rep-o' + i;
-      li.appendChild(h('strong', '', x.n));
+      /* couverture (tome 1 de la série) à gauche du nom ; repli neutre si l'image manque */
+      var th = h('span', 'rep-th');
+      if (x.c && /^(https:\/\/|\/cdn-cgi\/)/.test(x.c)) { var ti = h('img'); ti.src = x.c; ti.alt = ''; ti.width = 32; ti.height = 48; ti.loading = 'lazy'; ti.decoding = 'async'; ti.referrerPolicy = 'no-referrer'; ti.onerror = function () { this.remove(); }; th.appendChild(ti); }
+      li.appendChild(th);
+      li.appendChild(h('strong', 'rep-nm', x.n));
       li.appendChild(h('span', 'muted', x.x ? (x.x.t ? 'tome ' + x.x.t + ' · ' : '') + frShort(x.x.d) : (x.nb ? x.nb + (x.nb > 1 ? ' tomes parus' : ' tome paru') : '')));
       li.addEventListener('mousedown', function (e) { e.preventDefault(); choose(x); });
       sug.appendChild(li);

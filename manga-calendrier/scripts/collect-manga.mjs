@@ -6,10 +6,10 @@
 // Test hors ligne : COLLECT_FIXTURES=test/fixtures/publishers node scripts/collect-manga.mjs
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { paths, now, parisKey, addDays, loadManga } from './lib.mjs';
+import { paths, now, parisKey, addDays, loadManga, slugify } from './lib.mjs';
 import { readChanges, updateChanges, serializeChanges } from './changes.mjs';
 import { recordStatus } from './status.mjs';
-import { parseHachette, parseKana, parseKioon, parseAkata, parseDrupalEditeur, parseKazeProducts, parseBdbaseList, parseBdbaseFiche, robotsAllows } from './collectors.mjs';
+import { parseHachette, parseKana, parseKioon, parseAkata, parseDrupalEditeur, parseKazeProducts, parseBdbaseList, parseBdbaseFiche, robotsAllows, splitKnownSeries } from './collectors.mjs';
 
 const P = paths();
 const today = parisKey(now());
@@ -81,6 +81,15 @@ async function drupalRun(editeur, origin) {
 
 // Kurokawa, Meian, Mangetsu : pas de planning exploitable chez eux, on passe par la page éditeur de BDbase.
 // Les fiches (date, ISBN) sont mémorisées dans data/bdbase-fiches.json et relues au plus une fois par semaine.
+// Séries connues (catalogue BnF + calendrier) : servent à recouper « Série 36 Titre » quand BDbase ne donne pas le tome à part.
+let KNOWN = null;
+function knownSeries() {
+  if (KNOWN) return KNOWN;
+  KNOWN = new Set();
+  try { for (const c of JSON.parse(readFileSync(path.join(P.dataDir, 'catalogue-bnf.json'), 'utf8')).series || []) KNOWN.add(c.k); } catch { /* sans catalogue */ }
+  try { for (const r of loadManga(path.join(P.dataDir, 'manga.csv'))) if (r.tome) KNOWN.add(slugify(r.serie)); } catch { /* sans calendrier */ }
+  return KNOWN;
+}
 async function bdbaseRun(editeur, slug, match = editeur) {
   const html = await get(`https://www.bdbase.fr/editeurs/${slug}`);
   if (!html) return [];
@@ -97,7 +106,11 @@ async function bdbaseRun(editeur, slug, match = editeur) {
       const row = page ? parseBdbaseFiche(page, { editeur, match }) : null;
       if (row) { hit = { vu: today, row }; cache[card.path] = hit; }
     }
-    if (hit?.row?.editeur === editeur) rows.push(hit.row);
+    if (hit?.row?.editeur === editeur) {
+      const row = { ...hit.row };
+      if (!row.tome) { const sp = splitKnownSeries(row.serie, (s) => knownSeries().has(slugify(s))); if (sp) Object.assign(row, sp); }
+      rows.push(row);
+    }
   }
   for (const k of Object.keys(cache)) if (cache[k].vu < addDays(today, -60)) delete cache[k];
   mkdirSync(P.dataDir, { recursive: true });

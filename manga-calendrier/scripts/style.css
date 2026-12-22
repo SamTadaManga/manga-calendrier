@@ -754,3 +754,7 @@ ul.hscroll .tile-body>.t-shops{padding-top:4px}
 .rep-act .follow{position:static;min-height:44px;padding:4px 16px;font-size:1rem}
 .rep-affil{font-size:.8rem;margin:.6rem 0 0}
 @media (max-width:560px){.rep-in{flex-direction:column}.rep-cover{width:96px}.rep-ans{font-size:1.15rem}}
+.rep-sug li{align-items:center}
+.rep-th{flex:none;width:32px;height:48px;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--paper) repeating-linear-gradient(135deg,transparent 0 6px,rgba(127,127,127,.15) 6px 8px)}
+.rep-th img{display:block;width:100%;height:100%;object-fit:cover}
+.rep-nm{flex:1;min-width:0}
