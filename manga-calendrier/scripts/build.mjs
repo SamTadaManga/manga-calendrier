@@ -1509,7 +1509,24 @@ ${tableEd.map((e) => `<tr><td>${esc(e.e)}</td><td>${e.suivis}</td><td>${e.report
 ${x.series.length ? `<h2>Les tomes les plus décalés</h2><ul class="list panel">${x.series.map((t) => `<li><a href="/serie/${esc(slugify(t.s))}/">${esc(t.s)}${t.t ? ` tome ${esc(t.t)}` : ''}</a> <span class="muted">(${esc(t.e)})</span> : repoussé de ${t.jours} jours, du ${esc(frShort(t.from))} au ${esc(frShort(t.to))}</li>`).join('')}</ul>` : ''}`;
       };
       const ed = IND.edition || IND.complets[IND.complets.length - 1];
+      // Données structurées « Dataset » : l'indice est un jeu de données ouvert (CSV + API), repérable par Google Dataset Search
+      const indiceLd = siteUrlOk ? `<script type="application/ld+json">${JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'Dataset',
+        name: 'Indice des reports des éditeurs de manga en France',
+        description: `Chaque mois, la part des tomes de manga dont la date de sortie prévue en France a été repoussée, éditeur par éditeur, avec le retard moyen en jours et les tomes avancés. Relevé quotidien des plannings officiels de Glénat, Kana, Pika, Ki-oon, Akata, Delcourt, Soleil, Kazé, Kurokawa, Meian, Mangetsu et Panini Manga. Dernière édition : ${moisLong(ed)}.`,
+        url: `${base}/indice-des-reports/`,
+        creator: { '@type': 'Organization', name: config.siteName, url: `${base}/` },
+        isAccessibleForFree: true, inLanguage: 'fr', spatialCoverage: 'France',
+        temporalCoverage: `${IND.complets[0]}/${ed}`, dateModified: today,
+        keywords: ['manga', 'dates de sortie', 'reports', 'éditeurs', 'France'],
+        variableMeasured: ['Tomes suivis', 'Tomes reportés', 'Taux de report', 'Retard moyen en jours', 'Tomes avancés'],
+        distribution: [
+          { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${base}/indice-des-reports/donnees.csv` },
+          { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${base}/api/v1/indice` },
+        ],
+      }).replace(/</g, '\\u003c')}</script>` : '';
       page('/indice-des-reports/', {
+        extraHead: indiceLd,
         title: `Indice des reports manga : ${moisLong(ed)}`,
         description: `Fiabilité des dates de sortie manga en France : ${pct(IND.mois[ed].taux)} des tomes prévus en ${moisLong(ed)} ont été repoussés. Classement des éditeurs, retard moyen, tomes les plus décalés.`,
         body: `${corps(ed, false)}
