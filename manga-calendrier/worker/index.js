@@ -12,7 +12,7 @@
 import { Audience, BOT, cleanEvent, parisParts, shiftDay } from './audience.js';
 import { TABLEAU } from './tableau.js';
 import { repondre as repondreApi } from './api.js';
-import { compte } from './compte.js';
+import { compte, purgerInactifs } from './compte.js';
 import { envoyerAlertes, CRON_ALERTES } from './alertes.js';
 
 export { Audience };
@@ -125,7 +125,12 @@ import { declencher, lancer } from './planification.js';
 
 export default {
   // Déclencheurs horaires (wrangler.jsonc : triggers.crons) : voir planification.js
-  async scheduled(event, env, ctx) { ctx.waitUntil(event.cron === CRON_ALERTES ? envoyerAlertes(env, { now: new Date(event.scheduledTime || Date.now()) }) : declencher(event, env)); },
+  async scheduled(event, env, ctx) {
+    const now = new Date(event.scheduledTime || Date.now());
+    // le matin : alertes e-mail, puis comptes inactifs (prévenance à ~23 mois, suppression 30 jours après)
+    if (event.cron === CRON_ALERTES) ctx.waitUntil(envoyerAlertes(env, { now }).catch((e) => console.error('alertes', e && e.message)).then(() => purgerInactifs(env, { now })));
+    else ctx.waitUntil(declencher(event, env));
+  },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/v1' || url.pathname.startsWith('/api/v1/')) return repondreApi(request, env);

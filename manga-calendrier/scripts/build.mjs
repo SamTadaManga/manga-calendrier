@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { readChanges, keyOf } from './changes.mjs';
-import { calculerIndice, indiceCsv } from './indice.mjs';
+import { calculerIndice, indiceCsv, nettoyerEvenements, chargerHistorique } from './indice.mjs';
 import { isIsbn13, shopsFrom, buyUrl, directFrom, hasLink } from './shops.mjs';
 import { empreinte } from './resumes-ia-lib.mjs';
 import {
@@ -265,26 +265,8 @@ const updatedIso = (anime.generatedAt ? new Date(anime.generatedAt) : now()).toI
 const majIso = updatedIso.slice(0, 10);
 const majFr = frDate(parisKey(new Date(updatedIso)));
 const changes = readChanges(path.join(P.dataDir, 'changes.json'));
-// Refonte : une seule ligne par changement (plusieurs éditions d'un même tome donnaient des doublons, ex. « Alt » ×3)
-const events = (() => {
-  const seen = new Set();
-  const uniq = [...changes.events].sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0)).filter((e) => {
-    const k = [e.day, e.type, e.s, e.t, e.from || '', e.to || ''].join('|');
-    if (seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
-  // Allers-retours de date le même jour pour un même tome (avancé puis reporté d'autant) : bruit de collecte, on n'affiche rien
-  const groups = new Map();
-  for (const e of uniq) if (e.type === 'date') { const g = `${e.day}|${e.s}|${e.t}`; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(e); }
-  const annule = new Set();
-  for (const list of groups.values()) {
-    if (list.length < 2) continue;
-    const a = list.map((e) => e.from).sort().join(','), b = list.map((e) => e.to).sort().join(',');
-    if (a === b) for (const e of list) annule.add(e);
-  }
-  return uniq.filter((e) => !annule.has(e));
-})();
+// Refonte : une seule ligne par changement, allers-retours du même jour neutralisés (scripts/indice.mjs, partagé avec la publication sur les réseaux)
+const events = nettoyerEvenements(changes.events);
 const moves = new Map(); // tome -> dernier changement de date récent
 for (const ev of [...changes.events].sort((a, b) => (a.day < b.day ? -1 : 1))) {
   if (ev.type === 'date' && ev.day >= addDays(today, -30)) moves.set(ev.k, ev);
@@ -1469,15 +1451,7 @@ if (ANIME_ON) page('/mes-animes/', {
   /* ---------------- Refonte, étape 5 : indice des reports (scripts/indice.mjs) */
   let INDICE_OK = false;
   {
-    // tomes déjà parus : le calendrier ne garde que les sorties à venir, la base ISBN donne les mois passés
-    const histo = [];
-    try {
-      const txt = readFileSync(path.join(P.dataDir, 'base-isbn.csv'), 'utf8').replace(/^\uFEFF/, '');
-      const [head, ...lines] = txt.split(/\r?\n/);
-      const col = head.split(';');
-      const iI = col.indexOf('isbn13'), iS = col.indexOf('serie'), iT = col.indexOf('tome'), iE = col.indexOf('editeur'), iD = col.indexOf('date_sortie');
-      for (const l of lines) { const c = l.split(';'); if (/^\d{4}-\d{2}-\d{2}$/.test(c[iD] || '') && c[iD] >= '2026-01-01') histo.push({ date: c[iD], editeur: c[iE], serie: c[iS], tome: c[iT], isbn: c[iI], statut: '' }); }
-    } catch { /* sans base ISBN */ }
+    const histo = chargerHistorique(P.dataDir, readFileSync, path.join); // tomes déjà parus (base ISBN)
     const IND = calculerIndice(events, [...histo, ...manga], today, keyOf);
     const voir = IND.publie || isPreview; // avant 3 mois complets d'historique : visible seulement sur la copie de travail
     write('_api/indice.json', JSON.stringify({ methode: 'https://prochaintome.fr/indice-des-reports/#methode', debut: IND.debut, publie: IND.publie, mois: IND.mois }));

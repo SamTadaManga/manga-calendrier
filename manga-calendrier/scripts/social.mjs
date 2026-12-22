@@ -1,6 +1,6 @@
 // Publication quotidienne sur les réseaux : choisit les sorties, dessine les visuels, publie là où les identifiants existent,
 // et prépare un dossier prêt à publier à la main (TikTok, ou tout autre réseau sans identifiants).
-// Usage : node scripts/social.mjs [--kinds=auto|jour,semaine,nouveautes] [--platforms=bluesky,x,instagram,threads,pinterest]
+// Usage : node scripts/social.mjs [--kinds=auto|jour,semaine,nouveautes,indice] [--platforms=bluesky,x,instagram,threads,pinterest]
 //         [--date=AAAA-MM-JJ] [--out=social-out] [--dry-run] [--force]
 // --dry-run : dessine les images et écrit les textes, ne publie rien. --force : republie même si c'est déjà fait.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -13,6 +13,8 @@ import { r2Client } from './r2.mjs';
 import { loadBnf } from './catalogue-bnf.mjs';
 import { sendMail } from './mail.mjs';
 import { slugify } from './lib.mjs';
+import { readChanges, keyOf } from './changes.mjs';
+import { calculerIndice, nettoyerEvenements, chargerHistorique, postIndice } from './indice.mjs';
 
 const arg = (n, d = '') => { const m = process.argv.find((a) => a === `--${n}` || a.startsWith(`--${n}=`)); return m ? (m.includes('=') ? m.split('=').slice(1).join('=') : 'true') : d; };
 const P = paths();
@@ -43,7 +45,7 @@ const coverFor = (r) => !imgBase ? '' : (isbnDone.has(r.isbn) ? `${imgBase}/isbn
 let failures = 0;
 const packs = []; // ce qui a été dessiné aujourd'hui, pour l'e-mail récapitulatif
 
-for (const kind of kinds) {
+for (const kind of kinds.filter((k) => k !== 'indice')) {
   const data = compose({ kind, today, manga, anime: { episodes: [] }, site, coverFor }); // refonte : plus d'anime dans les posts
   if (!data) { console.log(`[${kind}] rien à publier aujourd'hui.`); continue; }
   const dir = path.join(OUT, data.key);
@@ -102,6 +104,19 @@ if (!DRY && env.SMTP_USER && env.SMTP_PASS && packs.length) {
       await sendMail({ user: env.SMTP_USER, pass: env.SMTP_PASS, to: env.MAIL_TO || env.SMTP_USER, from: `Prochain Tome <${env.SMTP_USER}>`, subject: `À publier aujourd'hui : ${packs.map((k) => k.data.title.join(' ').toLowerCase()).join(' + ')} (${today})`, text: sections.join('\n\n'), attachments: [...att].map(([filename, f]) => ({ filename, type: 'image/jpeg', content: readFileSync(f) })) });
       posted[`mail-${today}`] = { at: new Date().toISOString() }; console.log(`  e-mail : envoyé (${att.size} images).`);
     } catch (e) { failures++; console.error(`  e-mail : ÉCHEC — ${e.message}`); }
+  }
+}
+// Indice des reports (refonte, étape 5) : le 5 du mois, une publication Bluesky par édition (jamais deux fois la même)
+if (kinds.includes('indice') || (requested === 'auto' && today.slice(8, 10) === '05')) {
+  const ind = calculerIndice(nettoyerEvenements(readChanges(path.join(P.dataDir, 'changes.json')).events), [...chargerHistorique(P.dataDir, readFileSync, path.join), ...manga], today, keyOf);
+  const post = postIndice(ind, site);
+  if (!post) console.log('[indice] pas encore publié (3 mois complets d\'historique requis).');
+  else if (posted[post.key]?.bluesky && !FORCE) console.log(`[indice] ${post.key} : déjà publié sur Bluesky.`);
+  else if (!READY.bluesky || !want.includes('bluesky')) console.log('[indice] Bluesky non configuré ou non demandé.');
+  else if (DRY) console.log(`[indice] essai à blanc :\n${post.text}`);
+  else {
+    try { const res = await postBluesky({ text: post.text, link: post.link, images: [] }, env); posted[post.key] = { bluesky: { at: new Date().toISOString(), id: res?.id || '' } }; console.log(`[indice] ${post.key} : publié sur Bluesky.`); }
+    catch (e) { failures++; console.error(`[indice] Bluesky : ÉCHEC — ${e.message}`); }
   }
 }
 const cutoff = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);

@@ -31,6 +31,7 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS alerts_log (user INTEGER NOT NULL, day TEXT NOT NULL, cle TEXT NOT NULL, PRIMARY KEY (user, cle))',
   'CREATE INDEX IF NOT EXISTS alerts_day ON alerts_log (day)',
   'CREATE TABLE IF NOT EXISTS limites (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, fin TEXT NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS purge (user INTEGER PRIMARY KEY, warned TEXT NOT NULL)',
 ];
 const prets = new WeakMap();
 /** Crée les tables au premier appel pour cette base (sans effet si elles existent déjà). */
@@ -220,16 +221,53 @@ async function exporter(env, u) {
 }
 
 async function supprimer(env, u, url) {
+  await effacer(env, u);
+  const headers = new Headers(NOSTORE);
+  for (const c of cookieSession('', url, 0)) headers.append('Set-Cookie', c);
+  return Response.json({ ok: true }, { headers });
+}
+
+/** Efface un compte et toutes ses lignes. */
+async function effacer(env, u) {
   await env.DB.batch([
     env.DB.prepare('DELETE FROM follows WHERE user = ?').bind(u.id),
     env.DB.prepare('DELETE FROM sessions WHERE user = ?').bind(u.id),
     env.DB.prepare('DELETE FROM alerts_log WHERE user = ?').bind(u.id),
     env.DB.prepare('DELETE FROM login_tokens WHERE email = ?').bind(u.email),
     env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id),
+    env.DB.prepare('DELETE FROM purge WHERE user = ?').bind(u.id),
   ]);
-  const headers = new Headers(NOSTORE);
-  for (const c of cookieSession('', url, 0)) headers.append('Set-Cookie', c);
-  return Response.json({ ok: true }, { headers });
+}
+
+export const INACTIF_JOURS = 700; // ≈ 23 mois sans visite : e-mail de prévenance
+export const PREVENANCE_JOURS = 30; // puis suppression 30 jours plus tard (≈ 24 mois en tout) sans nouvelle connexion
+/** Comptes inactifs (RGPD) : prévenance par e-mail, puis suppression. Lancé chaque matin avec les alertes. */
+export async function purgerInactifs(env, { now = new Date(), origin = env.SITE_ORIGIN || 'https://prochaintome.fr', max = 20 } = {}) {
+  if (!env.DB) return { ok: false };
+  await schema(env.DB);
+  const bilan = { ok: true, prevenus: 0, supprimes: 0, reactives: 0 };
+  // revenus depuis la prévenance : on oublie la prévenance
+  const r = await env.DB.prepare('DELETE FROM purge WHERE user IN (SELECT p.user FROM purge p JOIN users u ON u.id = p.user WHERE u.last_seen > p.warned)').run();
+  bilan.reactives = (r && r.meta && r.meta.changes) || 0;
+  // prévenus il y a plus de 30 jours et toujours absents : suppression
+  const { results: aSupprimer } = await env.DB.prepare('SELECT u.id, u.email FROM purge p JOIN users u ON u.id = p.user WHERE p.warned < ? AND u.last_seen <= p.warned').bind(plus(-PREVENANCE_JOURS * 864e5, now)).all();
+  for (const u of aSupprimer) { await effacer(env, u); bilan.supprimes++; }
+  // inactifs depuis ~23 mois, pas encore prévenus : e-mail de prévenance (au plus « max » par jour, pour le quota d'envoi)
+  const { results: aPrevenir } = await env.DB.prepare('SELECT u.id, u.email FROM users u LEFT JOIN purge p ON p.user = u.id WHERE p.user IS NULL AND u.last_seen < ? LIMIT ?').bind(plus(-INACTIF_JOURS * 864e5, now), max).all();
+  for (const u of aPrevenir) {
+    try {
+      await envoyer(env, { to: u.email, subject: 'Ton compte Prochain Tome sera supprimé dans 30 jours', ...gabarit({
+        titre: 'On garde ton compte ?',
+        lignes: ['Tu ne t\'es pas connecté à Prochain Tome depuis presque deux ans. Pour ne pas garder de données inutiles, ton compte et tes séries suivies seront supprimés dans 30 jours.', 'Pour le garder, il suffit de te connecter une fois d\'ici là.'],
+        bouton: { texte: 'Garder mon compte', url: `${origin}/mon-compte/` },
+        pied: 'Tu n\'en as plus besoin ? Ne fais rien : tout sera effacé automatiquement.',
+      }) });
+      await env.DB.prepare('INSERT OR IGNORE INTO purge (user, warned) VALUES (?, ?)').bind(u.id, iso(now)).run();
+      bilan.prevenus++;
+    } catch (e) { console.error('purge', u.id, e && e.message); }
+  }
+  console.log('purge', JSON.stringify(bilan));
+  return bilan;
 }
 
 async function desinscription(env, url) {

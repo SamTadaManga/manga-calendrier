@@ -31,7 +31,7 @@ export async function postBluesky(post, env, fetchFn = fetch) {
     const up = await json(await avecReessai(() => fetchFn(`${host}/xrpc/com.atproto.repo.uploadBlob`, { method: 'POST', headers: { ...auth, 'content-type': 'image/jpeg' }, body: im.buf }), env.REESSAI_RAPIDE ? async () => {} : sleep), 'Bluesky image');
     images.push({ alt: im.alt, image: up.blob, aspectRatio: { width: im.w, height: im.h } });
   }
-  const record = { $type: 'app.bsky.feed.post', text: post.text, createdAt: new Date().toISOString(), langs: ['fr'], embed: { $type: 'app.bsky.embed.images', images } };
+  const record = { $type: 'app.bsky.feed.post', text: post.text, createdAt: new Date().toISOString(), langs: ['fr'], ...(images.length ? { embed: { $type: 'app.bsky.embed.images', images } } : {}) }; // sans image : texte seul (indice des reports)
   if (post.link) {
     const i = post.text.lastIndexOf(post.link.text);
     if (i >= 0) record.facets = [{ index: { byteStart: Buffer.byteLength(post.text.slice(0, i)), byteEnd: Buffer.byteLength(post.text.slice(0, i + post.link.text.length)) }, features: [{ $type: 'app.bsky.richtext.facet#link', uri: post.link.uri }] }];

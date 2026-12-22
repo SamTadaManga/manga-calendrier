@@ -7,6 +7,53 @@
 //  - les tomes « retirés » des plannings ne sont pas comptés (souvent du bruit de collecte) ;
 //  - seuls les mois complets d'historique sont publiés ; la première édition demande 3 mois complets.
 
+/** Changements dédoublonnés (plusieurs éditions d'un même tome), du plus récent au plus ancien, sans les allers-retours
+    de date d'un même jour (avancé puis reporté d'autant : bruit de collecte). */
+export function nettoyerEvenements(liste) {
+  const seen = new Set();
+  const uniq = [...liste].sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0)).filter((e) => {
+    const k = [e.day, e.type, e.s, e.t, e.from || '', e.to || ''].join('|');
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  const groups = new Map();
+  for (const e of uniq) if (e.type === 'date') { const g = `${e.day}|${e.s}|${e.t}`; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(e); }
+  const annule = new Set();
+  for (const list of groups.values()) {
+    if (list.length < 2) continue;
+    const a = list.map((e) => e.from).sort().join(','), b = list.map((e) => e.to).sort().join(',');
+    if (a === b) for (const e of list) annule.add(e);
+  }
+  return uniq.filter((e) => !annule.has(e));
+}
+
+/** Texte du post mensuel sur les réseaux (moins de 300 caractères pour Bluesky). */
+export function postIndice(ind, site) {
+  const m = ind.edition;
+  if (!ind.publie || !m || !ind.mois[m]) return null;
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const x = ind.mois[m], nom = `${MOIS[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`, pct = (v) => `${String(v).replace('.', ',')} %`;
+  const pire = x.editeurs.filter((e) => e.suivis >= 5 && e.reportes > 0)[0];
+  const lien = `${String(site).replace(/^https?:\/\//, '').replace(/\/+$/, '')}/indice-des-reports/`;
+  const text = [`Indice des reports manga, ${nom}`, `${pct(x.taux)} des ${x.suivis} tomes prévus ont été repoussés${x.reportes ? ` (retard moyen : ${x.retard} jours)` : ''}.`,
+    pire ? `Le plus touché : ${pire.e} (${pct(pire.taux)}).` : '', `Tous les chiffres par éditeur : ${lien}`].filter(Boolean).join('\n');
+  return { key: `indice-${m}`, text, link: { text: lien, url: `https://${lien}` } };
+}
+
+/** Tomes déjà parus (base ISBN, dates au jour près depuis 2026) : le calendrier ne garde que les sorties à venir. */
+export function chargerHistorique(dataDir, readFileSync, join) {
+  const out = [];
+  try {
+    const txt = readFileSync(join(dataDir, 'base-isbn.csv'), 'utf8').replace(/^\uFEFF/, '');
+    const [head, ...lines] = txt.split(/\r?\n/);
+    const col = head.split(';');
+    const iI = col.indexOf('isbn13'), iS = col.indexOf('serie'), iT = col.indexOf('tome'), iE = col.indexOf('editeur'), iD = col.indexOf('date_sortie');
+    for (const l of lines) { const c = l.split(';'); if (/^\d{4}-\d{2}-\d{2}$/.test(c[iD] || '') && c[iD] >= '2026-01-01') out.push({ date: c[iD], editeur: c[iE], serie: c[iS], tome: c[iT], isbn: c[iI], statut: '' }); }
+  } catch { /* sans base ISBN */ }
+  return out;
+}
+
 const jours = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
 const moisDe = (d) => String(d || '').slice(0, 7);
 const moisSuivant = (m) => { const [y, mo] = m.split('-').map(Number); return mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, '0')}`; };

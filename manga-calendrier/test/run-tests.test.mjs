@@ -2054,3 +2054,25 @@ test('indice des reports : mois complets, un tome compté une fois, allers-retou
   assert.match(indiceCsv(ind), /2026-11;Tous;5;1;1;20;21/);
   assert.equal(calculerIndice(ev, manga, '2027-02-06', key).publie, true, '3 mois complets (nov., déc., janv.) : publié');
 });
+
+test('comptes inactifs : prévenance vers 23 mois, suppression 30 jours après, annulée par une connexion', async () => {
+  const { purgerInactifs, schema } = await import(path.join(ROOT, 'worker/compte.js'));
+  const DB = await faussD1();
+  const env = { DB, DEV_MAGIC_LINK: '1' };
+  await schema(DB);
+  const ajout = (email, last) => DB.raw.prepare("INSERT INTO users (email, created, consent, consent_v, prefs, unsub, last_seen) VALUES (?, '2025-01-01', '2025-01-01', 'v', '{}', 'u', ?)").run(email, last);
+  ajout('ancien@exemple.fr', '2025-01-10T00:00:00.000Z');
+  ajout('revenu@exemple.fr', '2025-01-10T00:00:00.000Z');
+  ajout('actif@exemple.fr', '2026-12-01T00:00:00.000Z');
+  DB.raw.prepare("INSERT INTO follows (user, serie, added) VALUES (1, 'blue-box', '2025-01-10')").run();
+  const b1 = await purgerInactifs(env, { now: new Date('2026-12-22T06:30:00Z') });
+  assert.equal(b1.prevenus, 2, 'les deux comptes absents depuis presque 2 ans sont prévenus');
+  assert.equal((await purgerInactifs(env, { now: new Date('2026-12-23T06:30:00Z') })).prevenus, 0, 'une seule prévenance');
+  DB.raw.prepare("UPDATE users SET last_seen = '2027-01-05T10:00:00.000Z' WHERE email = 'revenu@exemple.fr'").run(); // il se reconnecte
+  const b2 = await purgerInactifs(env, { now: new Date('2027-01-25T06:30:00Z') });
+  assert.equal(b2.supprimes, 1, 'le compte resté absent 30 jours après la prévenance est supprimé');
+  const restants = DB.raw.prepare('SELECT email FROM users ORDER BY email').all().map((r) => r.email);
+  assert.deepEqual(restants, ['actif@exemple.fr', 'revenu@exemple.fr']);
+  assert.equal(DB.raw.prepare('SELECT COUNT(*) AS n FROM follows').get().n, 0, 'ses séries suivies sont effacées aussi');
+  assert.equal(DB.raw.prepare('SELECT COUNT(*) AS n FROM purge').get().n, 0, 'la prévenance du compte revenu est oubliée');
+});
