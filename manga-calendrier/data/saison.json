@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T10:35:30.831Z",
+ "generatedAt": "2026-12-22T10:15:19.258Z",
  "seasons": [
   {
    "season": "FALL",
@@ -365,7 +365,7 @@
      "id": 207191,
      "t": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
      "f": "TV",
-     "st": "RELEASING",
+     "st": "FINISHED",
      "n": 12,
      "d": [
       2026,
@@ -718,35 +718,10 @@
      ]
     },
     {
-     "id": 211778,
-     "t": "The World's Strongest Witch",
-     "f": "TV",
-     "st": "RELEASING",
-     "n": 0,
-     "d": [
-      2026,
-      10,
-      7
-     ],
-     "u": "https://anilist.co/anime/211778",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211778-0MXK5HqVFBYH.jpg",
-     "g": [
-      "Action",
-      "Comedy",
-      "Fantasy"
-     ],
-     "s": [
-      {
-       "n": "Crunchyroll",
-       "u": "https://www.crunchyroll.com/series/GT00384009/the-worlds-strongest-witch"
-      }
-     ]
-    },
-    {
      "id": 209219,
      "t": "So What's Wrong with Getting Reborn as a Goblin?",
      "f": "ONA",
-     "st": "RELEASING",
+     "st": "FINISHED",
      "n": 12,
      "d": [
       2026,
@@ -764,6 +739,31 @@
       {
        "n": "Crunchyroll",
        "u": "https://www.crunchyroll.com/series/GT00384010/so-whats-wrong-with-getting-reborn-as-a-goblin"
+      }
+     ]
+    },
+    {
+     "id": 211778,
+     "t": "The World's Strongest Witch",
+     "f": "TV",
+     "st": "RELEASING",
+     "n": 12,
+     "d": [
+      2026,
+      10,
+      7
+     ],
+     "u": "https://anilist.co/anime/211778",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211778-0MXK5HqVFBYH.jpg",
+     "g": [
+      "Action",
+      "Comedy",
+      "Fantasy"
+     ],
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00384009/the-worlds-strongest-witch"
       }
      ]
     },
@@ -796,7 +796,7 @@
      "t": "PSYREN",
      "f": "TV",
      "st": "RELEASING",
-     "n": 0,
+     "n": 10,
      "d": [
       2026,
       10,
@@ -1390,26 +1390,6 @@
      ]
     },
     {
-     "id": 190244,
-     "t": "Date A Live F Last Date",
-     "f": "MOVIE",
-     "st": "NOT_YET_RELEASED",
-     "n": 1,
-     "d": [
-      2027,
-      3,
-      26
-     ],
-     "u": "https://anilist.co/anime/190244",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx190244-u2yo4hPmVp6Z.png",
-     "g": [
-      "Action",
-      "Comedy",
-      "Ecchi"
-     ],
-     "s": []
-    },
-    {
      "id": 208766,
      "t": "Bless",
      "f": "TV",
@@ -1431,6 +1411,26 @@
        "u": "https://www.crunchyroll.com/series/GT00393632"
       }
      ]
+    },
+    {
+     "id": 190244,
+     "t": "Date A Live F Last Date",
+     "f": "MOVIE",
+     "st": "NOT_YET_RELEASED",
+     "n": 1,
+     "d": [
+      2027,
+      3,
+      26
+     ],
+     "u": "https://anilist.co/anime/190244",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx190244-u2yo4hPmVp6Z.png",
+     "g": [
+      "Action",
+      "Comedy",
+      "Ecchi"
+     ],
+     "s": []
     },
     {
      "id": 194213,
@@ -1649,7 +1649,7 @@
       4
      ],
      "u": "https://anilist.co/anime/209661",
-     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209661-RHN7Jp3VPdFV.jpg",
+     "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209661-zEjpDrMrMWw7.png",
      "g": [
       "Action",
       "Fantasy"
@@ -1748,13 +1748,13 @@
     {
      "id": 213497,
      "t": "The Fledgling Demon Lord's Starter Shop",
-     "f": "TV",
+     "f": "ONA",
      "st": "NOT_YET_RELEASED",
      "n": 0,
      "d": [
-      2027,
-      1,
-      4
+      2026,
+      12,
+      31
      ],
      "u": "https://anilist.co/anime/213497",
      "c": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx213497-bi5uWSWWtGmH.jpg",
