@@ -210,7 +210,23 @@ export function loadAllManga(dir, opts = {}) {
   const adulte = chargerAdulte(dir);
   const dec = opts.brut ? new Map() : lireDecisions(dir);
   const corrige = (r) => { const d = dec.get(r.isbn); return d && !d.x && r.tome && r.tome !== d.t ? { ...r, tome: d.t } : r; };
-  return [...manual, ...kept].map(corrige).filter((r) => !estAdulte(adulte, r)).sort((a, b) => cmp(a.date, b.date) || cmp(a.editeur, b.editeur) || cmp(a.serie, b.serie) || cmp(a.tome, b.tome));
+  const tous = [...manual, ...kept].map(corrige).filter((r) => !estAdulte(adulte, r));
+  // « X - Édition originale » qui ne fait que continuer la numérotation de X (Glénat : One Piece tome 114) : rangé sous X.
+  // Une vraie réédition (Gunnm - Édition originale tome 3, alors que Gunnm a 9 tomes) garde son nom.
+  const EO = /^(.+?)\s+[-–]\s+[ÉE]dition originale$/i;
+  if (tous.some((r) => EO.test(r.serie))) {
+    const maxi = new Map();
+    const note = (k, t) => { const n = Number(t) || 0; if (n > (maxi.get(k) || 0)) maxi.set(k, n); };
+    try { for (const c of JSON.parse(readFileSync(path.join(dir, 'catalogue-bnf.json'), 'utf8')).series || []) for (const v of c.v || []) note(c.k, v[0]); } catch { /* sans catalogue */ }
+    for (const r of tous) if (!EO.test(r.serie)) note(slugify(r.serie), r.tome);
+    for (const r of tous) {
+      const m = r.serie.match(EO);
+      if (!m) continue;
+      const base = maxi.get(slugify(m[1])) || 0, n = Number(r.tome) || 0;
+      if (base > 0 && n > base && n <= base + 3) r.serie = m[1];
+    }
+  }
+  return tous.sort((a, b) => cmp(a.date, b.date) || cmp(a.editeur, b.editeur) || cmp(a.serie, b.serie) || cmp(a.tome, b.tome));
 }
 export const mangaLabel =(r) => `${r.serie}${r.tome ? ` tome ${r.tome}` : ''}`;
 export const euro = (n) => `${n.toFixed(2).replace('.', ',')} €`;

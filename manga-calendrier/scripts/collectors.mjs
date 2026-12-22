@@ -242,10 +242,16 @@ export function parseAkata(html, { base = 'https://www.akata.fr/' } = {}) {
     const text = strip(inner);
     let e = pending.get(href);
     if (!e) { e = { date, href, title: '', cover: '' }; pending.set(href, e); }
-    if (!e.title) e.title = text || (alt ? decode(alt) : '');
+    // image « pas de couverture » : son texte alternatif (« Alt », « image »…) n'est pas un titre ;
+    // le texte du lien, quand il existe, passe toujours avant le texte alternatif de l'image
+    const altOk = alt && !/^(alt|image|img|photo|visuel|couverture|cover|no[ -_]?couv\S*|default)$/i.test(decode(alt).trim()) && !/no-couv|default_images/.test(src || '');
+    if (text && (!e.title || e.deAlt)) { e.title = text; e.deAlt = false; }
+    else if (!e.title && altOk) { e.title = decode(alt); e.deAlt = true; }
     if (!e.cover && src) { const c = httpsOnly(new URL(decode(src), base).href); if (/^https:\/\/(www\.)?akata\.fr\//.test(c)) e.cover = c; }
   }
   for (const e of pending.values()) {
+    // ni texte ni image utilisable : le titre se lit dans l'adresse (/publications/lights-drag-action-t2 -> « Lights drag action T2 »)
+    if (!e.title) { const sl = (e.href.match(/\/publications\/([a-z0-9-]+)/) || [])[1]; if (sl) e.title = sl.replace(/-t(\d+)$/, ' T$1').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()); }
     if (!e.title || seen.has(e.href)) continue;
     seen.add(e.href);
     const { serie, tome, titre } = splitTitle(e.title);

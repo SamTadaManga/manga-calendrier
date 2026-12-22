@@ -26,6 +26,17 @@ export function loadBnf(dir, opts = {}) {
     seen.add(a.isbn);
   }
   if (!opts.brut) appliquerDecisions(base, lireDecisions(dir));
+  // Une « Édition originale » qui ne fait que continuer la numérotation de la série principale y est réintégrée :
+  // chez Glénat, One Piece « Édition originale » tome 114 est simplement le tome qui suit le 113. Une vraie réédition
+  // (Gunnm, Ranma ½ : tomes 1, 2, 3… à nouveau) reste une série à part.
+  for (const s of [...base.values()]) {
+    const m = s.k.match(/^(.+)-edition-originale$/);
+    const b = m && base.get(m[1]);
+    if (!b || !s.v.length) continue;
+    const num = (v) => Number(v[0]) || 0;
+    const maxB = Math.max(0, ...b.v.map(num)), minS = Math.min(...s.v.map(num));
+    if (maxB > 0 && minS === maxB + 1) { for (const v of s.v) if (!b.v.some((x) => x[1] === v[1])) b.v.push(v); base.delete(s.k); }
+  }
   const adulte = opts.tout ? chargerAdulte('') : chargerAdulte(dir);
   const series = [...base.values()].filter((s) => s.v.length && (opts.tout || !estAdulte(adulte, { slug: s.k, serie: s.n, editeur: s.e }))).map((s) => { s.v = s.v.filter((v) => !adulte.isbn.has(v[1])); if (Array.isArray(s.p)) s.p = s.p.filter((e) => !estAdulte(adulte, { editeur: e })); /* « aussi publié chez » : pas de label adulte */ s.v.sort((x, y) => (Number(x[0]) || 1e6) - (Number(y[0]) || 1e6) || x[2] - y[2] || x[1].localeCompare(y[1])); return s; })
     .sort((a, b) => a.k.localeCompare(b.k));

@@ -2134,3 +2134,22 @@ test('indice : textes X (≤ 280 caractères) et Instagram, visuel carré', asyn
   assert.match(html, /janvier 2027/);
   assert.match(html, /prochaintome\.fr\/indice/);
 });
+
+test('nettoyage des données : Akata sans couverture, « Édition originale » qui continue la série', async () => {
+  const { parseAkata } = await import(path.join(ROOT, 'scripts/collectors.mjs'));
+  const html = '<p>03/02/2027</p><a href="/publications/lights-drag-action-t2"><img src="/sites/default/files/default_images/no-couv_2_0.jpg" alt="Alt"></a><a href="/publications/lights-drag-action-t2">Lights Drag Action T2</a>'
+    + '<p>17/02/2027</p><a href="/publications/les-filles-dawajima-t4"><img src="/x/no-couv.jpg" alt="Alt"></a>';
+  const r = parseAkata(html);
+  assert.deepEqual(r.map((x) => [x.serie, x.tome]), [['Lights Drag Action', '2'], ['Les filles dawajima', '4']], 'jamais « Alt » comme nom de série');
+  const { loadBnf } = await import(path.join(ROOT, 'scripts/catalogue-bnf.mjs'));
+  const tmp = mkdtempSync(path.join(os.tmpdir(), 'bnf-'));
+  writeFileSync(path.join(tmp, 'catalogue-bnf.json'), JSON.stringify({ series: [
+    { k: 'serie-x', n: 'Série X', e: 'Glénat', v: [['1', '9780000000011', 2020], ['2', '9780000000028', 2021]] },
+    { k: 'serie-x-edition-originale', n: 'Série X - Édition originale', e: 'Glénat', v: [['3', '9780000000035', 0]] },
+    { k: 'serie-y', n: 'Série Y', e: 'Glénat', v: [['1', '9780000000042', 2001], ['2', '9780000000059', 2002]] },
+    { k: 'serie-y-edition-originale', n: 'Série Y - Édition originale', e: 'Glénat', v: [['1', '9780000000066', 2020]] },
+  ] }));
+  const b = loadBnf(tmp);
+  assert.ok(!b.byK.has('serie-x-edition-originale') && b.byK.get('serie-x').v.length === 3, 'tome 3 réintégré dans la série principale');
+  assert.ok(b.byK.has('serie-y-edition-originale'), 'une vraie réédition (tome 1 à nouveau) reste à part');
+});
