@@ -36,7 +36,11 @@ const SCHEMA = [
 const prets = new WeakMap();
 /** Crée les tables au premier appel pour cette base (sans effet si elles existent déjà). */
 export function schema(db) {
-  if (!prets.has(db)) prets.set(db, db.batch(SCHEMA.map((q) => db.prepare(q))).catch((e) => { prets.delete(db); throw e; }));
+  if (!prets.has(db)) prets.set(db, db.batch(SCHEMA.map((q) => db.prepare(q)))
+    // colonne ajoutée après coup (pseudo) : sans effet si elle existe déjà
+    .then(() => db.prepare('ALTER TABLE users ADD COLUMN pseudo TEXT').run().catch(() => null))
+    .then(() => db.prepare('CREATE UNIQUE INDEX IF NOT EXISTS users_pseudo ON users (pseudo COLLATE NOCASE)').run())
+    .catch((e) => { prets.delete(db); throw e; }));
   return prets.get(db);
 }
 
@@ -102,6 +106,7 @@ export async function compte(request, env, url) {
     if (route === 'suivre' && m === 'POST') return await suivre(request, env, u);
     if (route === 'importer' && m === 'POST') return await importer(request, env, u);
     if (route === 'prefs' && m === 'POST') return await prefs(request, env, u);
+    if (route === 'pseudo' && m === 'POST') return await pseudo(request, env, u);
     if (route === 'deconnexion' && m === 'POST') return await deconnexion(request, env, url);
     if (route === 'export' && m === 'GET') return await exporter(env, u);
     if (route === 'supprimer' && m === 'POST') return await supprimer(env, u, url);
@@ -173,7 +178,7 @@ async function moi(env, u0) {
   const u = (await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(u0.id).first()) || u0; // relu : peut avoir changé dans la même requête
   const { results } = await env.DB.prepare('SELECT serie FROM follows WHERE user = ? ORDER BY added').bind(u.id).all();
   await env.DB.prepare('UPDATE users SET last_seen = ? WHERE id = ?').bind(iso(), u.id).run();
-  return json({ ok: true, email: u.email, depuis: u.created.slice(0, 10), suivies: results.map((r) => r.serie), prefs: { ...PREFS_DEFAUT, ...JSON.parse(u.prefs || '{}') }, coll: u.coll ? JSON.parse(u.coll) : null });
+  return json({ ok: true, email: u.email, pseudo: u.pseudo || '', depuis: u.created.slice(0, 10), suivies: results.map((r) => r.serie), prefs: { ...PREFS_DEFAUT, ...JSON.parse(u.prefs || '{}') }, coll: u.coll ? JSON.parse(u.coll) : null });
 }
 
 async function suivre(request, env, u) {
@@ -203,6 +208,20 @@ async function prefs(request, env, u) {
   return json({ ok: true });
 }
 
+/** Pseudo : 3 à 20 caractères (lettres, chiffres, espace, _ . -), unique sans tenir compte des majuscules ; vide = retirer. */
+export const PSEUDO = /^[\p{L}\p{N}][\p{L}\p{N} _.-]{1,18}[\p{L}\p{N}_]$/u;
+async function pseudo(request, env, u) {
+  const b = await corps(request, 500);
+  const p = String(b.pseudo || '').normalize('NFC').trim().replace(/\s+/g, ' ');
+  if (p && !PSEUDO.test(p)) return json({ ok: false, erreur: 'Pseudo : 3 à 20 caractères, lettres, chiffres, espace, _ . ou -' }, 400);
+  if (p) {
+    const pris = await env.DB.prepare('SELECT id FROM users WHERE pseudo = ? COLLATE NOCASE AND id != ?').bind(p, u.id).first();
+    if (pris) return json({ ok: false, erreur: 'Ce pseudo est déjà pris.' }, 409);
+  }
+  await env.DB.prepare('UPDATE users SET pseudo = ? WHERE id = ?').bind(p || null, u.id).run();
+  return json({ ok: true, pseudo: p });
+}
+
 async function deconnexion(request, env, url) {
   const t = cookies(request).pt_s;
   if (t) await env.DB.prepare('DELETE FROM sessions WHERE token = ?').bind(await empreinte(t)).run();
@@ -215,7 +234,7 @@ async function exporter(env, u) {
   const f = await env.DB.prepare('SELECT serie, added FROM follows WHERE user = ?').bind(u.id).all();
   const a = await env.DB.prepare('SELECT day, cle FROM alerts_log WHERE user = ? ORDER BY day').bind(u.id).all();
   return json({
-    exporte_le: iso(), email: u.email, compte_cree: u.created, consentement: { date: u.consent, version: u.consent_v },
+    exporte_le: iso(), email: u.email, pseudo: u.pseudo || '', compte_cree: u.created, consentement: { date: u.consent, version: u.consent_v },
     preferences: JSON.parse(u.prefs || '{}'), series_suivies: f.results, collection: u.coll ? JSON.parse(u.coll) : null, alertes_envoyees: a.results,
   }, 200, { 'Content-Disposition': 'attachment; filename="prochaintome-mes-donnees.json"' });
 }

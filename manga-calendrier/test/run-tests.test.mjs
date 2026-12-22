@@ -142,7 +142,7 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   assert.ok(!existsSync(dist('anime/index.html')) && !existsSync(dist('articles/manga-2026-10-12/index.html')), 'ni anime ni articles automatiques');
   for (const f of ['index.html', 'manga/index.html', 'articles/index.html', 'mentions-legales/index.html',
     'articles/publie/index.html',
-    'mon-planning/index.html', 'data/manga.json', 'suivi.js', 'manga.ics', 'sitemap.xml', 'robots.txt', 'style.css', '404.html', '_headers']) {
+    'mon-compte/index.html', 'data/manga.json', 'suivi.js', 'manga.ics', 'sitemap.xml', 'robots.txt', 'style.css', '404.html', '_headers']) {
     assert.ok(existsSync(dist(f)), `fichier manquant : ${f}`);
   }
   assert.ok(!existsSync(dist('articles/brouillon/index.html')), 'un brouillon ne doit pas être publié');
@@ -202,7 +202,7 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   const mj = JSON.parse(read(dist('data/manga.json')));
   assert.ok(mj.rows.length >= 4 && mj.rows.every((r) => r.k && r.d && r.s), 'manga.json : lignes valides');
   assert.ok(mangaPage.includes('class="follow"') && mangaPage.includes('/suivi.js'), 'boutons Suivre et script présents');
-  assert.ok(read(dist('mon-planning/index.html')).includes('noindex') && !read(dist('sitemap.xml')).includes('mon-planning'));
+  assert.ok(!existsSync(dist('mon-planning/index.html')) && read(dist('_redirects')).includes('/mon-planning/ /mon-compte/ 301'), 'Mon planning redirigé vers Mon compte');
   const home = read(dist('index.html'));
   assert.ok(home.includes('canonical') && !home.includes('Derniers articles'), 'refonte : plus de bloc « Derniers articles » sur l\'accueil');
   assert.ok(!read(dist('sitemap.xml')).includes('https://test.example.org/articles/publie/'), 'refonte : articles hors sitemap');
@@ -920,7 +920,7 @@ test('accueil et navigation : menu demandé, ordre des blocs, raccourcis et sél
   const h = readFileSync(path.join(out, 'index.html'), 'utf8');
   const nav = h.match(/<nav aria-label="Navigation principale">(.*?)<\/nav>/s)[1];
   const labels = [...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
-  assert.deepEqual(labels, ['Accueil', 'Sorties manga', 'Reports', 'Séries', 'Ma collection', 'Mon compte']);
+  assert.deepEqual(labels, ['Accueil', 'Sorties manga', 'Reports', 'Séries', 'Mon compte']);
   const pos = (t) => h.indexOf(t);
   assert.match(h, /role="search"/);
   assert.ok(pos('id="rep-form"') > -1 && pos('id="pour-toi"') === -1 && pos('id="t-days"') === -1 && pos('rep-form') < pos('id="faq"') && pos('Anime du jour') === -1 && pos('Derniers articles') === -1, 'refonte : la recherche en tête, puis tes séries, puis les sorties de la semaine');
@@ -947,7 +947,7 @@ test('calendrier manga : filtre par type de publication, navigation par mois, ch
   assert.match(h, /class="monthjump"/); assert.match(h, /<option value="\/sorties-manga\/decembre-2026\/">/);
 });
 
-test('page Ma collection : nav, page noindex, script, statut À lire', () => {
+test('Ma collection fondue dans Mon compte : nav, redirections, statut À lire', () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'cal-'));
   const data = path.join(tmp, 'data'); mkdirSync(data);
   const csv = 'Date de sortie,Éditeur,Série,Tome,Titre du tome (facultatif),ISBN-13,Prix (€),Statut,Source officielle (lien),Vérifié le,Notes\n'
@@ -958,13 +958,12 @@ test('page Ma collection : nav, page noindex, script, statut À lire', () => {
   const out = path.join(tmp, 'out');
   const env = { ...process.env, DATA_DIR: data, OUT_DIR: out, CONFIG_FILE: cfg, ARTICLES_DIR: path.join(tmp, 'n'), AUTO_DIR: path.join(tmp, 'n2'), NOW: '2026-10-12T07:00:00Z' };
   execFileSync('node', [path.join(ROOT, 'scripts/build.mjs')], { env, stdio: 'pipe' });
-  const c = readFileSync(path.join(out, 'ma-collection/index.html'), 'utf8');
-  assert.match(c, /id="coll-app"/); assert.match(c, /<meta name="robots" content="noindex/); assert.match(c, /collection\.js\?v=/);
-  assert.ok(existsSync(path.join(out, 'collection.js')));
+  // Ma collection est fondue dans Mon compte : plus d'onglet ni de page, anciennes adresses redirigées
+  assert.ok(!existsSync(path.join(out, 'ma-collection/index.html')));
+  assert.match(readFileSync(path.join(out, '_redirects'), 'utf8'), /\/ma-collection\/ \/mon-compte\/ 301/);
   const h = readFileSync(path.join(out, 'manga/index.html'), 'utf8');
-  assert.match(h, /href="\/ma-collection\/"[^>]*>Ma collection/); assert.doesNotMatch(h, /href="\/mon-planning\/"[^>]*>Ma collection/);
+  assert.doesNotMatch(h, />Ma collection</);
   assert.match(h, /<option value="r">À lire<\/option>/);
-  assert.ok(existsSync(path.join(out, 'mon-planning/index.html')));
 });
 
 test.skip('dossiers automatiques : fichiers générés, idempotents, section dédiée dans /articles/', () => {
@@ -1960,6 +1959,10 @@ test('comptes : lien magique, session, séries suivies, préférences, export, s
   assert.deepEqual(moi.coll, { 'mc-own': { frieren: 3 } });
   await req('/api/compte/suivre', { method: 'POST', body: { s: 'frieren', on: false } });
   await req('/api/compte/prefs', { method: 'POST', body: { prefs: { report: 1, sortie: 0, inconnu: 1 } } });
+  // pseudo : enregistré, validé, renvoyé par « moi »
+  assert.equal((await req('/api/compte/pseudo', { method: 'POST', body: { pseudo: 'x' } })).status, 400, 'pseudo trop court');
+  assert.equal((await (await req('/api/compte/pseudo', { method: 'POST', body: { pseudo: '  Léa  Manga ' } })).json()).pseudo, 'Léa Manga');
+  assert.equal((await (await req('/api/compte/moi')).json()).pseudo, 'Léa Manga');
   moi = await (await req('/api/compte/moi')).json();
   assert.deepEqual(moi.suivies, ['blue-box']);
   assert.equal(moi.prefs.sortie, 0); assert.equal(moi.prefs.report, 1); assert.equal(moi.prefs.inconnu, undefined);

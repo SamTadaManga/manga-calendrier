@@ -61,7 +61,7 @@ export function composer(m, origin) {
     ...gabarit({
       titre: m.items.length ? 'Du nouveau pour tes séries' : 'Ta semaine manga',
       lignes, elements,
-      bouton: { texte: 'Voir mes séries', url: `${origin}/mon-planning/` },
+      bouton: { texte: 'Voir mes séries', url: `${origin}/mon-compte/` },
       pied: 'Tu reçois cet e-mail parce que tu suis ces séries sur Prochain Tome. Liens d\'achat : liens d\'affiliation, sans surcoût pour toi.',
       liens: [{ texte: 'Régler mes alertes', url: `${origin}/mon-compte/` }, { texte: 'Ne plus rien recevoir', url: desinscription }],
     }),

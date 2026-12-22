@@ -113,9 +113,9 @@ const write = (rel, content) => {
 
 /* ----------------------------------------------------------------- layout */
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
-const NAV = [['/', 'Accueil'], ['/manga/', 'Sorties manga'], ['/changements/', 'Reports'], ['/series/', 'Séries'], ['/ma-collection/', 'Ma collection'], ['/mon-compte/', 'Mon compte']];
+const NAV = [['/', 'Accueil'], ['/manga/', 'Sorties manga'], ['/changements/', 'Reports'], ['/series/', 'Séries'], ['/mon-compte/', 'Mon compte']];
 // pages rattachées à une entrée du menu (pour la mettre en évidence)
-const NAV_ALIAS = { '/mon-planning/': '/ma-collection/', '/genre/': '/series/', '/genres/': '/series/', '/series-terminees/': '/series/', '/serie/': '/series/', '/editeur/': '/manga/', '/editeurs/': '/manga/', '/sorties-manga/': '/manga/', '/semaine/': '/manga/' };
+const NAV_ALIAS = { '/mon-planning/': '/mon-compte/', '/ma-collection/': '/mon-compte/', '/genre/': '/series/', '/genres/': '/series/', '/series-terminees/': '/series/', '/serie/': '/series/', '/editeur/': '/manga/', '/editeurs/': '/manga/', '/sorties-manga/': '/manga/', '/semaine/': '/manga/' };
 
 const reportEmail = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(config.legal?.contactEmail || '') ? config.legal.contactEmail : '';
 const reportUrl = /^https:\/\//.test(config.reportUrl || '') ? config.reportUrl : '';
@@ -201,7 +201,7 @@ ${body}
 </main>
 <footer class="site-footer"><div class="wrap">
 <p>Mangas en France chez Glénat, Kana, Pika, Ki-oon, Akata, Delcourt, Soleil, Kazé, Kurokawa, Meian, Mangetsu et Panini Manga. Dates : plannings officiels des éditeurs, susceptibles de changer.</p>
-<p><a href="/manga.ics">Agenda manga (.ics)</a>${siteUrlOk ? '<a href="/feed.xml">Flux RSS</a>' : ''}<a href="/nouveautes/">Nouveautés</a><a href="/changements/">Changements</a><a href="/mon-planning/">Mon planning</a>${NL.on ? '<a href="/newsletter/">Newsletter</a>' : ''}${reportLink()}<a href="/editeurs/">Éditeurs</a><a href="/genres/">Genres</a><a href="/partager/">Visuels à partager</a><a href="/etat/">État des données</a><a href="/a-propos/">À propos et méthode</a><a href="/mentions-legales/">Mentions légales</a></p>
+<p><a href="/manga.ics">Agenda manga (.ics)</a>${siteUrlOk ? '<a href="/feed.xml">Flux RSS</a>' : ''}<a href="/nouveautes/">Nouveautés</a><a href="/changements/">Changements</a><a href="/mon-compte/">Mes séries suivies</a>${NL.on ? '<a href="/newsletter/">Newsletter</a>' : ''}${reportLink()}<a href="/editeurs/">Éditeurs</a><a href="/genres/">Genres</a><a href="/partager/">Visuels à partager</a><a href="/etat/">État des données</a><a href="/a-propos/">À propos et méthode</a><a href="/mentions-legales/">Mentions légales</a></p>
 </div></footer>
 <script src="${av('suivi.js')}" defer></script>
 ${pathname === '/' ? `<script src="${av('reponse.js')}" defer></script>\n` : ''}<script src="${av('mesure.js')}" defer></script>
@@ -1409,24 +1409,7 @@ ${NL.on ? nlForm('nl-page') : '<p class="empty">L\'inscription n\'est pas encore
     write('data/alertes.json', JSON.stringify({ day: today, ev }));
   }
   write('suivi.js', readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'suivi.js'), 'utf8'));
-  page('/ma-collection/', {
-    title: 'Ma collection de mangas',
-    description: 'Ta collection de mangas : tomes possédés, manquants, précommandés et à acheter, avec progression par série.',
-    noindex: true,
-    body: `<h1>Ma collection</h1>
-<p class="lead">Retrouve ici toutes tes séries : tomes possédés, manquants, précommandés, à acheter ou à lire, avec ta progression série par série. Tout reste dans ton navigateur, rien n'est envoyé.</p>
-<div id="coll-app"><p class="empty">Cette page a besoin de JavaScript pour afficher ta collection.</p></div>
-<script src="${av('collection.js')}" defer></script>`,
-  });
-  page('/mon-planning/', {
-    title: 'Mon planning manga',
-    description: 'Suis tes séries manga préférées : prochains tomes, budget du mois et agenda personnel.',
-    noindex: true,
-    body: `<h1>Mon planning</h1>
-<p class="muted"><a href="/ma-collection/">Voir ma collection complète</a></p>
-<p class="lead">Choisis les séries que tu collectionnes : tu vois leurs prochains tomes, ce que ça coûte chaque mois, ce qu'il te reste à acheter, et tu peux les ajouter à ton agenda. Ta liste et ta collection restent dans ton navigateur, rien n'est envoyé.</p>
-<div id="suivi-app"><p class="empty">Cette page a besoin de JavaScript pour afficher ton planning.</p></div>`,
-  });
+  // Ma collection et Mon planning : remplacés par Mon compte (séries suivies en carrousel) ; anciennes adresses redirigées (_redirects).
 }
 
 /* ---------------------------------------------------------- fiches anime */
@@ -2006,7 +1989,7 @@ if (siteUrlOk) {
 // 'unsafe-inline' reste nécessaire pour les scripts : les pages ont de petits gestionnaires onerror/onload sur les images de couverture.
 const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: https:", "font-src 'self'",
   "connect-src 'self' https://cloudflareinsights.com", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'", 'upgrade-insecure-requests'].join('; ');
-write('_redirects', '/anime/* / 301\n/anime / 301\n/mes-animes/ /ma-collection/ 301\n/mes-animes /ma-collection/ 301\n/anime.ics /manga.ics 301\n');
+write('_redirects', '/anime/* / 301\n/anime / 301\n/mes-animes/ /mon-compte/ 301\n/mes-animes /mon-compte/ 301\n/ma-collection/ /mon-compte/ 301\n/ma-collection /mon-compte/ 301\n/mon-planning/ /mon-compte/ 301\n/mon-planning /mon-compte/ 301\n/anime.ics /manga.ics 301\n');
 write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Content-Security-Policy: ${CSP}\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n  Cross-Origin-Opener-Policy: same-origin\n  Strict-Transport-Security: max-age=31536000\n/sw.js\n  Cache-Control: no-cache\n/data/*\n  Cache-Control: no-cache\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/favicon*\n  Cache-Control: public, max-age=86400\n/icon*\n  Cache-Control: public, max-age=86400\n`);
 for (const f of ['dela-400', 'zen-400', 'zen-700', 'zen-900']) write(`fonts/${f}.woff`, readFileSync(path.join(SCRIPTS, 'assets', 'fonts', `${f}.woff`)));
 write('fonts/LICENSE.txt', readFileSync(path.join(SCRIPTS, 'assets', 'fonts', 'LICENSE.txt'), 'utf8'));
