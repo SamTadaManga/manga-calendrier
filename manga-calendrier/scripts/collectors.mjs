@@ -34,6 +34,19 @@ export function splitTitle(full) {
   return { serie: m[1].trim(), tome: m[2], titre: rest ? t : '' };
 }
 
+/* « One-Punch Man 36 Incertitude » (BDbase) : numéro de tome au milieu du titre. On ne coupe que si ce qui précède
+   le numéro est une série déjà connue (isKnown), pour ne pas abîmer « Mob Psycho 100 » ou « 20th Century Boys ». */
+export function splitKnownSeries(name, isKnown) {
+  const t = String(name || '').trim();
+  const re = /\s0*(\d{1,3})(?=\s|$)/g;
+  let m;
+  while ((m = re.exec(t))) {
+    const serie = t.slice(0, m.index).replace(/[\s,–-]+$/, '').trim();
+    if (serie && /[a-z]/i.test(serie) && isKnown(serie)) return { serie, tome: m[1], titre: t.slice(m.index + m[0].length).trim() ? t : '' };
+  }
+  return null;
+}
+
 const dmy = (s) => {
   const m = String(s).match(/(\d{2})\/(\d{2})\/(\d{4})/);
   return m ? `${m[3]}-${m[2]}-${m[1]}` : null;

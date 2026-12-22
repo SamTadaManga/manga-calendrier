@@ -21,6 +21,47 @@
     var i = list.indexOf(k);
     if (i > -1) list.splice(i, 1); else list.push(k);
     save();
+    synchro(k, i < 0);
+  }
+
+  /* ------------------------------------------------ compte (refonte, étape 3)
+     Connecté (drapeau pt_c) : chaque « Suivre » est aussi enregistré sur le compte, pour les alertes e-mail,
+     et la liste du navigateur est fusionnée avec celle du compte une fois par session.
+     Pas connecté : après un premier « Suivre », une invitation discrète à créer un compte (une fois par session). */
+  var connecte = /(?:^|;\s*)pt_c=1/.test(document.cookie);
+  function post(chemin, body) {
+    return fetch('/api/compte/' + chemin, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function synchro(k, on) {
+    if (connecte) { post('suivre', { s: k, on: on }); return; }
+    if (!on) return;
+    try { if (sessionStorage.getItem('pt-invite')) return; sessionStorage.setItem('pt-invite', '1'); } catch (e) { return; }
+    var d = document.createElement('div');
+    d.className = 'pt-invite panel'; d.setAttribute('role', 'status');
+    var a = document.createElement('a');
+    a.href = '/mon-compte/?retour=' + encodeURIComponent(location.pathname);
+    a.textContent = 'Créer un compte gratuit';
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'pt-x'; x.setAttribute('aria-label', 'Fermer'); x.textContent = '×';
+    x.addEventListener('click', function () { d.remove(); });
+    d.appendChild(document.createTextNode('Série suivie ! Pour recevoir un e-mail dès que son prochain tome est daté : '));
+    d.appendChild(a); d.appendChild(x);
+    document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.remove(); }, 12000);
+  }
+  if (connecte) {
+    var dejaSync = false;
+    try { dejaSync = !!sessionStorage.getItem('pt-sync') && !/[?&]connecte=/.test(location.search); } catch (e) { /* navigation privée */ }
+    if (!dejaSync) {
+      var lsj = function (key, fb) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fb : v; } catch (e) { return fb; } };
+      post('importer', { suivies: list, coll: { 'mc-own': lsj('mc-own', {}), 'mc-tome': lsj('mc-tome', {}), 'mc-statut': lsj('mc-statut', {}) } }).then(function (r) {
+        if (!r || !Array.isArray(r.suivies)) return;
+        r.suivies.forEach(function (s) { if (list.indexOf(s) < 0) list.push(s); });
+        save();
+        try { sessionStorage.setItem('pt-sync', '1'); } catch (e) { /* sans importance */ }
+        if (window.mcPaint) window.mcPaint();
+      });
+    }
   }
 
   /* ------------------------------------------------ boutons « Suivre » */
@@ -219,7 +260,7 @@
       return o;
     } catch (e) { return {}; }
   }
-  var anime = loadA();
+  var anime = {}; // refonte : l'anime est abandonné (les animes suivis restent dans le navigateur, mais ne sont plus affichés)
   function saveA() { try { localStorage.setItem(A_KEY, JSON.stringify(anime)); } catch (e) { stored = false; } }
   function paintA() {
     var bs = document.querySelectorAll('button.afollow');
@@ -476,10 +517,11 @@
       }
     }
 
-    /* animes suivis */
+    /* animes suivis : retiré (refonte) */
     var aIds = Object.keys(anime);
-    root.appendChild(h('h2', { text: 'Animes suivis' }));
     if (!aIds.length) {
+      /* rien */
+    } else if (false) {
       root.appendChild(h('p', { class: 'muted' }, ['Tu ne suis aucun anime. Clique sur « Suivre » sur la page ', h('a', { href: '/anime/', text: 'Anime' }), ' pour voir ici les prochains épisodes.']));
     } else {
       var achips = h('ul', { class: 'follow-chips' });
@@ -559,7 +601,7 @@
     if (up.length || icsEps.length) {
       var dl2 = h('button', { type: 'button', class: 'chip', id: 'ics', text: 'Télécharger mon agenda avec rappels (.ics)' });
       dl2.addEventListener('click', function () { downloadICS(up, icsEps); });
-      root.appendChild(h('p', { class: 'more' }, [dl2, h('span', { class: 'muted', text: ' Rappel la veille à 18 h et le jour même à 9 h pour les tomes, 10 minutes avant pour les épisodes. C\'est une photo du moment : retélécharge-le de temps en temps.' })]));
+      root.appendChild(h('p', { class: 'more' }, [dl2, h('span', { class: 'muted', text: ' Rappel la veille à 18 h et le jour même à 9 h. C\'est une photo du moment : retélécharge-le de temps en temps.' })]));
     }
     var area = h('textarea', { readonly: 'readonly', rows: '2', 'aria-label': 'Ma liste, à copier' });
     area.value = list.join(',');
@@ -632,7 +674,7 @@
       h('summary', { text: 'Sauvegarder, transférer ou partager ma liste' }),
       h('p', { class: 'muted' }, ['Sauvegarde complète (séries, animes, collection, statuts) : ', expBtn, fileMsg]),
       h('p', { class: 'muted' }, ['Restaurer depuis un fichier (fusionne avec ce que tu as déjà) : ', fileIn]),
-      h('p', { class: 'muted' }, ['Partager par lien (tes séries et tes animes suivis) : ', h('label', {}, [inclOwn, ' inclure ma collection']), ' ', shareBtn, shareMsg]),
+      h('p', { class: 'muted' }, ['Partager par lien (tes séries suivies) : ', h('label', {}, [inclOwn, ' inclure ma collection']), ' ', shareBtn, shareMsg]),
       h('p', { class: 'muted', text: 'Ta liste est enregistrée dans ce navigateur uniquement. Pour la retrouver sur un autre appareil, copie le texte ci-dessous puis colle-le dans la même page là-bas.' }),
       area, imp, impBtn,
       h('p', { class: 'muted', text: 'Ta collection (tomes possédés), à copier de la même façon :' }), ownArea, ownImp, ownBtn,
@@ -713,7 +755,7 @@
       if (items.length > 12) body.appendChild(h('p', { class: 'muted', text: '+ ' + (items.length - 12) + ' autres cette semaine.' }));
     } else {
       var next = rows.filter(function (r) { return has(r.k) && r.d > end && r.st !== 'annule'; }).sort(function (a, b) { return a.d < b.d ? -1 : 1; })[0];
-      body.appendChild(h('p', { class: 'muted', text: 'Rien cette semaine pour tes séries et tes animes.' + (next ? ' Prochaine sortie : ' + next.s + (next.t ? ' tome ' + next.t : '') + ', ' + dateFr(next.d) + '.' : '') }));
+      body.appendChild(h('p', { class: 'muted', text: 'Rien cette semaine pour tes séries.' + (next ? ' Prochaine sortie : ' + next.s + (next.t ? ' tome ' + next.t : '') + ', ' + dateFr(next.d) + '.' : '') }));
     }
     body.appendChild(h('p', { class: 'more' }, [h('a', { href: '/mon-planning/', text: 'Voir tout mon planning' })]));
     paint(); paintOwn();
@@ -724,7 +766,7 @@
   if (root) root.textContent = 'Chargement…';
   if (home && !needM && !needA) {
     home.hidden = false;
-    document.getElementById('pt-body').appendChild(h('p', { class: 'muted' }, ['Suis tes séries et tes animes avec les boutons « Suivre » : tes sorties de la semaine s\'afficheront ici. ', h('a', { href: '/mon-planning/', text: 'Voir Mon planning' })]));
+    document.getElementById('pt-body').appendChild(h('p', { class: 'muted' }, ['Suis tes séries avec les boutons « Suivre » : tes sorties de la semaine s\'afficheront ici. ', h('a', { href: '/mon-planning/', text: 'Voir Mon planning' })]));
     return;
   }
   Promise.all([

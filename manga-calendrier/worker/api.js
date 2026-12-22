@@ -13,7 +13,7 @@ const ENDPOINTS = [
   { chemin: `${BASE}/series/{slug}`, description: 'Une série : prochain tome et liste de tous ses tomes.' },
   { chemin: `${BASE}/tomes/{isbn13}`, description: 'Un tome par son ISBN-13.' },
   { chemin: `${BASE}/editeurs`, description: 'Éditeurs et nombre de séries.' },
-  { chemin: `${BASE}/anime`, parametres: 'jour (AAAA-MM-JJ)', description: 'Épisodes d\'anime de la semaine (diffusion au Japon, heure de Paris), avec la série manga d\'origine.' },
+  { chemin: `${BASE}/indice`, description: 'Indice des reports : par mois, tomes suivis, reportés, avancés, taux de report, retard moyen, par éditeur.' },
 ];
 
 async function lire(env, chemin) {
@@ -64,10 +64,9 @@ export async function repondre(request, env) {
     return t ? json({ ...entete, ...t }) : erreur(404, `ISBN inconnu : ${mt[1]}`);
   }
   if (chemin === `${BASE}/editeurs`) return json({ ...entete, editeurs: (await lire(env, '_api/editeurs.json')) || [] });
-  if (chemin === `${BASE}/anime`) {
-    const jour = date(p.get('jour'));
-    const eps = ((await lire(env, '_api/anime.json')) || []).filter((e) => !jour || e.jour === jour);
-    return json(paginer(eps, p, { ...entete, source: 'AniList' }), 200, 1800);
+  if (chemin === `${BASE}/indice`) {
+    const ind = await lire(env, '_api/indice.json');
+    return ind && ind.publie ? json({ ...entete, ...ind }) : erreur(404, 'Indice des reports pas encore publié : il faut trois mois complets d\'historique.');
   }
   return erreur(404, 'Route inconnue. Voir /api/v1 pour la liste des endpoints.');
 }

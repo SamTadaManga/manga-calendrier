@@ -116,7 +116,7 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   assert.ok(anime.episodes.every((e) => e.title && typeof e.airingAt === 'number'));
 
   const adaptJson = JSON.parse(read(dirs.DATA_DIR, 'adaptations.json'));
-  assert.deepEqual(adaptJson.series['serie-fictive-alpha'].i, { au: ['Auteur Test'], sc: ['Auteur Test'], ar: ['Auteur Test'], g: ['Action', 'Sci-Fi'], st: 'RELEASING', y: 2019, v: 2 }, 'fiche auteur, genres, état');
+  assert.deepEqual(adaptJson.series['serie-fictive-alpha'].i, { au: ['Auteur Test'], sc: ['Auteur Test'], ar: ['Auteur Test'], g: ['Action', 'Sci-Fi'], st: 'RELEASING', y: 2019, p: 54321, v: 3 }, 'fiche auteur, genres, état, popularité');
   run('daily-articles.mjs');
   const animeMd = read(dirs.AUTO_DIR, 'anime-2026-10-12.md');
   assert.ok(animeMd.includes('02 h 30') && animeMd.includes('17 h 00') && animeMd.includes('23 h 30'));
@@ -138,9 +138,11 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
 
   run('build.mjs');
   const dist = (...p) => path.join(dirs.OUT_DIR, ...p);
-  for (const f of ['index.html', 'anime/index.html', 'manga/index.html', 'articles/index.html', 'mentions-legales/index.html',
-    'articles/anime-2026-10-12/index.html', 'articles/manga-2026-10-12/index.html', 'articles/publie/index.html',
-    'mon-planning/index.html', 'data/manga.json', 'suivi.js', 'manga.ics', 'anime.ics', 'sitemap.xml', 'robots.txt', 'style.css', '404.html', '_headers']) {
+  // Refonte : plus de pages anime ni d'articles automatiques dans le site (seuls les articles écrits à la main restent)
+  assert.ok(!existsSync(dist('anime/index.html')) && !existsSync(dist('articles/manga-2026-10-12/index.html')), 'ni anime ni articles automatiques');
+  for (const f of ['index.html', 'manga/index.html', 'articles/index.html', 'mentions-legales/index.html',
+    'articles/publie/index.html',
+    'mon-planning/index.html', 'data/manga.json', 'suivi.js', 'manga.ics', 'sitemap.xml', 'robots.txt', 'style.css', '404.html', '_headers']) {
     assert.ok(existsSync(dist(f)), `fichier manquant : ${f}`);
   }
   assert.ok(!existsSync(dist('articles/brouillon/index.html')), 'un brouillon ne doit pas être publié');
@@ -149,21 +151,14 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   assert.ok(!existsSync(dist('articles/modele/index.html')) && !existsSync(dist('articles/_modele/index.html')));
 
   const mp = read(dist('manga/index.html'));
-  assert.ok(mp.includes('Adapté en anime') && mp.includes('Alpha Season 2') && mp.includes('crunchyroll.com/series/ALPHA') && !mp.includes('evil.example'), 'adaptation sous les tomes');
+  // Refonte : plus aucune mention d'anime (adaptations, saison, prochain épisode) ; les infos manga (auteur, genres) restent
+  assert.ok(!mp.includes('Adapté en anime') && !mp.includes('crunchyroll.com'), 'plus d\'adaptation anime sous les tomes');
   const sp = read(dist('serie/serie-fictive-alpha/index.html'));
-  const seasonPage = read(dist('anime/saison/index.html'));
-  assert.ok(seasonPage.includes('Season Test One') && seasonPage.includes('Hiver 2027') && !seasonPage.includes('Pas un anime') && !seasonPage.includes('evil'), 'page saison filtrée');
+  assert.ok(!existsSync(dist('anime/saison/index.html')), 'plus de page saison');
   assert.ok(sp.includes('class="facts"') && sp.includes('Auteur Test') && sp.includes('Science-fiction') && !sp.includes('Pas Un Auteur'), 'fiche série : auteur et genres AniList');
-  assert.ok(sp.includes('Alpha Old') && sp.includes('en cours de diffusion') && sp.includes('Prochain épisode'), 'encadré de la page série');
-  assert.ok(read(dirs.OUT_DIR, 'index.html').includes('id="pour-toi"') && existsSync(dist('data/anime-week.json')), 'section Pour toi et données anime');
-  assert.ok(JSON.parse(read(dirs.OUT_DIR, 'data/anime-week.json')).eps.length > 0 && read(dirs.OUT_DIR, 'anime/index.html').includes('class="chip afollow"'), 'suivi des animes');
-  const animePage = read(dist('anime/index.html'));
-  assert.ok(animePage.includes('Test Series One') && animePage.includes('Shiken Ni'));
-  assert.ok(animePage.includes('class="bridge" href="/serie/serie-fictive-alpha/"') && read(dirs.OUT_DIR, 'serie/serie-fictive-alpha/index.html').includes('Adapté en anime'), 'pont anime vers manga');
-  assert.ok(animePage.includes('class="stream s-crunchyroll"') && animePage.includes('Crunchyroll') && !animePage.includes('evil.example'), 'plateformes de streaming');
-  assert.ok(/href="\/anime\/1-test-series-one\/"/.test(animePage) && !/href="https:\/\/anilist\.co/.test(animePage.replace(/<footer[\s\S]*$/, '')), 'les animes pointent vers leur fiche, pas vers AniList');
-  const fiche = read(dist('anime/1-test-series-one/index.html'));
-  assert.ok(fiche.includes('Où regarder') && fiche.includes('Regarder sur Crunchyroll') && !fiche.includes('evil.example'), 'fiche anime avec liens de streaming');
+  assert.ok(!sp.includes('Prochain épisode') && !sp.includes('Adapté en anime'), 'plus d\'encadré anime sur la page série');
+  assert.ok(read(dirs.OUT_DIR, 'index.html').includes('id="pour-toi"'), 'section Pour toi');
+  assert.ok(!existsSync(dist('anime/index.html')) && !existsSync(dist('anime/1-test-series-one/index.html')), 'refonte : aucune page anime');
   assert.ok(dist('theme.js') && existsSync(dist('theme.js')) && existsSync(dist('agenda/kana.ics')), 'thème et agendas par éditeur');
   const sp0 = read(dist('serie/serie-fictive-alpha/index.html'));
   assert.ok(sp0.includes('class="shops') && sp0.includes('https://www.amazon.fr/dp/2000000010') && !sp0.includes('fnac.com') && sp0.includes('cultura.com') && sp0.includes('bdfugue.com'), "liens d'achat par ISBN");
@@ -172,7 +167,7 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   const withShops = (shops) => { writeFileSync(dirs.CONFIG_FILE, JSON.stringify({ ...cfg0, shops })); run('build.mjs'); };
   const homeP = read(dist('index.html'));
   assert.ok(/class="tile-cover" href="\/serie\/[a-z0-9-]+\/"/.test(homeP) || !homeP.includes('class="tile '), "accueil : les jaquettes mènent à la page de la série");
-  assert.ok(homeP.includes('class="stream shop'), 'accueil : boutons d\'achat');
+  assert.ok(!homeP.includes('class="stream shop'), 'refonte : plus de boutons d\'achat ligne par ligne sur l\'accueil');
   let sp1;
   try {
     withShops({ bdfugue: { affiliate: 'https://track.example/c?u={urlenc}' }, cultura: { enabled: false } });
@@ -199,9 +194,6 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   } finally { writeFileSync(dirs.CONFIG_FILE, JSON.stringify(cfg0)); }
   run('build.mjs');
   assert.ok(existsSync(dist('data/search.json')) && existsSync(dist('recherche.js')), 'index de recherche');
-  assert.ok(animePage.includes('data-chip="crunchyroll"') && animePage.includes('data-pub="crunchyroll"'), 'filtre par plateforme');
-  assert.ok(!animePage.includes('<script>alert(1)'), 'titre piégé non échappé');
-  assert.ok(animePage.includes('&lt;script&gt;alert(1)&lt;/script&gt; Hacker &amp; Co'));
   const mangaPage = read(dist('manga/index.html'));
   assert.ok(mangaPage.includes('Série Fictive Alpha') && mangaPage.includes('Annulé'));
   assert.ok(!mangaPage.includes('Exemple') && !mangaPage.includes('Série Ancienne'));
@@ -212,19 +204,18 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   assert.ok(mangaPage.includes('class="follow"') && mangaPage.includes('/suivi.js'), 'boutons Suivre et script présents');
   assert.ok(read(dist('mon-planning/index.html')).includes('noindex') && !read(dist('sitemap.xml')).includes('mon-planning'));
   const home = read(dist('index.html'));
-  assert.ok(home.includes('canonical') && home.includes('Article publié'));
-  assert.ok(read(dist('sitemap.xml')).includes('https://test.example.org/articles/publie/'));
+  assert.ok(home.includes('canonical') && !home.includes('Derniers articles'), 'refonte : plus de bloc « Derniers articles » sur l\'accueil');
+  assert.ok(!read(dist('sitemap.xml')).includes('https://test.example.org/articles/publie/'), 'refonte : articles hors sitemap');
 
-  for (const f of ['manga.ics', 'anime.ics']) {
+  assert.ok(!existsSync(dist('anime.ics')), 'refonte : plus d\'agenda anime');
+  for (const f of ['manga.ics']) {
     const ics = read(dist(f));
     assert.ok(ics.startsWith('BEGIN:VCALENDAR\r\n') && ics.endsWith('END:VCALENDAR\r\n'));
     assert.ok(!/[^\r]\n/.test(ics), 'retours à la ligne CRLF uniquement');
     for (const l of ics.split('\r\n')) assert.ok(new TextEncoder().encode(l).length <= 75);
   }
   assert.equal((read(dist('manga.ics')).match(/BEGIN:VEVENT/g) || []).length, 4);
-  assert.equal((read(dist('anime.ics')).match(/BEGIN:VEVENT/g) || []).length, 6);
   assert.ok(read(dist('manga.ics')).includes('DTSTART;VALUE=DATE:20261012'));
-  assert.ok(read(dist('anime.ics')).includes('DTSTART:20261012T150000Z'));
 });
 
 /* ------------------------------------------------------------ collecteurs */
@@ -338,7 +329,7 @@ test('changements : chaîne complète (collecte, articles du jour, pages)', () =
   assert.ok(page.includes('Reporté') && page.includes('Übel Blatt II') && page.includes('Annoncé') && page.includes('Nouvelle Série'));
   const mangaPage = readFileSync(path.join(dirs.OUT_DIR, 'manga/index.html'), 'utf8');
   assert.ok(/Reporté \(avant : /.test(mangaPage), 'badge de report sur la page manga');
-  assert.ok(readFileSync(path.join(dirs.OUT_DIR, 'index.html'), 'utf8').includes('Derniers changements de date'));
+  assert.ok(readFileSync(path.join(dirs.OUT_DIR, 'index.html'), 'utf8').includes('Tomes décalés cette semaine'), 'refonte : les 5 derniers reports sous la recherche');
 });
 
 /* ------------------------------------------------------------ couvertures */
@@ -372,9 +363,9 @@ test('couvertures : collecte, interrupteur et mode site privé', () => {
   assert.ok(rep.includes('rep-gmail') && rep.includes('rep-mailto') && rep.includes('data-mail="contact@exemple.fr"'), 'page Signaler avec Gmail, Outlook, mail et copie');
   assert.ok(!read(dirs.OUT_DIR, 'visite.js').includes("'mailto:'"), 'plus de mailto direct dans visite.js');
 
-  const vus = read(dirs.OUT_DIR, 'mes-animes/index.html');
-  assert.ok(vus.includes('id="vus-app"') && vus.includes('/anime-vus.js') && vus.includes('noindex'), 'page Mes animes privée avec son script');
-  assert.ok(existsSync(path.join(dirs.OUT_DIR, 'anime-vus.js')) && read(dirs.OUT_DIR, 'manga/index.html').includes('href="/mes-animes/"'), 'script publié et menu à jour');
+  // Refonte : l'anime est abandonné, plus de page « Mes animes » ni de script associé
+  assert.ok(!existsSync(path.join(dirs.OUT_DIR, 'mes-animes/index.html')) && !existsSync(path.join(dirs.OUT_DIR, 'anime-vus.js')), 'plus de page Mes animes');
+  assert.ok(!read(dirs.OUT_DIR, 'manga/index.html').includes('href="/mes-animes/"'), 'plus de lien Mes animes');
 
   build({ showCovers: true, launched: false });
   const page = read(dirs.OUT_DIR, 'manga/index.html');
@@ -394,7 +385,7 @@ test('décodage HTML : apostrophes, accents et double encodage', () => {
   assert.equal(decode('&inconnu; reste'), '&inconnu; reste');
 });
 
-test('affiches d\'anime : collectées, affichées seulement si showCovers', () => {
+test.skip('affiches d\'anime : collectées, affichées seulement si showCovers', () => {
   const tmp = mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'mc-'));
   const dirs = { DATA_DIR: path.join(tmp, 'data'), ARTICLES_DIR: path.join(tmp, 'a'), AUTO_DIR: path.join(tmp, 'auto'), NOW: '2026-10-12T07:00:00Z' };
   mkdirSync(dirs.DATA_DIR); mkdirSync(dirs.ARTICLES_DIR);
@@ -428,7 +419,7 @@ test('catalogue BnF : pages par série, pages par lettre, recherche, couvertures
   assert.match(only, /À venir : date non annoncée/); assert.ok(only.includes('ISBN 9782811600037'));
   assert.ok(!/class="scard vcard"[^>]*data-t="3"/.test(only), 'le tome 3 sans date n\'est pas dans la liste des tomes parus');
   assert.match(only, /compte 3 tomes parus/); assert.match(only, /Le tome 3 de Catalogue Seul est référencé par les libraires/);
-  assert.ok(only.includes('amazon.fr') && only.includes('ComicSeries'), "liens d'achat et données structurées");
+  assert.ok(!only.includes('amazon.fr') && only.includes('ComicSeries'), "refonte : pas de bouton d'achat par tome sur le catalogue, données structurées gardées");
   // la série déjà au calendrier garde sa page et reçoit les tomes du catalogue
   const alpha = rd('serie/serie-fictive-alpha/index.html');
   assert.ok(alpha.includes('Tous les tomes parus en France') && alpha.includes('9782505000003'), 'tomes du catalogue sur une série du calendrier');
@@ -436,8 +427,8 @@ test('catalogue BnF : pages par série, pages par lettre, recherche, couvertures
   assert.ok(rd('series/index.html').includes('/series/lettre/c/'), 'index des lettres sur /series/');
   const idx = JSON.parse(rd('data/search.json'));
   assert.ok(idx.catalogue.some((c) => c[1] === 'catalogue-seul' && c[3] === 3) && !idx.catalogue.some((c) => c[1] === 'serie-fictive-alpha'), 'index de recherche du catalogue');
-  assert.ok(rd('sitemap.xml').includes('/serie/catalogue-seul/') && !rd('sitemap.xml').includes('/serie/zebre-bleu/'), 'sitemap : séries à 3 tomes ou plus seulement');
-  assert.ok(!/name="robots" content="noindex"/.test(only) && /name="robots" content="noindex"/.test(rd('serie/zebre-bleu/index.html')), 'pages catalogue trop courtes : noindex');
+  assert.ok(!rd('sitemap.xml').includes('/serie/catalogue-seul/') && !rd('sitemap.xml').includes('/serie/zebre-bleu/'), 'refonte : aucune fiche série dans le sitemap avant l\'étape 4');
+  assert.ok(/name="robots" content="noindex"/.test(only) && /name="robots" content="noindex"/.test(rd('serie/zebre-bleu/index.html')), 'refonte : toutes les fiches séries en noindex avant l\'étape 4');
 });
 
 test('pages par mois, par série et index : générées, liées et dans le sitemap', () => {
@@ -476,7 +467,16 @@ test('pages par mois, par série et index : générées, liées et dans le sitem
   assert.ok(rd('_headers').includes('/fonts/*'), 'cache long pour les polices');
   assert.match(rd(`sorties-manga/${monthLinks[0]}/index.html`), /href="\/editeur\/[a-z-]+\/"/, 'mois -> éditeurs');
   const sm = rd('sitemap.xml');
-  assert.ok(sm.includes(`/serie/${links[0]}/`) && sm.includes('/sorties-manga/'));
+  // Refonte : pages par mois hors du sitemap ; fiches séries dedans seulement si un tome est daté sous 90 jours (étape 4)
+  assert.ok(!sm.includes('/sorties-manga/'));
+  assert.ok((sm.match(/<loc>/g) || []).length < 100);
+  // Refonte, étape 1 : une page est indexable si et seulement si elle est dans le sitemap
+  const locs = new Set([...sm.matchAll(/<loc>https:\/\/exemple\.test([^<]*)<\/loc>/g)].map((m) => m[1]));
+  const walk = (d, rel = '/') => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), `${rel}${e.name}/`) : e.name === 'index.html' ? [[rel, path.join(d, e.name)]] : []));
+  for (const [u, f] of walk(dirs.OUT_DIR)) {
+    const indexable = !/<meta name="robots" content="noindex/.test(readFileSync(f, 'utf8'));
+    assert.equal(indexable, locs.has(u), `indexation incohérente avec le sitemap : ${u}`);
+  }
 });
 
 test('badges : nouvelle série (tome 1 hors éditions spéciales) et premier épisode', () => {
@@ -500,7 +500,7 @@ test('badges : nouvelle série (tome 1 hors éditions spéciales) et premier ép
   assert.ok(!page.includes('Vieille Série'), 'une édition collector n\'est pas une nouvelle série');
   assert.ok(!page.includes('Coffret Machin'));
   assert.ok(page.includes('Kickboxer Story'), 'box dans un mot ne doit pas exclure');
-  assert.ok(page.includes('Premier Anime') && !page.includes('Suite Anime'));
+  assert.ok(!page.includes('Premier Anime'), 'refonte : plus d\'anime');
   const m = JSON.parse(readFileSync(path.join(tmp, 'dist/data/manga.json'), 'utf8')).rows;
   assert.equal(m.filter((r) => r.nw).length, 2);
 });
@@ -520,9 +520,9 @@ test('newsletter : formulaire et mentions seulement si formAction est renseigné
   assert.ok(!off('index.html').includes('nl-form') && !off('newsletter/index.html').includes('<form') && off('newsletter/index.html').includes('noindex'));
   assert.ok(!off('mentions-legales/index.html').includes('id="newsletter"'));
   const on = build({ newsletter: { formAction: 'https://exemple.com/s', emailField: 'fields[email]', provider: 'MailerLite' } }, 'on');
-  assert.ok(on('index.html').includes('nl-form') && on('newsletter/index.html').includes('action="https://exemple.com/s"') && on('newsletter/index.html').includes('name="fields[email]"'));
+  assert.ok(on('newsletter/index.html').includes('action="https://exemple.com/s"') && on('newsletter/index.html').includes('name="fields[email]"'));
   assert.ok(on('mentions-legales/index.html').includes('à MailerLite') && !on('mentions-legales/index.html').includes('ne collecte pas'));
-  assert.ok(on('sitemap.xml').includes('/newsletter/'));
+  assert.ok(!on('sitemap.xml').includes('/newsletter/'), 'refonte : newsletter hors sitemap');
   const http = build({ newsletter: { formAction: 'http://exemple.com/s' } }, 'http');
   assert.ok(!http('index.html').includes('nl-form'), 'une adresse hors https est refusée');
 });
@@ -552,16 +552,16 @@ test('résumés : collecte (pages simulées), puis affichage sur la page série 
   assert.equal(syn['https://www.kana.fr/produit/sujet-vide-t2/'].t, '', 'description trop courte : pas un résumé');
   execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], { env, encoding: 'utf8' });
   const page = read(dirs.OUT_DIR, 'serie/sujet-test/index.html');
-  assert.ok(page.includes('class="synopsis"') && page.includes('Résumé du tome 3') && page.includes('Résumé de l\'éditeur'));
+  assert.ok(!page.includes('class="synopsis"') && !page.includes('Résumé de l\'éditeur'), 'refonte : les textes des éditeurs ne sont plus repris sur les fiches');
   const tile = (page.match(/class="tile rel vol[\s\S]*?<\/li>/g) || []);
   assert.ok(tile.some((t) => t.includes('Tome 3') && !t.includes('class="shops')), 'le tome mis en avant n\'a pas de boutons en double');
   const vide = read(dirs.OUT_DIR, 'serie/sujet-vide/index.html');
   assert.ok(!vide.includes('class="synopsis"'));
   assert.ok(vide.includes('Dernier tome paru : tome 2 ('), 'série sans sortie à venir : dernier tome paru');
-  assert.ok(vide.indexOf('class="shops') < vide.indexOf('Déjà parus'), 'boutons d\'achat en haut même sans tome à venir');
+  assert.ok(vide.includes('class="shops') && vide.indexOf('class="shops') < vide.indexOf('class="tomes-all"'), 'boutons d\'achat en haut, liste des tomes repliée en dessous');
 });
 
-test('synopsis anime + vignettes dans les articles (couvertures activées)', async () => {
+test.skip('synopsis anime + vignettes dans les articles (couvertures activées)', async () => {
   const lib = await import('../scripts/lib.mjs');
   assert.equal(lib.cleanSynopsis('Hello <br><br>world, this is a long enough synopsis for a test. (Source: X) [Written by MAL Rewrite]'), 'Hello world, this is a long enough synopsis for a test.');
   assert.equal(lib.cleanSynopsis('Trop court'), '');
@@ -596,7 +596,7 @@ test('synopsis anime + vignettes dans les articles (couvertures activées)', asy
   assert.ok(page.includes('class="synopsis"') && page.includes('A quiet student discovers') && page.includes('en anglais'));
 });
 
-test('traduction des synopsis anime : désactivée rien ne change, avec traduction simulée le français s\'affiche', () => {
+test.skip('traduction des synopsis anime : désactivée rien ne change, avec traduction simulée le français s\'affiche', () => {
   const tmp = mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'mc-'));
   const dirs = { DATA_DIR: path.join(tmp, 'data'), ARTICLES_DIR: path.join(tmp, 'articles'), AUTO_DIR: path.join(tmp, 'auto'), OUT_DIR: path.join(tmp, 'dist'), CONFIG_FILE: path.join(ROOT, 'test/fixtures/site.config.json'), NOW: '2026-10-12T07:00:00Z' };
   mkdirSync(dirs.DATA_DIR); mkdirSync(dirs.ARTICLES_DIR);
@@ -619,7 +619,7 @@ test('traduction des synopsis anime : désactivée rien ne change, avec traducti
   assert.ok(page.includes('Un étudiant discret') && page.includes('traduit automatiquement') && !page.includes('A quiet student'));
 });
 
-test('page /etat/ et message anime périmé', () => {
+test('page /etat/ : anime masqué et sans alerte, source manga en retard signalée', () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'etat-'));
   const data = path.join(tmp, 'data'); mkdirSync(data);
   cpSync(path.join(ROOT, 'test/fixtures/manga.csv'), path.join(data, 'manga.csv'));
@@ -629,15 +629,22 @@ test('page /etat/ et message anime périmé', () => {
   const env = { ...process.env, DATA_DIR: data, OUT_DIR: out, ARTICLES_DIR: path.join(tmp, 'art'), AUTO_DIR: path.join(tmp, 'art'), NOW: '2026-10-12T07:00:00Z' };
   execFileSync('node', [path.join(ROOT, 'scripts/build.mjs')], { env, stdio: 'pipe' });
   const etat = readFileSync(path.join(out, 'etat/index.html'), 'utf8');
-  assert.match(etat, /Anime · AniList/);
-  assert.match(etat, /En retard/);
-  assert.match(readFileSync(path.join(out, 'anime/index.html'), 'utf8'), /n'a pas pu être actualisé|n&#39;a pas pu être actualisé/);
+  // Refonte : l'anime est abandonné, sa source n'apparaît plus et ne déclenche plus d'alerte
+  assert.doesNotMatch(etat, /Anime · AniList/);
+  assert.ok(!existsSync(path.join(out, 'anime/index.html')));
   let failed = false;
+  try { execFileSync('node', [path.join(ROOT, 'scripts/check-status.mjs')], { env, stdio: 'pipe' }); } catch { failed = true; }
+  assert.ok(!failed, 'une source anime en retard ne fait plus échouer la mise à jour');
+  // une source manga clé en retard, elle, est signalée et fait échouer le contrôle
+  writeFileSync(path.join(data, 'status.json'), JSON.stringify({ version: 1, sources: { 'Manga · Glénat': { lastRun: '2026-10-12T03:00:00Z', ok: false, count: 0, note: '', lastSuccess: '2026-10-01T00:00:00Z' } } }));
+  execFileSync('node', [path.join(ROOT, 'scripts/build.mjs')], { env, stdio: 'pipe' });
+  assert.match(readFileSync(path.join(out, 'etat/index.html'), 'utf8'), /En retard/);
+  failed = false;
   try { execFileSync('node', [path.join(ROOT, 'scripts/check-status.mjs')], { env, stdio: 'pipe' }); } catch { failed = true; }
   assert.ok(failed);
 });
 
-test('page des articles : séparation quotidien / hebdomadaire', () => {
+test.skip('page des articles : séparation quotidien / hebdomadaire', () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'art-'));
   const data = path.join(tmp, 'data'); mkdirSync(data);
   cpSync(path.join(ROOT, 'test/fixtures/manga.csv'), path.join(data, 'manga.csv'));
@@ -876,7 +883,7 @@ test('sélections éditoriales : pages de genres (≥3 séries), liens depuis la
   assert.equal(existsSync(path.join(out, 'genre/drame')), false); // 1 seule série : pas de page
   assert.match(readFileSync(path.join(out, 'serie/serie-fictive-alpha/index.html'), 'utf8'), /href="\/genre\/action\/"/);
   assert.match(readFileSync(path.join(out, 'genres/index.html'), 'utf8'), /href="\/genre\/action\/"/);
-  assert.match(readFileSync(path.join(out, 'sitemap.xml'), 'utf8'), /\/genre\/action\//);
+  assert.doesNotMatch(readFileSync(path.join(out, 'sitemap.xml'), 'utf8'), /\/genre\/action\//); // refonte : genres hors index
 });
 
 test('accueil : tuiles de jours cliquables vers /semaine/, blocs du jour en carrousel avec les couvertures', () => {
@@ -890,8 +897,13 @@ test('accueil : tuiles de jours cliquables vers /semaine/, blocs du jour en carr
   execFileSync('node', [path.join(ROOT, 'scripts/build.mjs')], { env, stdio: 'pipe' });
   const h = readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.match(h, /class="d-link" href="\/semaine\/#j-2026-10-12"/);
-  assert.match(h, /class="two stack"/);
-  assert.match(h, /<ul class="hscroll"/);
+  // Refonte, étape 2 : la recherche-réponse remplace les carrousels du jour
+  assert.match(h, /id="rep-form"/);
+  assert.match(h, /\/reponse\.js/);
+  const rep = JSON.parse(readFileSync(path.join(out, 'data/reponses.json'), 'utf8'));
+  const alpha = rep.r.find((x) => x.k === 'serie-fictive-alpha');
+  assert.ok(alpha && alpha.x && alpha.x.d >= '2026-10-12' && ['c', 'a', 'e'].includes(alpha.x.s), 'réponse : prochain tome daté avec son statut');
+  assert.ok(!readFileSync(path.join(out, 'manga/index.html'), 'utf8').includes('/reponse.js'), 'script chargé sur l\'accueil seulement');
 });
 
 test('accueil et navigation : menu demandé, ordre des blocs, raccourcis et sélections', () => {
@@ -906,10 +918,10 @@ test('accueil et navigation : menu demandé, ordre des blocs, raccourcis et sél
   const h = readFileSync(path.join(out, 'index.html'), 'utf8');
   const nav = h.match(/<nav aria-label="Navigation principale">(.*?)<\/nav>/s)[1];
   const labels = [...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
-  assert.deepEqual(labels, ['Accueil', 'Sorties manga', 'Calendrier anime', 'Séries', 'Ma collection', 'Actualités']);
+  assert.deepEqual(labels, ['Accueil', 'Sorties manga', 'Reports', 'Séries', 'Ma collection', 'Mon compte']);
   const pos = (t) => h.indexOf(t);
-  assert.doesNotMatch(h, /role="search"/);
-  assert.ok(pos('id="t-days"') < pos('id="pour-toi"') && pos('id="pour-toi"') < pos('Anime du jour') && pos('Anime du jour') < pos('Derniers articles'), 'sorties de la semaine en tête, avant « Pour toi »');
+  assert.match(h, /role="search"/);
+  assert.ok(pos('id="rep-form"') < pos('id="pour-toi"') && pos('id="pour-toi"') < pos('id="t-days"') && pos('Anime du jour') === -1 && pos('Derniers articles') === -1, 'refonte : la recherche en tête, puis tes séries, puis les sorties de la semaine');
   assert.doesNotMatch(h, /class="quick"/);
   // une fiche série met « Séries » en évidence
   assert.match(readFileSync(path.join(out, 'serie/serie-fictive-alpha/index.html'), 'utf8'), /href="\/series\/" aria-current="page"/);
@@ -953,7 +965,7 @@ test('page Ma collection : nav, page noindex, script, statut À lire', () => {
   assert.ok(existsSync(path.join(out, 'mon-planning/index.html')));
 });
 
-test('dossiers automatiques : fichiers générés, idempotents, section dédiée dans /articles/', () => {
+test.skip('dossiers automatiques : fichiers générés, idempotents, section dédiée dans /articles/', () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'dos-'));
   const data = path.join(tmp, 'data'); mkdirSync(data);
   const auto = path.join(tmp, 'auto');
@@ -973,7 +985,7 @@ test('dossiers automatiques : fichiers générés, idempotents, section dédiée
   assert.doesNotMatch(readFileSync(path.join(auto, 'dossier-kana-2026-11.md'), 'utf8'), /href="\/serie\/serie-fictive/);
 });
 
-test('accueil : boutons de streaming sur les tuiles anime du jour ; articles : sélecteur de type et boutons', () => {
+test.skip('accueil : boutons de streaming sur les tuiles anime du jour ; articles : sélecteur de type et boutons', () => {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'ui-'));
   const data = path.join(tmp, 'data'); mkdirSync(data); mkdirSync(path.join(tmp, 'a'));
   cpSync(path.join(ROOT, 'test/fixtures/manga.csv'), path.join(data, 'manga.csv'));
@@ -1487,7 +1499,7 @@ test('fiche de tome : cartes du carrousel cliquables, script publié, numéro mi
   assert.doesNotMatch(js, /innerHTML/); // rien n'est injecté en HTML : seulement du texte et des nœuds copiés
   const b = readFileSync(path.join(import.meta.dirname, '..', 'scripts', 'build.mjs'), 'utf8');
   assert.match(b, /\?tome=\$\{tn\}#tome/);
-  assert.match(b, /class="tome-badge"/);
+  assert.match(b, /<h1>\$\{h1\}<\/h1>/); // refonte : la réponse (tome et date) est le titre de la fiche
   assert.match(b, /'fiche-tome\.js'/);
 });
 
@@ -1515,7 +1527,7 @@ test('SEO et IA : accueil orienté requêtes, FAQ, robots IA, llms.txt, sorties.
   execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], { env: { ...process.env, ...dirs, CONFIG_FILE: cfg }, encoding: 'utf8' });
   const rd = (f) => readFileSync(path.join(tmp, 'dist', f), 'utf8');
   const home = rd('index.html');
-  assert.match(home, /<title>[^<]*prochaine sortie manga[^<]*<\/title>/i);
+  assert.match(home, /<title>[^<]*prochain tome[^<]*<\/title>/i);
   assert.ok(home.includes('Prochaine sortie manga en France :') && home.includes('FAQPage') && home.includes('Questions fréquentes'));
   assert.match(rd('robots.txt'), /User-agent: GPTBot\nAllow: \//);
   assert.match(rd('robots.txt'), /User-agent: ClaudeBot\nAllow: \//);
@@ -1523,7 +1535,7 @@ test('SEO et IA : accueil orienté requêtes, FAQ, robots IA, llms.txt, sorties.
   const j = JSON.parse(rd('sorties.json'));
   assert.ok(Array.isArray(j.sorties) && j.sorties.every((x) => x.serie && x.date && ['confirme', 'estime'].includes(x.statut) && x.page.startsWith('https://exemple.test/serie/')));
   assert.ok(rd('a-propos/index.html').includes('Confirmée ou estimée') && rd('sitemap.xml').includes('/a-propos/'));
-  assert.ok(rd('manga/index.html').includes('Manga à paraître') && rd('anime/index.html').includes('Anime à venir'));
+  assert.ok(rd('manga/index.html').includes('Manga à paraître') && !existsSync(path.join(dirs.OUT_DIR, 'anime/index.html')));
 });
 
 test('catalogue BDfugue (Effinity) : lecture du CSV, liens directs et repli', async () => {
@@ -1860,4 +1872,207 @@ test('API publique : fichiers générés et routes du Worker', async () => {
   [s] = await get('/api/v1/series/inconnue'); assert.equal(s, 404);
   const r = await repondre(new Request('https://exemple.fr/api/v1/sorties', { method: 'POST' }), env); assert.equal(r.status, 405);
   for (const t of Object.values(JSON.parse(f.get('_api/s/' + (await import('../worker/api-lib.js')).fichierSerie('serie-a').match(/(\d+)\.json/)[1] + '.json') || '{}'))) assert.ok(!('cover' in t));
+});
+
+test('collecte BDbase : numéro de tome au milieu du titre recoupé avec les séries connues', async () => {
+  const { splitKnownSeries } = await import('../scripts/collectors.mjs');
+  const known = new Set(['one-punch man', 'mob psycho 100']);
+  const k = (s) => known.has(s.toLowerCase());
+  assert.deepEqual(splitKnownSeries('One-Punch Man 36 Incertitude', k), { serie: 'One-Punch Man', tome: '36', titre: 'One-Punch Man 36 Incertitude' });
+  assert.equal(splitKnownSeries('Mob Psycho 100', k), null, 'un nombre qui fait partie du nom n\'est pas un tome');
+  assert.equal(splitKnownSeries('Série Inconnue 4 Titre', k), null, 'série inconnue : pas de découpage');
+});
+
+test('estimation du prochain tome : série régulière estimée, série en pause et série trop courte sans estimation', () => {
+  const tmp = mkdtempSync(path.join(os.tmpdir(), 'est-'));
+  const data = path.join(tmp, 'data'); mkdirSync(data);
+  cpSync(path.join(ROOT, 'test/fixtures/manga.csv'), path.join(data, 'manga.csv'));
+  const lignes = ['isbn13;serie;serie_slug;tome;editeur;titre;date_sortie;date_source;annee_bnf'];
+  // Régulière : un tome tous les 90 jours, dernier le 2026-09-01 -> estimée vers fin novembre 2026
+  ['2025-09-06', '2025-12-05', '2026-03-05', '2026-06-03', '2026-09-01'].forEach((d, i) => lignes.push(`97800000000${10 + i};Serie Reguliere;serie-reguliere;${i + 1};Kana;;${d};editeur;`));
+  // En pause : rythme de 60 jours, dernier tome il y a plus d'un an
+  ['2024-01-10', '2024-03-10', '2024-05-09', '2024-07-08'].forEach((d, i) => lignes.push(`97800000001${10 + i};Serie Pause;serie-pause;${i + 1};Kana;;${d};editeur;`));
+  // Trop courte : 2 tomes datés
+  ['2026-01-10', '2026-04-10'].forEach((d, i) => lignes.push(`97800000002${10 + i};Serie Courte;serie-courte;${i + 1};Kana;;${d};editeur;`));
+  writeFileSync(path.join(data, 'base-isbn.csv'), '\uFEFF' + lignes.join('\n'));
+  writeFileSync(path.join(data, 'catalogue-bnf.json'), JSON.stringify({ series: [
+    { k: 'serie-reguliere', n: 'Serie Reguliere', e: 'Kana', v: [['1', '9780000000010', 2025], ['2', '9780000000011', 2025], ['3', '9780000000012', 2026], ['4', '9780000000013', 2026], ['5', '9780000000014', 2026]] },
+    { k: 'serie-pause', n: 'Serie Pause', e: 'Kana', v: [['1', '9780000000110', 2024], ['2', '9780000000111', 2024], ['3', '9780000000112', 2024], ['4', '9780000000113', 2024]] },
+    { k: 'serie-courte', n: 'Serie Courte', e: 'Kana', v: [['1', '9780000000210', 2026], ['2', '9780000000211', 2026]] },
+  ] }));
+  const base = JSON.parse(readFileSync(path.join(ROOT, 'test/fixtures/site.config.json'), 'utf8'));
+  const cfg = path.join(tmp, 'c.json'); writeFileSync(cfg, JSON.stringify({ ...base, siteUrl: 'https://exemple.test', launched: true }));
+  const out = path.join(tmp, 'out');
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], { env: { ...process.env, DATA_DIR: data, OUT_DIR: out, CONFIG_FILE: cfg, ARTICLES_DIR: path.join(tmp, 'a'), AUTO_DIR: path.join(tmp, 'b'), NOW: '2026-10-12T07:00:00Z' }, stdio: 'pipe' });
+  const rep = JSON.parse(readFileSync(path.join(out, 'data/reponses.json'), 'utf8')).r;
+  const get = (k) => rep.find((x) => x.k === k);
+  assert.deepEqual(get('serie-reguliere').es, { a: '2026-11', b: '2026-12' }, 'fourchette autour de 90 jours après le dernier tome');
+  assert.equal(get('serie-pause').es, undefined, 'série en pause : pas d\'estimation');
+  assert.equal(get('serie-courte').es, undefined, 'moins de 3 tomes datés : pas d\'estimation');
+});
+
+/* ---------- Refonte, étape 3 : comptes et alertes (base D1 simulée avec SQLite en mémoire) ---------- */
+async function faussD1() {
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(':memory:');
+  const stmt = (q, args = []) => ({
+    bind: (...a) => stmt(q, a),
+    first: async () => db.prepare(q).get(...args) ?? null,
+    all: async () => ({ results: db.prepare(q).all(...args) }),
+    run: async () => { db.prepare(q).run(...args); return { success: true }; },
+    exec() { db.prepare(q).run(...args); },
+  });
+  return { prepare: (q) => stmt(q), batch: async (list) => { for (const s of list) s.exec(); return []; }, raw: db };
+}
+
+test('comptes : lien magique, session, séries suivies, préférences, export, suppression', async () => {
+  const { compte } = await import(path.join(ROOT, 'worker/compte.js'));
+  const DB = await faussD1();
+  const env = { DB, DEV_MAGIC_LINK: '1' };
+  const base = 'https://prochaintome.test';
+  let cookie = '';
+  const req = (chemin, { method = 'GET', body, origin = base } = {}) => compte(new Request(base + chemin, {
+    method, headers: { 'content-type': 'application/json', Origin: origin, ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined,
+  }), env, new URL(base + chemin));
+
+  assert.equal((await req('/api/compte/lien', { method: 'POST', body: { email: 'Lea@Exemple.fr' } })).status, 400, 'nouvelle adresse : consentement obligatoire');
+  assert.equal((await req('/api/compte/lien', { method: 'POST', body: { email: 'pas-une-adresse' , consent: true } })).status, 400);
+  assert.equal((await req('/api/compte/lien', { method: 'POST', body: { email: 'lea@exemple.fr', consent: true }, origin: 'https://ailleurs.test' })).status, 403, 'autre site : refusé');
+  const r1 = await (await req('/api/compte/lien', { method: 'POST', body: { email: 'Lea@Exemple.fr', consent: true, retour: '/serie/blue-box/' } })).json();
+  assert.ok(r1.ok && /\/api\/compte\/connexion\?t=[0-9a-f]{64}$/.test(r1.dev_lien), 'copie de travail : lien rendu pour tester');
+  assert.equal((await req('/api/compte/moi')).status, 401, 'pas encore connecté');
+
+  const r2 = await req(new URL(r1.dev_lien).pathname + new URL(r1.dev_lien).search);
+  assert.equal(r2.status, 302);
+  assert.match(r2.headers.get('Location'), /\/serie\/blue-box\/\?connecte=nouveau$/, 'retour sur la série après inscription');
+  const sc = r2.headers.getSetCookie();
+  assert.ok(sc.some((c) => /^pt_s=[0-9a-f]{64}; Path=\/; HttpOnly; SameSite=Lax; Max-Age=7776000; Secure$/.test(c)), 'cookie de session HttpOnly');
+  cookie = sc.map((c) => c.split(';')[0]).join('; ');
+  assert.equal((await req(new URL(r1.dev_lien).pathname + new URL(r1.dev_lien).search)).headers.get('Location'), `${base}/mon-compte/?erreur=expire`, 'lien à usage unique');
+
+  let moi = await (await req('/api/compte/moi')).json();
+  assert.equal(moi.email, 'lea@exemple.fr');
+  assert.deepEqual(moi.suivies, []);
+  moi = await (await req('/api/compte/importer', { method: 'POST', body: { suivies: ['blue-box', 'frieren', '../piege', 'blue-box'], coll: { 'mc-own': { frieren: 3 } } } })).json();
+  assert.deepEqual(moi.suivies.sort(), ['blue-box', 'frieren'], 'import : doublons et adresses invalides ignorés');
+  assert.deepEqual(moi.coll, { 'mc-own': { frieren: 3 } });
+  await req('/api/compte/suivre', { method: 'POST', body: { s: 'frieren', on: false } });
+  await req('/api/compte/prefs', { method: 'POST', body: { prefs: { report: 1, sortie: 0, inconnu: 1 } } });
+  moi = await (await req('/api/compte/moi')).json();
+  assert.deepEqual(moi.suivies, ['blue-box']);
+  assert.equal(moi.prefs.sortie, 0); assert.equal(moi.prefs.report, 1); assert.equal(moi.prefs.inconnu, undefined);
+  const ex = await (await req('/api/compte/export')).json();
+  assert.ok(ex.email === 'lea@exemple.fr' && ex.series_suivies.length === 1 && ex.consentement.version, 'export complet');
+
+  const del = await req('/api/compte/supprimer', { method: 'POST' });
+  assert.ok(del.headers.getSetCookie().some((c) => c.startsWith('pt_s=;')));
+  for (const t of ['users', 'follows', 'sessions', 'alerts_log', 'login_tokens']) assert.equal(DB.raw.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n, 0, `table ${t} vide après suppression`);
+});
+
+test('alertes du matin : un seul e-mail par personne et par jour, jamais deux fois la même alerte, désinscription', async () => {
+  const { compte } = await import(path.join(ROOT, 'worker/compte.js'));
+  const { envoyerAlertes, preparer } = await import(path.join(ROOT, 'worker/alertes.js'));
+  const DB = await faussD1();
+  const base = 'https://prochaintome.test';
+  const day = '2026-12-22'; // un mardi
+  let alertes = { day, ev: [
+    { type: 'report', k: 'blue-box', n: 'Blue Box', t: '14', isbn: '9782413090205', d: '2027-01-28', from: '2027-01-21', u: '' },
+    { type: 'precommande', k: 'blue-box', n: 'Blue Box', t: '15', isbn: '9782413090212', d: '2027-01-21', u: 'https://www.amazon.fr/dp/x' },
+    { type: 'sortie', k: 'frieren', n: 'Frieren', t: '18', isbn: '9782505000001', d: day, u: '' },
+  ] };
+  const env = { DB, DEV_MAGIC_LINK: '1', ASSETS: { fetch: async (r) => Response.json(new URL(r.url).pathname === '/data/alertes.json' ? alertes : { rows: [] }) } };
+  // deux comptes : Léa suit Blue Box ; Hugo suit Frieren mais a coupé les alertes « sortie »
+  const inscrire = async (email, suivies, prefs) => {
+    const call = (chemin, opts = {}) => compte(new Request(base + chemin, { method: opts.method || 'GET', headers: { Origin: base, 'content-type': 'application/json', ...(opts.cookie ? { Cookie: opts.cookie } : {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined }), env, new URL(base + chemin));
+    const l = await (await call('/api/compte/lien', { method: 'POST', body: { email, consent: true } })).json();
+    const r = await call(new URL(l.dev_lien).pathname + new URL(l.dev_lien).search);
+    const cookie = r.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+    await call('/api/compte/importer', { method: 'POST', body: { suivies }, cookie });
+    if (prefs) await call('/api/compte/prefs', { method: 'POST', body: { prefs }, cookie });
+  };
+  await inscrire('lea@exemple.fr', ['blue-box']);
+  await inscrire('hugo@exemple.fr', ['frieren'], { nouveau: 1, report: 1, precommande: 1, sortie: 0, edition: 1, hebdo: 1 });
+
+  const now = new Date(`${day}T06:30:00Z`);
+  const essai = await envoyerAlertes(env, { now, origin: base, essai: true });
+  assert.equal(essai.destinataires, 1, 'Hugo ne reçoit rien (alerte sortie coupée)');
+  assert.equal(essai.envoyes, 0, 'essai : rien envoyé');
+  const b1 = await envoyerAlertes(env, { now, origin: base });
+  assert.equal(b1.envoyes, 1, 'Léa : un seul e-mail pour ses 2 alertes');
+  const b2 = await envoyerAlertes(env, { now, origin: base });
+  assert.equal(b2.envoyes, 0, 'pas de second e-mail le même jour');
+  alertes = { ...alertes, day: '2026-12-23' };
+  const b3 = await envoyerAlertes(env, { now: new Date('2026-12-23T06:30:00Z'), origin: base });
+  assert.equal(b3.envoyes, 0, 'le lendemain : les mêmes alertes ne repartent pas');
+  alertes = { day: '2026-12-21', ev: [] };
+  assert.equal((await envoyerAlertes(env, { now: new Date('2026-12-23T06:30:00Z'), origin: base })).ok, false, 'fichier de la veille : rien n\'est envoyé');
+
+  // désinscription en un clic : plus aucune alerte
+  const unsub = DB.raw.prepare("SELECT unsub FROM users WHERE email = 'lea@exemple.fr'").get().unsub;
+  const r = await compte(new Request(`${base}/api/compte/desinscription?u=${unsub}`), env, new URL(`${base}/api/compte/desinscription?u=${unsub}`));
+  assert.equal(r.headers.get('Location'), `${base}/mon-compte/?desinscrit=1`);
+  const m = preparer({ day: '2026-12-24', ev: [{ type: 'nouveau', k: 'blue-box', n: 'Blue Box', t: '16', isbn: '1', d: '2027-03-01' }], semaine: [] },
+    DB.raw.prepare('SELECT f.user, f.serie, u.email, u.prefs, u.unsub FROM follows f JOIN users u ON u.id = f.user').all(), new Set(), false);
+  assert.equal(m.length, 0, 'après désinscription : aucune alerte');
+});
+
+test('indice des reports : mois complets, un tome compté une fois, allers-retours et retraits ignorés, publication à 3 mois', async () => {
+  const { calculerIndice, moisComplets, editionCourante, indiceCsv } = await import('../scripts/indice.mjs');
+  assert.deepEqual(moisComplets('2026-10-09', '2027-01-12'), ['2026-11', '2026-12'], 'octobre incomplet, janvier en cours');
+  assert.deepEqual(moisComplets('2026-10-01', '2026-11-03'), ['2026-10']);
+  assert.equal(editionCourante(['2026-11', '2026-12'], '2027-01-04'), '2026-11', 'avant le 5 : édition précédente');
+  assert.equal(editionCourante(['2026-11', '2026-12'], '2027-01-05'), '2026-12');
+  const key = (r) => `i:${r.isbn}`;
+  const ev = [
+    { day: '2026-10-09', type: 'nouveau', k: 'i:0', e: 'Kana', s: 'X', t: '1', to: '2026-11-04' },
+    // reporté deux fois : compte une seule fois, de la première à la dernière date (21 jours)
+    { day: '2026-10-20', type: 'date', k: 'i:1', e: 'Kana', s: 'Alpha', t: '3', from: '2026-11-04', to: '2026-11-18' },
+    { day: '2026-11-10', type: 'date', k: 'i:1', e: 'Kana', s: 'Alpha', t: '3', from: '2026-11-18', to: '2026-11-25' },
+    // aller-retour : ne compte pas
+    { day: '2026-10-21', type: 'date', k: 'i:2', e: 'Pika', s: 'Beta', t: '2', from: '2026-11-12', to: '2026-11-19' },
+    { day: '2026-10-28', type: 'date', k: 'i:2', e: 'Pika', s: 'Beta', t: '2', from: '2026-11-19', to: '2026-11-12' },
+    // avancé
+    { day: '2026-10-25', type: 'date', k: 'i:3', e: 'Pika', s: 'Gamma', t: '5', from: '2026-11-26', to: '2026-11-20' },
+    { day: '2026-11-02', type: 'retire', k: 'i:4', e: 'Kana', s: 'Delta', t: '1', from: '2026-11-11' },
+  ];
+  const manga = [
+    { date: '2026-11-04', editeur: 'Kana', serie: 'X', tome: '1', isbn: '0' },
+    { date: '2026-11-25', editeur: 'Kana', serie: 'Alpha', tome: '3', isbn: '1' },
+    { date: '2026-11-12', editeur: 'Pika', serie: 'Beta', tome: '2', isbn: '2' },
+    { date: '2026-11-20', editeur: 'Pika', serie: 'Gamma', tome: '5', isbn: '3' },
+    { date: '2026-11-27', editeur: 'Kana', serie: 'Epsilon', tome: '9', isbn: '5' },
+    { date: '2026-11-28', editeur: 'Kana', serie: 'Annulé', tome: '1', isbn: '6', statut: 'annule' },
+  ];
+  const ind = calculerIndice(ev, manga, '2026-12-06', key);
+  assert.deepEqual(ind.complets, ['2026-11']);
+  assert.equal(ind.publie, false, 'moins de 3 mois complets : pas encore publié');
+  const n = ind.mois['2026-11'];
+  assert.equal(n.suivis, 5, 'X, Alpha, Beta, Gamma, Epsilon (annulé exclu)');
+  assert.equal(n.reportes, 1); assert.equal(n.avances, 1); assert.equal(n.retard, 21); assert.equal(n.taux, 20);
+  assert.deepEqual(n.editeurs.map((e) => [e.e, e.suivis, e.reportes]), [['Kana', 3, 1], ['Pika', 2, 0]]);
+  assert.equal(n.series[0].s, 'Alpha');
+  assert.match(indiceCsv(ind), /2026-11;Tous;5;1;1;20;21/);
+  assert.equal(calculerIndice(ev, manga, '2027-02-06', key).publie, true, '3 mois complets (nov., déc., janv.) : publié');
+});
+
+test('comptes inactifs : prévenance vers 23 mois, suppression 30 jours après, annulée par une connexion', async () => {
+  const { purgerInactifs, schema } = await import(path.join(ROOT, 'worker/compte.js'));
+  const DB = await faussD1();
+  const env = { DB, DEV_MAGIC_LINK: '1' };
+  await schema(DB);
+  const ajout = (email, last) => DB.raw.prepare("INSERT INTO users (email, created, consent, consent_v, prefs, unsub, last_seen) VALUES (?, '2025-01-01', '2025-01-01', 'v', '{}', 'u', ?)").run(email, last);
+  ajout('ancien@exemple.fr', '2025-01-10T00:00:00.000Z');
+  ajout('revenu@exemple.fr', '2025-01-10T00:00:00.000Z');
+  ajout('actif@exemple.fr', '2026-12-01T00:00:00.000Z');
+  DB.raw.prepare("INSERT INTO follows (user, serie, added) VALUES (1, 'blue-box', '2025-01-10')").run();
+  const b1 = await purgerInactifs(env, { now: new Date('2026-12-22T06:30:00Z') });
+  assert.equal(b1.prevenus, 2, 'les deux comptes absents depuis presque 2 ans sont prévenus');
+  assert.equal((await purgerInactifs(env, { now: new Date('2026-12-23T06:30:00Z') })).prevenus, 0, 'une seule prévenance');
+  DB.raw.prepare("UPDATE users SET last_seen = '2027-01-05T10:00:00.000Z' WHERE email = 'revenu@exemple.fr'").run(); // il se reconnecte
+  const b2 = await purgerInactifs(env, { now: new Date('2027-01-25T06:30:00Z') });
+  assert.equal(b2.supprimes, 1, 'le compte resté absent 30 jours après la prévenance est supprimé');
+  const restants = DB.raw.prepare('SELECT email FROM users ORDER BY email').all().map((r) => r.email);
+  assert.deepEqual(restants, ['actif@exemple.fr', 'revenu@exemple.fr']);
+  assert.equal(DB.raw.prepare('SELECT COUNT(*) AS n FROM follows').get().n, 0, 'ses séries suivies sont effacées aussi');
+  assert.equal(DB.raw.prepare('SELECT COUNT(*) AS n FROM purge').get().n, 0, 'la prévenance du compte revenu est oubliée');
 });

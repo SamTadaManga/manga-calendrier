@@ -4,7 +4,7 @@ import { paths, now } from './lib.mjs';
 
 const P = paths();
 const MAX_DAYS = Number(process.env.MAX_STALE_DAYS || 3);
-const KEY = ['Anime · AniList', 'Manga · Glénat', 'Manga · Kana', 'Manga · Pika', 'Manga · Ki-oon'];
+const KEY = ['Manga · Glénat', 'Manga · Kana', 'Manga · Pika', 'Manga · Ki-oon'];
 const { sources } = readStatus(P.dataDir);
 const late = [];
 for (const [name, v] of Object.entries(sources)) {
