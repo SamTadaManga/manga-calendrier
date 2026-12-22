@@ -116,7 +116,7 @@ test('chaîne complète : fetch (simulé), articles du jour, build', () => {
   assert.ok(anime.episodes.every((e) => e.title && typeof e.airingAt === 'number'));
 
   const adaptJson = JSON.parse(read(dirs.DATA_DIR, 'adaptations.json'));
-  assert.deepEqual(adaptJson.series['serie-fictive-alpha'].i, { au: ['Auteur Test'], sc: ['Auteur Test'], ar: ['Auteur Test'], g: ['Action', 'Sci-Fi'], st: 'RELEASING', y: 2019, v: 2 }, 'fiche auteur, genres, état');
+  assert.deepEqual(adaptJson.series['serie-fictive-alpha'].i, { au: ['Auteur Test'], sc: ['Auteur Test'], ar: ['Auteur Test'], g: ['Action', 'Sci-Fi'], st: 'RELEASING', y: 2019, p: 54321, v: 3 }, 'fiche auteur, genres, état, popularité');
   run('daily-articles.mjs');
   const animeMd = read(dirs.AUTO_DIR, 'anime-2026-10-12.md');
   assert.ok(animeMd.includes('02 h 30') && animeMd.includes('17 h 00') && animeMd.includes('23 h 30'));
@@ -329,7 +329,7 @@ test('changements : chaîne complète (collecte, articles du jour, pages)', () =
   assert.ok(page.includes('Reporté') && page.includes('Übel Blatt II') && page.includes('Annoncé') && page.includes('Nouvelle Série'));
   const mangaPage = readFileSync(path.join(dirs.OUT_DIR, 'manga/index.html'), 'utf8');
   assert.ok(/Reporté \(avant : /.test(mangaPage), 'badge de report sur la page manga');
-  assert.ok(readFileSync(path.join(dirs.OUT_DIR, 'index.html'), 'utf8').includes('Derniers changements de date'));
+  assert.ok(readFileSync(path.join(dirs.OUT_DIR, 'index.html'), 'utf8').includes('Tomes décalés cette semaine'), 'refonte : les 5 derniers reports sous la recherche');
 });
 
 /* ------------------------------------------------------------ couvertures */
@@ -520,7 +520,7 @@ test('newsletter : formulaire et mentions seulement si formAction est renseigné
   assert.ok(!off('index.html').includes('nl-form') && !off('newsletter/index.html').includes('<form') && off('newsletter/index.html').includes('noindex'));
   assert.ok(!off('mentions-legales/index.html').includes('id="newsletter"'));
   const on = build({ newsletter: { formAction: 'https://exemple.com/s', emailField: 'fields[email]', provider: 'MailerLite' } }, 'on');
-  assert.ok(on('index.html').includes('nl-form') && on('newsletter/index.html').includes('action="https://exemple.com/s"') && on('newsletter/index.html').includes('name="fields[email]"'));
+  assert.ok(on('newsletter/index.html').includes('action="https://exemple.com/s"') && on('newsletter/index.html').includes('name="fields[email]"'));
   assert.ok(on('mentions-legales/index.html').includes('à MailerLite') && !on('mentions-legales/index.html').includes('ne collecte pas'));
   assert.ok(!on('sitemap.xml').includes('/newsletter/'), 'refonte : newsletter hors sitemap');
   const http = build({ newsletter: { formAction: 'http://exemple.com/s' } }, 'http');
@@ -897,7 +897,13 @@ test('accueil : tuiles de jours cliquables vers /semaine/, blocs du jour en carr
   execFileSync('node', [path.join(ROOT, 'scripts/build.mjs')], { env, stdio: 'pipe' });
   const h = readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.match(h, /class="d-link" href="\/semaine\/#j-2026-10-12"/);
-  assert.match(h, /<ul class="hscroll"/);
+  // Refonte, étape 2 : la recherche-réponse remplace les carrousels du jour
+  assert.match(h, /id="rep-form"/);
+  assert.match(h, /\/reponse\.js/);
+  const rep = JSON.parse(readFileSync(path.join(out, 'data/reponses.json'), 'utf8'));
+  const alpha = rep.r.find((x) => x.k === 'serie-fictive-alpha');
+  assert.ok(alpha && alpha.x && alpha.x.d >= '2026-10-12' && ['c', 'a', 'e'].includes(alpha.x.s), 'réponse : prochain tome daté avec son statut');
+  assert.ok(!readFileSync(path.join(out, 'manga/index.html'), 'utf8').includes('/reponse.js'), 'script chargé sur l\'accueil seulement');
 });
 
 test('accueil et navigation : menu demandé, ordre des blocs, raccourcis et sélections', () => {
@@ -914,8 +920,8 @@ test('accueil et navigation : menu demandé, ordre des blocs, raccourcis et sél
   const labels = [...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
   assert.deepEqual(labels, ['Accueil', 'Sorties manga', 'Reports', 'Séries', 'Ma collection']);
   const pos = (t) => h.indexOf(t);
-  assert.doesNotMatch(h, /role="search"/);
-  assert.ok(pos('id="t-days"') < pos('id="pour-toi"') && pos('Anime du jour') === -1 && pos('Derniers articles') === -1, 'sorties de la semaine en tête, avant « Pour toi » ; plus d\'anime ni d\'articles (refonte)');
+  assert.match(h, /role="search"/);
+  assert.ok(pos('id="rep-form"') < pos('id="pour-toi"') && pos('id="pour-toi"') < pos('id="t-days"') && pos('Anime du jour') === -1 && pos('Derniers articles') === -1, 'refonte : la recherche en tête, puis tes séries, puis les sorties de la semaine');
   assert.doesNotMatch(h, /class="quick"/);
   // une fiche série met « Séries » en évidence
   assert.match(readFileSync(path.join(out, 'serie/serie-fictive-alpha/index.html'), 'utf8'), /href="\/series\/" aria-current="page"/);

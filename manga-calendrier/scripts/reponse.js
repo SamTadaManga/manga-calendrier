@@ -1,0 +1,139 @@
+/* Accueil : « Quand sort le prochain tome de… ? ».
+   L'index des réponses (/data/reponses.json, une entrée par série) est chargé à la première saisie,
+   ou tout de suite si l'adresse contient ?s=<série> (liens des réseaux sociaux). Aucune donnée n'est envoyée. */
+(function () {
+  'use strict';
+  var form = document.getElementById('rep-form');
+  if (!form) return;
+  var input = document.getElementById('rep-q'), sug = document.getElementById('rep-sug'), card = document.getElementById('rep-card');
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  var data = null, loading = null, items = [], cur = -1;
+
+  var norm = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+  var squash = function (s) { return norm(s).replace(/ /g, ''); };
+  function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function frDate(d) { var p = d.split('-'), dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); return JOURS[dt.getUTCDay()] + ' ' + (+p[2] === 1 ? '1er' : +p[2]) + ' ' + MOIS[+p[1] - 1] + ' ' + p[0]; }
+  var MOISC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  function frShort(d) { var p = d.split('-'); return +p[2] + ' ' + MOISC[+p[1] - 1] + ' ' + p[0]; }
+  function tomeLbl(t) { return t ? (/^\d/.test(t) ? 'le tome ' + t : t) : 'le prochain volume'; }
+
+  function load() {
+    if (data) return Promise.resolve(data);
+    if (!loading) loading = fetch('/data/reponses.json').then(function (r) { return r.json(); }).then(function (j) {
+      data = j;
+      for (var i = 0; i < j.r.length; i++) { var x = j.r[i]; x._n = norm(x.n); x._q = squash(x.n); x._a = norm(x.a); }
+      return j;
+    });
+    return loading;
+  }
+
+  /* Classement : début du nom > début d'un mot > contenu ; bonus aux séries qui ont un tome annoncé, puis aux plus longues. */
+  function search(q) {
+    var nq = norm(q), sq = squash(q);
+    if (sq.length < 2) return [];
+    var out = [];
+    for (var i = 0; i < data.r.length; i++) {
+      var x = data.r[i], sc = 0;
+      if (x._n.indexOf(nq) === 0 || x._q.indexOf(sq) === 0) sc = 4;
+      else if ((' ' + x._n).indexOf(' ' + nq) > -1) sc = 3;
+      else if (x._q.indexOf(sq) > -1) sc = 2;
+      else if (x._a && x._a.indexOf(nq) > -1) sc = 1;
+      if (!sc) continue;
+      // à score égal : popularité AniList d'abord (jusqu'à ~0,6), puis tome annoncé, puis nombre de tomes
+      out.push([sc + Math.log10((x.p || 0) + 1) / 10 + (x.x ? 0.05 : 0) + Math.min(x.nb || 0, 100) / 10000, x]);
+    }
+    out.sort(function (a, b) { return b[0] - a[0]; });
+    return out.slice(0, 8).map(function (p) { return p[1]; });
+  }
+
+  function renderSug() {
+    sug.textContent = ''; cur = -1;
+    if (!data) return;
+    items = search(input.value);
+    sug.hidden = !items.length;
+    input.setAttribute('aria-expanded', items.length ? 'true' : 'false');
+    items.forEach(function (x, i) {
+      var li = h('li'); li.setAttribute('role', 'option'); li.id = 'rep-o' + i;
+      li.appendChild(h('strong', '', x.n));
+      li.appendChild(h('span', 'muted', x.x ? (x.x.t ? 'tome ' + x.x.t + ' · ' : '') + frShort(x.x.d) : (x.nb ? x.nb + (x.nb > 1 ? ' tomes parus' : ' tome paru') : '')));
+      li.addEventListener('mousedown', function (e) { e.preventDefault(); choose(x); });
+      sug.appendChild(li);
+    });
+  }
+  function move(d) {
+    if (!items.length) return;
+    cur = (cur + d + items.length) % items.length;
+    var lis = sug.children;
+    for (var i = 0; i < lis.length; i++) lis[i].classList.toggle('on', i === cur);
+    input.setAttribute('aria-activedescendant', 'rep-o' + cur);
+  }
+
+  function choose(x) {
+    sug.hidden = true; input.setAttribute('aria-expanded', 'false');
+    input.value = x.n;
+    show(x);
+    try { history.replaceState(null, '', '/?s=' + encodeURIComponent(x.k)); } catch (e) { /* sans importance */ }
+  }
+
+  function show(x) {
+    card.textContent = '';
+    card.hidden = false;
+    var wrap = h('div', 'rep-in');
+    if (x.c && /^(https:\/\/|\/cdn-cgi\/)/.test(x.c)) {
+      var im = h('img', 'rep-cover'); im.src = x.c; im.alt = 'Couverture de ' + x.n; im.width = 120; im.height = 180; im.referrerPolicy = 'no-referrer';
+      im.onerror = function () { im.remove(); };
+      wrap.appendChild(im);
+    }
+    var t = h('div', 'rep-txt');
+    t.appendChild(h('p', 'rep-serie', x.n + (x.e ? ' · ' + x.e : '')));
+    var ans = h('p', 'rep-ans');
+    var today = data.today;
+    if (x.x) {
+      var st = x.x.s === 'c' ? 'date confirmée par l\'éditeur' : x.x.s === 'a' ? 'date annoncée' : 'date estimée';
+      var lbl = tomeLbl(x.x.t);
+      ans.appendChild(document.createTextNode(lbl.charAt(0).toUpperCase() + lbl.slice(1) + (x.x.d === today ? ' sort ' : ' sortira le ')));
+      ans.appendChild(h('strong', '', x.x.d === today ? 'aujourd\'hui' : frDate(x.x.d)));
+      ans.appendChild(document.createTextNode('.'));
+      t.appendChild(ans);
+      t.appendChild(h('p', 'rep-st s-' + x.x.s, st));
+    } else {
+      ans.appendChild(document.createTextNode('Aucun nouveau tome n\'est annoncé pour le moment.'));
+      t.appendChild(ans);
+      if (x.l && (x.l.t || x.l.y || x.l.d)) t.appendChild(h('p', 'muted', 'Dernier tome paru en France : ' + (x.l.t ? (/^\d/.test(x.l.t) ? 'tome ' + x.l.t : x.l.t) : '') + (x.l.d ? ' (' + frShort(x.l.d) + ')' : x.l.y ? ' (' + x.l.y + ')' : '') + (x.nb ? ' · ' + x.nb + (x.nb > 1 ? ' tomes parus' : ' tome paru') : '') + '.'));
+    }
+    var act = h('div', 'rep-act');
+    if (x.x && x.x.b) {
+      var a = h('a', 'stream shop stream-lg s-amazon', (x.x.d > today ? 'Précommander' : 'Acheter') + ' sur Amazon');
+      a.href = x.x.b; a.rel = 'sponsored noopener'; a.target = '_blank';
+      a.setAttribute('data-sh', 'amazon'); a.setAttribute('data-k', x.k);
+      act.appendChild(a);
+    }
+    var f = h('button', 'follow', 'Suivre'); f.type = 'button'; f.setAttribute('data-s', x.k); f.setAttribute('data-n', x.n);
+    act.appendChild(f);
+    var fiche = h('a', 'rep-fiche', 'Voir la fiche complète'); fiche.href = '/serie/' + x.k + '/';
+    act.appendChild(fiche);
+    t.appendChild(act);
+    if (x.x && x.x.b) t.appendChild(h('p', 'muted rep-affil', 'Lien d\'affiliation : il ne change pas le prix, mais peut rapporter une petite commission au site.'));
+    wrap.appendChild(t);
+    card.appendChild(wrap);
+    if (window.mcPaint) window.mcPaint();
+  }
+
+  input.addEventListener('focus', load, { once: true });
+  input.addEventListener('input', function () { load().then(renderSug); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Escape') { sug.hidden = true; }
+  });
+  input.addEventListener('blur', function () { setTimeout(function () { sug.hidden = true; }, 150); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    load().then(function () { var r = items.length ? items : search(input.value); if (cur > -1 && items[cur]) choose(items[cur]); else if (r[0]) choose(r[0]); else { card.hidden = false; card.textContent = ''; card.appendChild(h('p', 'rep-ans', 'Aucune série trouvée pour « ' + input.value + ' ». Essaie un autre titre.')); } });
+  });
+
+  /* ?s=<série> : réponse affichée d'emblée (liens des réseaux sociaux) */
+  var m = /[?&]s=([^&#]+)/.exec(location.search);
+  if (m) load().then(function () { var k = decodeURIComponent(m[1]); for (var i = 0; i < data.r.length; i++) if (data.r[i].k === k) { choose(data.r[i]); break; } });
+})();

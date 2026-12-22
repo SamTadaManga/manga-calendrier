@@ -203,7 +203,7 @@ ${body}
 <p><a href="/manga.ics">Agenda manga (.ics)</a>${siteUrlOk ? '<a href="/feed.xml">Flux RSS</a>' : ''}<a href="/nouveautes/">Nouveautés</a><a href="/changements/">Changements</a><a href="/mon-planning/">Mon planning</a>${NL.on ? '<a href="/newsletter/">Newsletter</a>' : ''}${reportLink()}<a href="/editeurs/">Éditeurs</a><a href="/genres/">Genres</a><a href="/partager/">Visuels à partager</a><a href="/etat/">État des données</a><a href="/a-propos/">À propos et méthode</a><a href="/mentions-legales/">Mentions légales</a></p>
 </div></footer>
 <script src="${av('suivi.js')}" defer></script>
-<script src="${av('mesure.js')}" defer></script>
+${pathname === '/' ? `<script src="${av('reponse.js')}" defer></script>\n` : ''}<script src="${av('mesure.js')}" defer></script>
 <script src="${av('jour.js')}" defer></script>
 <script src="${av('visite.js')}" defer></script>
 <script src="${av('clic.js')}" defer></script>
@@ -514,34 +514,29 @@ const dots = (rows) => [...new Set(rows.map((r) => pubKey(r.editeur)))]
     ['Peut-on ajouter les sorties à son agenda ?', 'Oui : l\'agenda manga.ics s\'abonne depuis Google Agenda, Apple Calendrier ou Outlook et se met à jour automatiquement.'],
   ];
   const FAQ_HTML = `<section class="faq" id="faq" aria-labelledby="t-faq"><h2 id="t-faq">Questions fréquentes</h2>${FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}<p class="more"><a href="/a-propos/">Comment fonctionne le site, d'où viennent les données</a></p></section>`;
+  // Refonte, étape 2 : l'accueil répond d'abord à la question du nom du site. La carte réponse est construite par reponse.js
+  // à partir de /data/reponses.json ; ?s=<série> l'affiche d'emblée (liens des réseaux), l'adresse canonique reste « / ».
   const body = `
-<section class="week" aria-labelledby="t-week">
-<div class="week-head"><h1 id="t-week" class="logo"><span class="lg-a">Prochaine sortie manga</span> <span class="lg-b"><i>et</i> <b>prochain tome</b><u>,</u></span> <span class="lg-c">jour par jour</span></h1>
+<section class="rep-hero" aria-labelledby="t-rep">
+<h1 id="t-rep" class="logo"><span class="lg-a">Quand sort le</span> <span class="lg-b"><b>prochain tome</b></span> <span class="lg-c">de ta série ?</span></h1>
+<form id="rep-form" class="rep-form" role="search" action="/recherche/" method="get" autocomplete="off">
+<label class="sr" for="rep-q">Nom de la série</label>
+<input id="rep-q" name="q" type="search" placeholder="One Piece, Frieren, Blue Lock…" role="combobox" aria-autocomplete="list" aria-controls="rep-sug" aria-expanded="false" enterkeyhint="search">
+<button type="submit">Chercher</button>
+<ul id="rep-sug" class="rep-sug" role="listbox" hidden></ul>
+</form>
+<div id="rep-card" class="rep-card panel" aria-live="polite" hidden></div>
 ${HOME_ANSWER}
-<p class="updated muted" id="updated" data-t="${esc(updatedIso)}">Mis à jour le ${esc(frDate(parisKey(new Date(updatedIso))))}</p></div>
-<section aria-labelledby="t-days">
+<p class="updated muted" id="updated" data-t="${esc(updatedIso)}">Mis à jour le ${esc(frDate(parisKey(new Date(updatedIso))))}</p>
+</section>
+<section class="pour-toi" id="pour-toi" aria-labelledby="t-pt" hidden><h2 id="t-pt">Tes séries cette semaine</h2><div id="pt-body"></div></section>
+<div class="since panel" id="since" hidden></div>
+${strip ? `<section aria-labelledby="t-days">
 <h2 id="t-days">Les sorties de la semaine</h2>
 <ul class="strip">${strip}</ul>
 <p class="more"><a href="/semaine/">Voir la semaine en détail</a></p>
-</section>
-${DECALES_HOME}
-<section class="pour-toi" id="pour-toi" aria-labelledby="t-pt" hidden><h2 id="t-pt">Pour toi cette semaine</h2><div id="pt-body"></div></section>
-<div class="since panel" id="since" hidden></div>
-</section>
-${mangaToday.length ? `<section aria-label="Aujourd'hui" data-day="${today}">
-<h2>Manga du ${esc(frDate(today))}</h2>
-${showCovers ? `<ul class="hscroll" tabindex="0" aria-label="Sorties manga du jour">${mangaToday.map(tile).join('')}</ul>` : `<ul class="list panel">${mangaToday.map((r) => releaseItem(r)).join('')}</ul>`}
 </section>` : ''}
-${mangaNext.length ? `<section><h2>Prochaines sorties manga</h2>${shelf.length >= 6 ? `<ul class="shelf">${shelf.map(tile).join('')}</ul>` : `<ul class="list panel">${mangaNext.map((r) => releaseItem(r, true)).join('')}</ul>`}<p class="more"><a href="/manga/">Tout le calendrier manga</a></p></section>` : ''}
-${recent.length ? `<section><h2>Derniers changements de date</h2><ul class="list panel">${recent.map(changeItem).join('')}</ul><p class="more"><a href="/changements/">Tous les changements</a></p></section>` : ''}
-${newShelf.length ? `<section><h2>Nouvelles séries à découvrir</h2>${showCovers ? `<ul class="shelf">${newShelf.map(tile).join('')}</ul>` : `<ul class="list panel">${newShelf.map((r) => releaseItem(r, true)).join('')}</ul>`}<p class="more"><a href="/nouveautes/">Toutes les nouveautés</a></p></section>` : ''}
-${(() => {
-    const gs = [...GENRE_COUNT.keys()].filter(genreOk).sort((a, b) => GENRE_COUNT.get(b) - GENRE_COUNT.get(a)).slice(0, 8);
-    const guides = articles.filter((a) => a.kind === 'redac').slice(0, 3);
-    if (!gs.length && !guides.length) return '';
-    return `<section class="selections"><h2>Sélections et recommandations</h2>${gs.length ? `<p class="chiprow">${gs.map((g) => `<a class="chip" href="/genre/${genreSlug(g)}/">${esc(GENRE_FR[g])} <span class="n">${GENRE_COUNT.get(g)}</span></a>`).join('')}<a class="chip" href="/series-terminees/">À lire d'une traite</a><a class="chip" href="/genres/">Tous les genres</a></p>` : ''}${guides.length ? `<ul class="articles">${guides.map(articleItem).join('')}</ul>` : ''}</section>`;
-  })()}
-${NL.on ? `<section class="nl-home panel"><h2>La newsletter du lundi</h2><p>Les sorties de la semaine dans ta boîte mail et les dates qui bougent.</p>${nlForm('nl-home')}</section>` : ''}
+${DECALES_HOME}
 ${FAQ_HTML}`;
   page('/', { title: config.siteName, description: config.homeDescription || "Prochaine sortie manga en France : la date du prochain tome de chaque série, confirmée ou estimée, et les sorties de la semaine.", body,
     extraHead: siteUrlOk ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: config.siteName, alternateName: ['ProchainTome', 'prochaintome.fr'], url: `${base}/`, inLanguage: 'fr', publisher: { '@type': 'Organization', name: config.siteName, url: `${base}/`, sameAs: SAME_AS, logo: { '@type': 'ImageObject', url: `${base}/icon-512.png?v=2`, width: 512, height: 512 } }, potentialAction: { '@type': 'SearchAction', target: `${base}/recherche/?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }).replace(/</g, '\\u003c')}</script><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c')}</script>` : '' });
@@ -1044,6 +1039,35 @@ ${AFFILIATE_ON && CATALOGUE_BUY ? `<p class="muted affil-note">Certains liens d'
     }
     // index de recherche : [nom, adresse, éditeur, nombre de tomes]
     searchCatalogue = byName.map((c) => [c.n, c.k, c.e || '', enAttente(c.v).sortis.length]);
+    // Refonte, étape 2 : index des réponses de l'accueil (« Quand sort le prochain tome de… ? »), chargé à la demande par reponse.js.
+    // Une entrée par série : n nom, k adresse, e éditeur, a autres noms et auteurs, nb tomes parus, c couverture,
+    // x prochain tome { t, d, s : c(onfirmée) | a(nnoncée) | e(stimée), b lien Amazon si sortie sous 30 jours }, l dernier tome paru { t, d (date) ou y (année) }.
+    {
+      const amz = SHOPLIST.find((x) => x.id === 'amazon');
+      const stCode = (r) => (r.statut === 'confirme' ? 'c' : r.statut === 'annonce' ? 'a' : 'e');
+      const lastVol = (vols) => { if (!vols.length) return null; const v = [...vols].sort((a, b) => (numTome(a) - numTome(b)) || ((a[2] || 0) - (b[2] || 0))).pop(); return { t: String(v[0] || ''), y: v[2] || Math.max(0, ...vols.map((x) => x[2] || 0)) || null }; };
+      const rep = [];
+      for (const S of seriesList) {
+        const n = S.next;
+        const past = S.rows.filter((r) => r.date < today);
+        const lp = past[past.length - 1];
+        const sortis = S.cat ? etatCat(S).sortis : [];
+        rep.push({
+          n: S.name, k: S.k, e: S.editeur || '',
+          a: [S.cat && S.cat.n !== S.name ? S.cat.n : '', ...((infoOf(S.name) || {}).au || [])].filter(Boolean).join(' '),
+          nb: Math.max(sortis.length, past.length),
+          p: (infoOf(S.name) || {}).p || (adaptations[S.k]?.a || []).length * 1000, // en attendant la popularité AniList : chaque adaptation animée (saison, film) vaut un bonus
+          c: S.cat ? bnfThumb(S.cat, 200) : ((n && /^https:\/\//.test(n.cover || '')) ? n.cover : ''),
+          x: n ? { t: n.tome || '', d: n.date, s: stCode(n), b: amz && isIsbn13(n.isbn) && hasLink(amz, n.isbn) && n.date <= addDays(today, 30) ? buyUrl(amz, n.isbn) : '' } : null,
+          l: lp ? { t: lp.tome || '', d: lp.date } : lastVol(sortis),
+        });
+      }
+      for (const c of catOnly) {
+        const { sortis } = enAttente(c.v);
+        rep.push({ n: c.n, k: c.k, e: c.e || '', a: '', nb: sortis.length, p: (infoOf(c.n) || {}).p || (adaptations[c.k]?.a || []).length * 1000, c: bnfThumb(c, 200), x: null, l: lastVol(sortis) });
+      }
+      write('data/reponses.json', JSON.stringify({ today, r: rep }));
+    }
 
     // pages par lettre (240 séries par page)
     const everyone = [
@@ -1779,7 +1803,7 @@ write('data/recent.json', JSON.stringify({
     articles: articles.map((a) => ({ n: a.title, u: `/articles/${a.slug}/`, d: frShort(a.date), x: a.description || '' })),
   }));
 }
-for (const f of ['jour.js', 'collection.js', 'mesure.js', 'visite.js', 'clic.js', 'fiche-tome.js', 'recherche.js', 'resultats.js', 'partager.js', 'theme.js', 'sw.js', 'icon.svg']) write(f, readFileSync(path.join(SCRIPTS, f === 'icon.svg' ? 'assets' : '.', f), 'utf8'));
+for (const f of ['reponse.js', 'jour.js', 'collection.js', 'mesure.js', 'visite.js', 'clic.js', 'fiche-tome.js', 'recherche.js', 'resultats.js', 'partager.js', 'theme.js', 'sw.js', 'icon.svg']) write(f, readFileSync(path.join(SCRIPTS, f === 'icon.svg' ? 'assets' : '.', f), 'utf8'));
 // Vérification de domaine Pinterest : fichier fourni par Pinterest, à la racine du site (en plus de la balise <meta name="p:domain_verify"> de chaque page)
 write('pinterest-f9e3e.html', readFileSync(path.join(SCRIPTS, 'assets', 'pinterest-f9e3e.html'), 'utf8'));
 // IndexNow : fichier-clé à la racine (la clé est publique par conception ; voir scripts/indexnow.mjs)

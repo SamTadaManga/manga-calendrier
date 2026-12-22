@@ -9,7 +9,7 @@
   function build() {
     box = h('div', 'srch-box'); box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Recherche');
     var panel = h('div', 'srch-panel');
-    input = h('input', 'srch-input'); input.type = 'search'; input.placeholder = 'Chercher une série, un anime, un article'; input.setAttribute('aria-label', 'Recherche'); input.autocomplete = 'off';
+    input = h('input', 'srch-input'); input.type = 'search'; input.placeholder = 'Chercher une série'; input.setAttribute('aria-label', 'Recherche'); input.autocomplete = 'off';
     list = h('ul', 'srch-list'); list.setAttribute('role', 'listbox');
     prev = h('div', 'srch-prev'); prev.hidden = true;
     var hint = h('p', 'srch-hint', '↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer');

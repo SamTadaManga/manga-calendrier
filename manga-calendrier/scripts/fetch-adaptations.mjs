@@ -18,7 +18,7 @@ const TITLE = 'title { romaji english native }';
 const QUERY = `query ($s: String) {
   Page(perPage: 4) {
     media(search: $s, type: MANGA, sort: SEARCH_MATCH) {
-      ${TITLE} synonyms genres status startDate { year } staff(perPage: 6) { edges { role node { name { full } } } }
+      ${TITLE} synonyms genres status popularity startDate { year } staff(perPage: 6) { edges { role node { name { full } } } }
       relations { edges { relationType node { id type format status siteUrl ${TITLE} externalLinks { site url type isDisabled } } } }
     }
   }
@@ -57,7 +57,8 @@ export function pickInfo(media, slug) {
   const g = (m.genres || []).map((x) => String(x)).filter((x) => /^[A-Za-z' -]{2,30}$/.test(x)).slice(0, 5);
   const st = ['RELEASING', 'FINISHED', 'HIATUS', 'CANCELLED', 'NOT_YET_RELEASED'].includes(m.status) ? m.status : '';
   const y = Number.isInteger(m.startDate?.year) && m.startDate.year > 1900 && m.startDate.year < 2100 ? m.startDate.year : 0;
-  return au.length || g.length || st || y ? { au, ...(sc.length || ar.length ? { sc, ar } : {}), g, st, y, v: 2 } : null;
+  const p = Number.isInteger(m.popularity) && m.popularity > 0 ? m.popularity : 0; // popularité AniList (nombre de membres qui suivent le manga) : sert à classer la recherche de l'accueil
+  return au.length || g.length || st || y ? { au, ...(sc.length || ar.length ? { sc, ar } : {}), g, st, y, ...(p ? { p } : {}), v: 3 } : null;
 }
 
 async function search(term, attempt = 1) {
@@ -108,7 +109,7 @@ try {
 } catch { /* sans catalogue : calendrier seulement */ }
 const stale = (e) => {
   if (!e || !('i' in e)) return true;
-  if (e.i && !e.i.v) return true; // anciennes fiches : relues pour séparer scénario et dessin
+  if (e.i && !(e.i.v >= 3)) return true; // anciennes fiches : relues (v2 : scénario et dessin séparés ; v3 : popularité)
   const age = e.a?.length ? (e.a.some((x) => x.st !== 'FINISHED') ? 7 : 60) : (e.cat && !e.i ? 90 : 21);
   return e.c <= addDays(today, -age);
 };

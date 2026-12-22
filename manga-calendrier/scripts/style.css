@@ -730,3 +730,27 @@ ul.hscroll .tile-body>.t-shops{padding-top:4px}
 /* Réponse directe de l'accueil et questions fréquentes */
 .answer{margin:12px 0 0;padding:10px 14px;border-left:5px solid var(--edge);background:var(--panel);font-size:1.02rem;line-height:1.45}
 .faq h3{margin:18px 0 4px;font-size:1.02rem}.faq p{margin:0 0 6px;max-width:70ch}
+
+/* ---------- Refonte, étape 2 : accueil « Quand sort le prochain tome de… ? » ---------- */
+.rep-hero{max-width:46rem;padding-top:.5rem}
+.rep-hero .logo .lg-c{font-size:.62em}
+.rep-form{position:relative;display:flex;width:100%;gap:.5rem;margin:1.4rem 0 1rem}
+.rep-form input{flex:1;min-width:0;font:inherit;font-size:1.15rem;padding:.85rem 1rem;border:3px solid var(--ink);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.rep-form input:focus{outline:3px solid var(--brand);outline-offset:2px}
+.rep-form button{font:inherit;font-weight:700;padding:.85rem 1.2rem;border:3px solid var(--ink);border-radius:12px;background:var(--brand);color:#111;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.rep-sug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + .4rem);margin:0;padding:.3rem;list-style:none;background:var(--panel);border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);max-height:22rem;overflow:auto}
+.rep-sug li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .7rem;border-radius:8px;cursor:pointer}
+.rep-sug li:hover,.rep-sug li.on{background:var(--brand);color:#111}
+.rep-sug li.on .muted,.rep-sug li:hover .muted{color:#111}
+.rep-card{margin:0 0 1.2rem;padding:1.1rem}
+.rep-in{display:flex;gap:1.1rem;align-items:flex-start}
+.rep-cover{width:120px;height:auto;aspect-ratio:2/3;object-fit:cover;border:2px solid var(--ink);border-radius:6px;flex:none}
+.rep-txt{min-width:0}
+.rep-serie{margin:0 0 .3rem;font-weight:700}
+.rep-ans{margin:0 0 .4rem;font-size:1.3rem;line-height:1.35}
+.rep-st{display:inline-block;margin:0 0 .8rem;font-size:.85rem;font-weight:700;padding:.15rem .55rem;border:2px solid var(--ink);border-radius:999px}
+.rep-st.s-c{background:#caecc8;color:#111}.rep-st.s-a{background:#fff3c4;color:#111}.rep-st.s-e{background:#e0e0e0;color:#111}
+.rep-act{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.rep-act .follow{position:static;min-height:44px;padding:4px 16px;font-size:1rem}
+.rep-affil{font-size:.8rem;margin:.6rem 0 0}
+@media (max-width:560px){.rep-in{flex-direction:column}.rep-cover{width:96px}.rep-ans{font-size:1.15rem}}
