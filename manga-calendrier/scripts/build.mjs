@@ -356,7 +356,12 @@ const buyBox = (r, size = '') => {
   const sm = size === 'sm';
   const links = SHOPLIST.filter((x) => hasLink(x, r.isbn)).map((x) => `<a class="stream shop${size === 'lg' ? ' stream-lg' : ''} s-${esc(x.id)}" data-sh="${esc(x.id)}" data-k="${esc(slugify(r.serie))}" href="${esc(buyUrl(x, r.isbn))}" rel="${x.sponsored ? 'sponsored ' : ''}nofollow noopener" target="_blank" title="${verb} sur ${esc(x.name)}" aria-label="${verb} ${esc(mangaLabel(r))} sur ${esc(x.name)}">${sm ? esc(x.short || x.name) : `${CART}${esc(x.name)}`}</a>`).join('');
   if (!links) return '';
-  return `<div class="shops${size === 'lg' ? ' shops-lg' : ''}${sm ? ' shops-sm' : ''}">${sm ? '' : `<span class="shops-l">${verb}</span>`}${links}</div>`;
+  // Refonte : Amazon par défaut (boutique la plus cliquée), les autres boutiques dans un menu dépliable
+  const one = (x, cls = '') => `<a class="stream shop${cls} s-${esc(x.id)}" data-sh="${esc(x.id)}" data-k="${esc(slugify(r.serie))}" href="${esc(buyUrl(x, r.isbn))}" rel="${x.sponsored ? 'sponsored ' : ''}nofollow noopener" target="_blank" aria-label="${verb} ${esc(mangaLabel(r))} sur ${esc(x.name)}">${CART}${esc(x === main ? `${verb} sur ${x.name}` : x.name)}</a>`;
+  const avail = SHOPLIST.filter((x) => hasLink(x, r.isbn));
+  const main = avail.find((x) => x.id === 'amazon') || avail[0];
+  const rest = avail.filter((x) => x !== main);
+  return `<div class="shops shops-lg shops-main">${one(main, ' stream-lg')}${rest.length ? `<details class="shops-more"><summary>Autres boutiques (${rest.length})</summary><div class="shops-list">${rest.map((x) => one(x)).join('')}</div></details>` : ''}</div>`;
 };
 /* Goodies : une recherche Amazon sur le nom de la série (résultats affichés par Amazon, rien n'est copié). Désactivable avec "goodies": false */
 const AMZ = SHOPLIST.find((x) => x.id === 'amazon');
@@ -392,7 +397,7 @@ function volTile(r, noBuy = false) {
   const ed = editionOf(r);
   const mv = moves.get(keyOf(r));
   const moved = mv && mv.to === r.date ? `<span class="badge ${mv.to > mv.from ? 's-reporte' : 's-confirme'}">${mv.to > mv.from ? 'Reporté' : 'Avancé'}</span>` : '';
-  const reli = !moved && r.date >= today ? (r.statut === 'confirme' ? '<span class="badge s-confirme" title="Date vérifiée">Date confirmée</span>' : r.statut === 'annonce' ? '<span class="badge s-estime" title="Date relevée dans le planning de l\'éditeur : elle peut encore bouger">Date estimée</span>' : '') : '';
+  const reli = !moved && r.date >= today ? (r.statut === 'confirme' ? '<span class="badge s-confirme" title="Date vérifiée">Date confirmée</span>' : r.statut === 'annonce' ? '<span class="badge s-estime" title="Date relevée dans le planning de l\'éditeur : elle peut encore bouger">Date prévue</span>' : '') : '';
   return `<li class="tile rel vol p-${pk}${r.date < today ? ' past' : ''}">`
     + `${r.source ? `<a class="tile-cover" href="${esc(r.source)}" rel="noopener nofollow" aria-label="${esc(label)} : fiche éditeur">${cover}</a>` : cover}`
     + `<div class="tile-body"><strong>${r.tome ? `Tome ${esc(r.tome)}` : esc(r.serie)}</strong>${ed ? `<span class="ed">${esc(ed)}</span>` : ''}`
@@ -767,6 +772,56 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
     return { k, name, rows: sorted, next: sorted.find((r) => r.date >= today) || null, editeur: sorted[sorted.length - 1].editeur };
   }).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 
+  /* ---------------- Refonte, étape 4 : rythme de parution et estimation du prochain tome.
+     Dates au jour près : base ISBN (data/base-isbn.csv) + calendrier. Une estimation n'est donnée que pour une série
+     d'au moins 3 tomes datés, à partir de la médiane des 4 derniers intervalles, en fourchette de mois ; jamais si la série
+     semble en pause (dernier tome plus ancien que 2 fois le rythme habituel) ni si la fourchette est déjà passée. */
+  const DATES_TOMES = (() => {
+    const m = new Map();
+    const add = (k, t, d) => {
+      const n = Number(String(t || '').replace(/\D/g, ''));
+      if (!k || !n || !/^(19|20)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d || '') || Number.isNaN(Date.parse(`${d}T00:00:00Z`))) return;
+      if (!m.has(k)) m.set(k, new Map());
+      const byT = m.get(k);
+      if (!byT.has(n) || d < byT.get(n)) byT.set(n, d); // plusieurs éditions d'un même tome : la première date
+    };
+    try {
+      const txt = readFileSync(path.join(P.dataDir, 'base-isbn.csv'), 'utf8').replace(/^\uFEFF/, '');
+      const [head, ...lines] = txt.split(/\r?\n/);
+      const col = head.split(';');
+      const iK = col.indexOf('serie_slug'), iT = col.indexOf('tome'), iD = col.indexOf('date_sortie');
+      for (const l of lines) { const c = l.split(';'); if (c.length > iD) add(c[iK], c[iT], c[iD]); }
+    } catch { /* sans base ISBN : calendrier seulement */ }
+    for (const r of manga) if (r.statut !== 'annule' && r.date && r.date < today) add(slugify(r.serie), r.tome, r.date);
+    return m;
+  })();
+  const jours = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
+  const plusJours = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+  /** { nb, med (jours), last { t, d }, est { a, b } (AAAA-MM) | null, pause } ou null si moins de 3 tomes datés */
+  const rythme = (k) => {
+    const byT = DATES_TOMES.get(k);
+    if (!byT || byT.size < 3) return null;
+    const pts = [...byT].sort((a, b) => a[0] - b[0]).filter(([, d]) => d < today);
+    if (pts.length < 3) return null;
+    const iv = [];
+    for (let i = 1; i < pts.length; i++) {
+      const gap = pts[i][0] - pts[i - 1][0], dj = jours(pts[i - 1][1], pts[i][1]);
+      if (gap > 0 && dj > 0) iv.push(dj / gap); // tome manquant dans les données : l'intervalle est réparti
+    }
+    const recent = iv.slice(-4).sort((a, b) => a - b);
+    if (recent.length < 2) return null;
+    const med = Math.round(recent.length % 2 ? recent[(recent.length - 1) / 2] : (recent[recent.length / 2 - 1] + recent[recent.length / 2]) / 2);
+    const [lt, ld] = pts[pts.length - 1];
+    const ecart = Math.max(20, Math.round(med * 0.25)), mid = plusJours(ld, med);
+    const pause = jours(ld, today) > 2 * med;
+    const a = plusJours(mid, -ecart), b = plusJours(mid, ecart);
+    const est = !pause && med >= 20 && med <= 730 && b >= today ? { a: (a < today ? today : a).slice(0, 7), b: b.slice(0, 7) } : null;
+    return { nb: pts.length, med, last: { t: String(lt), d: ld }, est, pause };
+  };
+  const moisFr = (ym) => frMonth(`${ym}-01`);
+  const estTexte = (e) => (e.a === e.b ? `en ${moisFr(e.a)}` : `entre ${moisFr(e.a).replace(/ \d{4}$/, e.a.slice(0, 4) === e.b.slice(0, 4) ? '' : ` ${e.a.slice(0, 4)}`)} et ${moisFr(e.b)}`);
+  const dureeFr = (j) => (j < 45 ? `${Math.round(j / 7)} semaines` : j < 335 ? `${Math.round(j / 30.4)} mois` : `${(j / 365).toFixed(1).replace('.0', '').replace('.', ',')} an${j >= 548 ? 's' : ''}`);
+
   /* ---------------- catalogue complet (BnF) : ≈ 8 000 séries publiées en français, avec leurs tomes et leur couverture hébergée dans R2 */
   const BNF = loadBnf(P.dataDir);
   const COVER_BASE = (() => { const u = typeof config.catalogueCovers === 'string' ? config.catalogueCovers.trim() : ''; return /^https:\/\/[^\s"<>]+$/.test(u) ? u.replace(/\/?$/, '/') : ''; })();
@@ -840,6 +895,7 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
     return { pend: vols.filter(attend), sortis: vols.filter((v) => !attend(v)) };
   };
   /** Tomes d'une série du calendrier : { sortis, pend } (les tomes déjà annoncés au planning ne comptent dans aucune des deux listes). */
+  const totalParus = (S) => Math.max(nbTomes(etatCat(S).sortis), S.rows.filter((r) => r.date < today).length, ...S.rows.filter((r) => r.date < today && r.statut !== 'annule').map((r) => Number(String(r.tome || '').replace(/\D/g, '')) || 0));
   const etatCat = (S) => {
     const up = S.rows.filter((r) => r.date >= today);
     const upIsbn = new Set(up.map((r) => r.isbn).filter(Boolean));
@@ -938,6 +994,16 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
     const lead = n
       ? `${n.tome ? `Le tome ${esc(n.tome)}` : 'Le prochain volume'} de <strong>${esc(S.name)}</strong> sort le <strong>${esc(frDate(n.date))}</strong> en France${n.editeur ? ` chez ${esc(n.editeur)}` : ''}${n.prix != null ? `, au prix de ${esc(euro(n.prix))}` : ''}.${n.statut === 'confirme' ? ' Cette date est confirmée.' : ' Cette date est estimée d\'après le planning de l\'éditeur : elle peut encore bouger.'}`
       : `Aucun nouveau tome de <strong>${esc(S.name)}</strong> n'est annoncé pour le moment dans les plannings de Glénat, Kana, Pika, Ki-oon, Akata, Delcourt, Soleil, Kazé, Kurokawa, Meian, Mangetsu et Panini Manga.${lastOut ? ` Dernier tome paru : ${lastOut.tome ? `tome ${esc(lastOut.tome)}` : 'le volume'} (${esc(frShort(lastOut.date))}).` : ''} Suis la série pour la retrouver dans Mon planning.`;
+    const R = rythme(S.k);
+    // Refonte, étape 4 : la réponse est le titre de la page
+    const h1 = n
+      ? `Prochain tome de ${esc(S.name)} : ${n.tome ? `tome ${esc(n.tome)}` : 'nouveau volume'} le ${esc(frDate(n.date))}`
+      : R?.est ? `Prochain tome de ${esc(S.name)} : estimé ${esc(estTexte(R.est))}` : `Prochain tome de ${esc(S.name)}`;
+    const statutTxt = n ? (n.statut === 'confirme' ? 'Date confirmée par l\'éditeur' : n.statut === 'annonce' ? 'Date prévue au planning de l\'éditeur, peut encore bouger' : 'Date estimée, peut encore bouger') : '';
+    const rythmeBox = R ? `<section class="rythme panel" aria-labelledby="t-ry"><h2 id="t-ry">Rythme de parution</h2>
+<p>En France, un tome de ${esc(S.name)} sort en moyenne tous les <strong>${esc(dureeFr(R.med))}</strong> (médiane des derniers intervalles, sur ${R.nb} tomes datés). Dernier tome paru : tome ${esc(R.last.t)}, le ${esc(frDate(R.last.d))}.</p>
+${!n && R.est ? `<p class="estim"><strong>Estimation Prochain Tome : ${esc(estTexte(R.est))}.</strong> Calculée d'après le rythme de la série, elle n'est pas annoncée par l'éditeur.</p>` : ''}${!n && R.pause ? `<p class="muted">Aucun tome depuis plus de deux fois le rythme habituel : la série semble en pause, pas d'estimation.</p>` : ''}
+</section>` : '';
     const coverRow = showCovers ? [...S.rows].reverse().find((r) => r.cover) : null;
     const hero = coverRow ? `<div class="cover series-cover"><img class="cover-img" src="${esc(coverRow.cover)}" alt="Couverture de ${esc(mangaLabel(coverRow))}" width="160" height="240" decoding="async" referrerpolicy="no-referrer"></div>` : (S.cat && bnfCover(S.cat) ? `<div class="cover series-cover"><span class="ph" aria-hidden="true">${esc(S.name)}</span>${r2img(S.cat, `Couverture de ${S.name}`, 160, 240)}</div>` : '');
     const aeps = eps.filter((e) => e.ms === S.k).sort((a, b) => a.airingAt - b.airingAt);
@@ -959,28 +1025,30 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
           return parts.length ? { hasPart: parts.map((r) => ({ ...bookLd(r), url: `${base}/serie/${S.k}/` })) } : {};
         })() },
     ]).replace(/</g, '\\u003c')}</script>` : '';
+    if (n && n.date <= addDays(today, 90)) INDEX.add(`/serie/${S.k}/`); // refonte : seules les séries actives sont proposées à Google
     page(`/serie/${S.k}/`, {
       extraHead: serieLd,
       ...serieMeta(S, n),
       image: showCovers ? ([...S.rows].reverse().find((r) => /^https:\/\//.test(r.cover || '')) || {}).cover : '',
       body: `<div class="series-head">${hero}<div>
-<h1>Prochain tome de ${esc(S.name)}</h1>
-${(n || lastOut) && (n || lastOut).tome ? `<p class="tome-badge"><span>${n ? 'Prochain' : 'Dernier paru'}</span> Tome ${esc((n || lastOut).tome)}</p>` : ''}
+<h1>${h1}</h1>
+${statutTxt ? `<p class="rep-st s-${n.statut === 'confirme' ? 'c' : n.statut === 'annonce' ? 'a' : 'e'}">${esc(statutTxt)}</p>` : ''}
 <p class="lead">${lead}</p>
 <p class="muted verif">Plannings des éditeurs vérifiés le <time datetime="${majIso}">${esc(majFr)}</time>.</p>
 ${infoBox(S.name)}
 ${buyRow ? buyBox(buyRow, 'lg') : ''}
-${goodiesBox(S.name)}
-${synBox}
-${animeBox}
 <p><button type="button" class="follow follow-static" data-s="${esc(S.k)}" data-n="${esc(S.name)}" hidden>Suivre</button></p>
+${goodiesBox(S.name)}
 <div class="coll panel" data-coll data-s="${esc(S.k)}" hidden></div>
 </div></div>
-${upcoming.length ? `<h2>À venir</h2><ul class="vgrid">${upcoming.map((r) => volTile(r, r === buyRow)).join('')}</ul>` : ''}
-${past.length ? `<h2>Déjà parus</h2><ul class="vgrid">${past.map((r) => volTile(r, r === buyRow)).join('')}</ul>` : ''}
-${catBox(S)}
+${rythmeBox}
 ${historyBox(S)}
-${(() => { const tot = Math.max(nbTomes(etatCat(S).sortis), past.length); return `<section class="faq faq-serie"><h2>Questions fréquentes sur ${esc(S.name)}</h2><h3>Quand sort le prochain tome de ${esc(S.name)} ?</h3><p>${lead.replace(/<[^>]+>/g, '')}</p>${tot ? `<h3>Combien de tomes de ${esc(S.name)} sont parus en France ?</h3><p>${esc(plural(tot, 'tome est paru', 'tomes sont parus'))} en France${S.editeur ? ` chez ${esc(S.editeur)}` : ''}${lastOut ? `, le dernier étant ${lastOut.tome ? `le tome ${esc(lastOut.tome)}` : 'le dernier volume'} (${esc(frShort(lastOut.date))})` : ''}.</p>` : ''}</section>`; })()}
+${upcoming.length ? `<h2>À venir</h2><ul class="vgrid">${upcoming.map((r) => volTile(r, r === buyRow)).join('')}</ul>` : ''}
+${past.length || S.cat ? `<details class="tomes-all"><summary>Tous les tomes parus (${totalParus(S)})</summary>
+${past.length ? `<ul class="vgrid">${past.map((r) => volTile(r, r === buyRow)).join('')}</ul>` : ''}
+${catBox(S)}
+</details>` : ''}
+${(() => { const tot = totalParus(S); return `<section class="faq faq-serie"><h2>Questions fréquentes sur ${esc(S.name)}</h2><h3>Quand sort le prochain tome de ${esc(S.name)} ?</h3><p>${lead.replace(/<[^>]+>/g, '')}</p>${tot ? `<h3>Combien de tomes de ${esc(S.name)} sont parus en France ?</h3><p>${esc(plural(tot, 'tome est paru', 'tomes sont parus'))} en France${S.editeur ? ` chez ${esc(S.editeur)}` : ''}${lastOut ? `, le dernier étant ${lastOut.tome ? `le tome ${esc(lastOut.tome)}` : 'le dernier volume'} (${esc(frShort(lastOut.date))})` : ''}.</p>` : ''}</section>`; })()}
 ${relatedBox(S)}
 ${AFFILIATE_ON && (GOODIES_ON || S.rows.some((r) => isIsbn13(r.isbn))) ? `<p class="muted affil-note">Certains liens d'achat sont des liens d'affiliation : ils ne changent pas le prix pour toi, mais peuvent rapporter une petite commission au site. <a href="/mentions-legales/#affiliation">En savoir plus</a></p>` : ''}
 <p class="more">${S.editeur && slugify(S.editeur) ? `<a href="/editeur/${slugify(S.editeur)}/">Autres sorties ${esc(S.editeur)}</a> · ` : ''}<a href="/sorties-manga/${monthSlug((n || S.rows[S.rows.length - 1]).date.slice(0, 7))}/">Toutes les sorties du mois</a> · <a href="/series/">Toutes les séries</a>${reportLink() ? ` · ${reportLink('Une date est fausse ? Signale-le')}` : ''}</p>`,
@@ -1025,7 +1093,7 @@ ${AFFILIATE_ON && (GOODIES_ON || S.rows.some((r) => isIsbn13(r.isbn))) ? `<p cla
         image: bnfCover(c),
         body: `<div class="series-head">${hero}<div>
 <h1>${esc(c.n)} : tous les tomes</h1>
-<p class="lead"><strong>${esc(c.n)}</strong> compte ${esc(plural(n, 'tome paru', 'tomes parus'))} en France${c.e ? ` chez ${pubLink(c.e)}` : ''}${esc(years)}.${others} ${pend.length ? `${esc(plural(pend.length, 'tome est référencé', 'tomes sont référencés'))} par les libraires (${esc(pend.map(volLabel).join(', '))}), sans date de sortie annoncée.` : 'Aucune sortie n\'est annoncée pour le moment dans nos plannings.'}</p>
+<p class="lead"><strong>${esc(c.n)}</strong> compte ${esc(plural(n, 'tome paru', 'tomes parus'))} en France${c.e ? ` chez ${pubLink(c.e)}` : ''}${esc(years)}.${others} ${pend.length ? `${esc(plural(pend.length, 'tome est référencé', 'tomes sont référencés'))} par les libraires (${esc(pend.map(volLabel).join(', '))}), sans date de sortie annoncée.` : 'Aucune sortie n\'est annoncée pour le moment dans nos plannings.'}${rythme(c.k)?.est ? ` <strong>Estimation Prochain Tome : ${esc(estTexte(rythme(c.k).est))}</strong>, d'après le rythme de la série (un tome tous les ${esc(dureeFr(rythme(c.k).med))} environ), non annoncée par l'éditeur.` : ''}</p>
 ${infoBox(c.n)}
 ${(() => { const r = resumeCat(c.k); return r ? `<section class="synopsis"><h2>Résumé${r.ia ? '' : (r.n ? ` du tome ${esc(r.n)}` : '')}</h2><p>${esc(r.t)}</p><p class="muted syn-src">${r.ia ? 'Résumé rédigé automatiquement par une IA à partir du résumé de l\'éditeur : il peut comporter des imperfections.' : 'Résumé de l\'éditeur, repris du catalogue de BDfugue.'}</p></section>` : ''; })()}
 </div></div>
@@ -1057,16 +1125,17 @@ ${AFFILIATE_ON && CATALOGUE_BUY ? `<p class="muted affil-note">Certains liens d'
         rep.push({
           n: S.name, k: S.k, e: S.editeur || '',
           a: [S.cat && S.cat.n !== S.name ? S.cat.n : '', ...((infoOf(S.name) || {}).au || [])].filter(Boolean).join(' '),
-          nb: Math.max(nbTomes(sortis), past.length),
+          nb: totalParus(S),
           p: (infoOf(S.name) || {}).p || (adaptations[S.k]?.a || []).length * 1000, // en attendant la popularité AniList : chaque adaptation animée (saison, film) vaut un bonus
           c: S.cat ? bnfThumb(S.cat, 200) : ((n && /^https:\/\//.test(n.cover || '')) ? n.cover : ''),
           x: n ? { t: n.tome || '', d: n.date, s: stCode(n), b: amz && isIsbn13(n.isbn) && hasLink(amz, n.isbn) && n.date <= addDays(today, 30) ? buyUrl(amz, n.isbn) : '' } : null,
           l: lp ? { t: lp.tome || '', d: lp.date } : lastVol(sortis),
+          ...(!n && rythme(S.k)?.est ? { es: rythme(S.k).est } : {}),
         });
       }
       for (const c of catOnly) {
         const { sortis } = enAttente(c.v);
-        rep.push({ n: c.n, k: c.k, e: c.e || '', a: '', nb: nbTomes(sortis), p: (infoOf(c.n) || {}).p || (adaptations[c.k]?.a || []).length * 1000, c: bnfThumb(c, 200), x: null, l: lastVol(sortis) });
+        rep.push({ n: c.n, k: c.k, e: c.e || '', a: '', nb: nbTomes(sortis), p: (infoOf(c.n) || {}).p || (adaptations[c.k]?.a || []).length * 1000, c: bnfThumb(c, 200), x: null, l: lastVol(sortis), ...(rythme(c.k)?.est ? { es: rythme(c.k).est } : {}) });
       }
       write('data/reponses.json', JSON.stringify({ today, r: rep }));
     }

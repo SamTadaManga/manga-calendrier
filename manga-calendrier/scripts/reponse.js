@@ -16,6 +16,8 @@
   function frDate(d) { var p = d.split('-'), dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); return JOURS[dt.getUTCDay()] + ' ' + (+p[2] === 1 ? '1er' : +p[2]) + ' ' + MOIS[+p[1] - 1] + ' ' + p[0]; }
   var MOISC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   function frShort(d) { var p = d.split('-'); return +p[2] + ' ' + MOISC[+p[1] - 1] + ' ' + p[0]; }
+  function moisFr(ym) { var p = ym.split('-'); return MOIS[+p[1] - 1] + ' ' + p[0]; }
+  function estTxt(e) { if (e.a === e.b) return 'en ' + moisFr(e.a); var pa = e.a.split('-'); return 'entre ' + MOIS[+pa[1] - 1] + (pa[0] === e.b.slice(0, 4) ? '' : ' ' + pa[0]) + ' et ' + moisFr(e.b); }
   function tomeLbl(t) { return t ? (/^\d/.test(t) ? 'le tome ' + t : t) : 'le prochain volume'; }
 
   function load() {
@@ -60,7 +62,7 @@
       if (x.c && /^(https:\/\/|\/cdn-cgi\/)/.test(x.c)) { var ti = h('img'); ti.src = x.c; ti.alt = ''; ti.width = 32; ti.height = 48; ti.loading = 'lazy'; ti.decoding = 'async'; ti.referrerPolicy = 'no-referrer'; ti.onerror = function () { this.remove(); }; th.appendChild(ti); }
       li.appendChild(th);
       li.appendChild(h('strong', 'rep-nm', x.n));
-      li.appendChild(h('span', 'muted', x.x ? (x.x.t ? 'tome ' + x.x.t + ' · ' : '') + frShort(x.x.d) : (x.nb ? x.nb + (x.nb > 1 ? ' tomes parus' : ' tome paru') : '')));
+      li.appendChild(h('span', 'muted', x.x ? (x.x.t ? 'tome ' + x.x.t + ' · ' : '') + frShort(x.x.d) : x.es ? 'estimé ' + estTxt(x.es) : (x.nb ? x.nb + (x.nb > 1 ? ' tomes parus' : ' tome paru') : '')));
       li.addEventListener('mousedown', function (e) { e.preventDefault(); choose(x); });
       sug.appendChild(li);
     });
@@ -94,7 +96,7 @@
     var ans = h('p', 'rep-ans');
     var today = data.today;
     if (x.x) {
-      var st = x.x.s === 'c' ? 'date confirmée par l\'éditeur' : x.x.s === 'a' ? 'date annoncée' : 'date estimée';
+      var st = x.x.s === 'c' ? 'Date confirmée par l\'éditeur' : x.x.s === 'a' ? 'Date prévue au planning de l\'éditeur, peut encore bouger' : 'Date estimée, peut encore bouger';
       var lbl = tomeLbl(x.x.t);
       ans.appendChild(document.createTextNode(lbl.charAt(0).toUpperCase() + lbl.slice(1) + (x.x.d === today ? ' sort ' : ' sortira le ')));
       ans.appendChild(h('strong', '', x.x.d === today ? 'aujourd\'hui' : frDate(x.x.d)));
@@ -102,8 +104,16 @@
       t.appendChild(ans);
       t.appendChild(h('p', 'rep-st s-' + x.x.s, st));
     } else {
-      ans.appendChild(document.createTextNode('Aucun nouveau tome n\'est annoncé pour le moment.'));
-      t.appendChild(ans);
+      if (x.es) {
+        ans.appendChild(document.createTextNode('Aucun tome annoncé. Prochain tome estimé '));
+        ans.appendChild(h('strong', '', estTxt(x.es)));
+        ans.appendChild(document.createTextNode('.'));
+        t.appendChild(ans);
+        t.appendChild(h('p', 'rep-st s-e', 'Estimation d\'après le rythme de la série, non annoncée par l\'éditeur'));
+      } else {
+        ans.appendChild(document.createTextNode('Aucun nouveau tome n\'est annoncé pour le moment.'));
+        t.appendChild(ans);
+      }
       if (x.l && (x.l.t || x.l.y || x.l.d)) t.appendChild(h('p', 'muted', 'Dernier tome paru en France : ' + (x.l.t ? (/^\d/.test(x.l.t) ? 'tome ' + x.l.t : x.l.t) : '') + (x.l.d ? ' (' + frShort(x.l.d) + ')' : x.l.y ? ' (' + x.l.y + ')' : '') + (x.nb ? ' · ' + x.nb + (x.nb > 1 ? ' tomes parus' : ' tome paru') : '') + '.'));
     }
     var act = h('div', 'rep-act');

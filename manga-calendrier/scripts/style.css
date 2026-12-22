@@ -758,3 +758,15 @@ ul.hscroll .tile-body>.t-shops{padding-top:4px}
 .rep-th{flex:none;width:32px;height:48px;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--paper) repeating-linear-gradient(135deg,transparent 0 6px,rgba(127,127,127,.15) 6px 8px)}
 .rep-th img{display:block;width:100%;height:100%;object-fit:cover}
 .rep-nm{flex:1;min-width:0}
+/* Refonte, étape 4 : fiche série */
+.rythme{margin:1.4rem 0;padding:1rem 1.1rem}
+.rythme h2{margin-top:0}
+.estim{background:var(--brand);color:#111;border:2px solid var(--ink);border-radius:8px;padding:.55rem .75rem}
+.tomes-all{margin:1.4rem 0}
+.tomes-all>summary{cursor:pointer;font-weight:750;font-size:1.15rem;padding:.6rem 0}
+.shops-main{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6rem}
+.shops-more>summary{cursor:pointer;list-style:none;font-weight:700;padding:.55rem .8rem;border:2px solid var(--ink);border-radius:8px;background:var(--panel)}
+.shops-more>summary::-webkit-details-marker{display:none}
+.shops-more>summary::after{content:" ▾"}
+.shops-more[open]>summary::after{content:" ▴"}
+.shops-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}

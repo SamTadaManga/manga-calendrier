@@ -467,8 +467,8 @@ test('pages par mois, par série et index : générées, liées et dans le sitem
   assert.ok(rd('_headers').includes('/fonts/*'), 'cache long pour les polices');
   assert.match(rd(`sorties-manga/${monthLinks[0]}/index.html`), /href="\/editeur\/[a-z-]+\/"/, 'mois -> éditeurs');
   const sm = rd('sitemap.xml');
-  // Refonte : fiches séries et pages par mois hors du sitemap (liste blanche stricte, moins de 100 adresses)
-  assert.ok(!sm.includes(`/serie/${links[0]}/`) && !sm.includes('/sorties-manga/'));
+  // Refonte : pages par mois hors du sitemap ; fiches séries dedans seulement si un tome est daté sous 90 jours (étape 4)
+  assert.ok(!sm.includes('/sorties-manga/'));
   assert.ok((sm.match(/<loc>/g) || []).length < 100);
   // Refonte, étape 1 : une page est indexable si et seulement si elle est dans le sitemap
   const locs = new Set([...sm.matchAll(/<loc>https:\/\/exemple\.test([^<]*)<\/loc>/g)].map((m) => m[1]));
@@ -552,13 +552,13 @@ test('résumés : collecte (pages simulées), puis affichage sur la page série 
   assert.equal(syn['https://www.kana.fr/produit/sujet-vide-t2/'].t, '', 'description trop courte : pas un résumé');
   execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], { env, encoding: 'utf8' });
   const page = read(dirs.OUT_DIR, 'serie/sujet-test/index.html');
-  assert.ok(page.includes('class="synopsis"') && page.includes('Résumé du tome 3') && page.includes('Résumé de l\'éditeur'));
+  assert.ok(!page.includes('class="synopsis"') && !page.includes('Résumé de l\'éditeur'), 'refonte : les textes des éditeurs ne sont plus repris sur les fiches');
   const tile = (page.match(/class="tile rel vol[\s\S]*?<\/li>/g) || []);
   assert.ok(tile.some((t) => t.includes('Tome 3') && !t.includes('class="shops')), 'le tome mis en avant n\'a pas de boutons en double');
   const vide = read(dirs.OUT_DIR, 'serie/sujet-vide/index.html');
   assert.ok(!vide.includes('class="synopsis"'));
   assert.ok(vide.includes('Dernier tome paru : tome 2 ('), 'série sans sortie à venir : dernier tome paru');
-  assert.ok(vide.indexOf('class="shops') < vide.indexOf('Déjà parus'), 'boutons d\'achat en haut même sans tome à venir');
+  assert.ok(vide.includes('class="shops') && vide.indexOf('class="shops') < vide.indexOf('class="tomes-all"'), 'boutons d\'achat en haut, liste des tomes repliée en dessous');
 });
 
 test.skip('synopsis anime + vignettes dans les articles (couvertures activées)', async () => {
@@ -1499,7 +1499,7 @@ test('fiche de tome : cartes du carrousel cliquables, script publié, numéro mi
   assert.doesNotMatch(js, /innerHTML/); // rien n'est injecté en HTML : seulement du texte et des nœuds copiés
   const b = readFileSync(path.join(import.meta.dirname, '..', 'scripts', 'build.mjs'), 'utf8');
   assert.match(b, /\?tome=\$\{tn\}#tome/);
-  assert.match(b, /class="tome-badge"/);
+  assert.match(b, /<h1>\$\{h1\}<\/h1>/); // refonte : la réponse (tome et date) est le titre de la fiche
   assert.match(b, /'fiche-tome\.js'/);
 });
 
@@ -1881,4 +1881,32 @@ test('collecte BDbase : numéro de tome au milieu du titre recoupé avec les sé
   assert.deepEqual(splitKnownSeries('One-Punch Man 36 Incertitude', k), { serie: 'One-Punch Man', tome: '36', titre: 'One-Punch Man 36 Incertitude' });
   assert.equal(splitKnownSeries('Mob Psycho 100', k), null, 'un nombre qui fait partie du nom n\'est pas un tome');
   assert.equal(splitKnownSeries('Série Inconnue 4 Titre', k), null, 'série inconnue : pas de découpage');
+});
+
+test('estimation du prochain tome : série régulière estimée, série en pause et série trop courte sans estimation', () => {
+  const tmp = mkdtempSync(path.join(os.tmpdir(), 'est-'));
+  const data = path.join(tmp, 'data'); mkdirSync(data);
+  cpSync(path.join(ROOT, 'test/fixtures/manga.csv'), path.join(data, 'manga.csv'));
+  const lignes = ['isbn13;serie;serie_slug;tome;editeur;titre;date_sortie;date_source;annee_bnf'];
+  // Régulière : un tome tous les 90 jours, dernier le 2026-09-01 -> estimée vers fin novembre 2026
+  ['2025-09-06', '2025-12-05', '2026-03-05', '2026-06-03', '2026-09-01'].forEach((d, i) => lignes.push(`97800000000${10 + i};Serie Reguliere;serie-reguliere;${i + 1};Kana;;${d};editeur;`));
+  // En pause : rythme de 60 jours, dernier tome il y a plus d'un an
+  ['2024-01-10', '2024-03-10', '2024-05-09', '2024-07-08'].forEach((d, i) => lignes.push(`97800000001${10 + i};Serie Pause;serie-pause;${i + 1};Kana;;${d};editeur;`));
+  // Trop courte : 2 tomes datés
+  ['2026-01-10', '2026-04-10'].forEach((d, i) => lignes.push(`97800000002${10 + i};Serie Courte;serie-courte;${i + 1};Kana;;${d};editeur;`));
+  writeFileSync(path.join(data, 'base-isbn.csv'), '\uFEFF' + lignes.join('\n'));
+  writeFileSync(path.join(data, 'catalogue-bnf.json'), JSON.stringify({ series: [
+    { k: 'serie-reguliere', n: 'Serie Reguliere', e: 'Kana', v: [['1', '9780000000010', 2025], ['2', '9780000000011', 2025], ['3', '9780000000012', 2026], ['4', '9780000000013', 2026], ['5', '9780000000014', 2026]] },
+    { k: 'serie-pause', n: 'Serie Pause', e: 'Kana', v: [['1', '9780000000110', 2024], ['2', '9780000000111', 2024], ['3', '9780000000112', 2024], ['4', '9780000000113', 2024]] },
+    { k: 'serie-courte', n: 'Serie Courte', e: 'Kana', v: [['1', '9780000000210', 2026], ['2', '9780000000211', 2026]] },
+  ] }));
+  const base = JSON.parse(readFileSync(path.join(ROOT, 'test/fixtures/site.config.json'), 'utf8'));
+  const cfg = path.join(tmp, 'c.json'); writeFileSync(cfg, JSON.stringify({ ...base, siteUrl: 'https://exemple.test', launched: true }));
+  const out = path.join(tmp, 'out');
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], { env: { ...process.env, DATA_DIR: data, OUT_DIR: out, CONFIG_FILE: cfg, ARTICLES_DIR: path.join(tmp, 'a'), AUTO_DIR: path.join(tmp, 'b'), NOW: '2026-10-12T07:00:00Z' }, stdio: 'pipe' });
+  const rep = JSON.parse(readFileSync(path.join(out, 'data/reponses.json'), 'utf8')).r;
+  const get = (k) => rep.find((x) => x.k === k);
+  assert.deepEqual(get('serie-reguliere').es, { a: '2026-11', b: '2026-12' }, 'fourchette autour de 90 jours après le dernier tome');
+  assert.equal(get('serie-pause').es, undefined, 'série en pause : pas d\'estimation');
+  assert.equal(get('serie-courte').es, undefined, 'moins de 3 tomes datés : pas d\'estimation');
 });
