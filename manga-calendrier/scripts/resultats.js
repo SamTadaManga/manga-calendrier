@@ -8,7 +8,7 @@
   function score(q, name) { var n = norm(name), i = n.indexOf(q); if (i < 0) return 0; if (i === 0) return 3; return /[\s'’:-]/.test(n.charAt(i - 1)) ? 2 : 1; }
   var q = norm(q0).trim();
   if (!out) return;
-  if (!q) { out.appendChild(h('p', 'empty', 'Tape le nom d\'une série, d\'un anime ou d\'un article.')); return; }
+  if (!q) { out.appendChild(h('p', 'empty', 'Tape le nom d\'une série, d\'un auteur ou d\'un éditeur.')); return; }
   fetch('/data/search.json').then(function (r) { return r.json(); }).then(function (idx) {
     var cat = (idx.catalogue || []).map(function (c) { return { n: c[0], u: '/serie/' + c[1] + '/', a: c[2], d: c[3] + (c[3] > 1 ? ' tomes' : ' tome') + (c[2] ? ' · ' + c[2] : '') }; });
     var groups = [['Séries manga', idx.series], ['Catalogue complet', cat], ['Animes de la semaine', idx.anime], ['Articles', idx.articles]], total = 0;

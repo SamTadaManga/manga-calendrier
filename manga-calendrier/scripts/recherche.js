@@ -52,7 +52,7 @@
     list.textContent = ''; items = []; cur = -1; if (prev) prev.hidden = true;
     var q = norm(input.value).trim();
     if (!idx) { list.appendChild(h('li', 'srch-empty', 'Chargement…')); return; }
-    if (!q) { list.appendChild(h('li', 'srch-empty', 'Tape le nom d\'une série, d\'un anime ou d\'un article.')); return; }
+    if (!q) { list.appendChild(h('li', 'srch-empty', 'Tape le nom d\'une série, d\'un auteur ou d\'un éditeur.')); return; }
     var cat = (idx.catalogue || []).map(function (c) { return { n: c[0], u: '/serie/' + c[1] + '/', a: c[2], d: c[3] + (c[3] > 1 ? ' tomes' : ' tome') + (c[2] ? ' · ' + c[2] : '') }; });
     var groups = [['Séries manga', idx.series], ['Catalogue complet', cat], ['Animes de la semaine', idx.anime], ['Articles', idx.articles]], total = 0;
     groups.forEach(function (g) {

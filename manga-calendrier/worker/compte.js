@@ -195,11 +195,29 @@ async function importer(request, env, u) {
   const suivies = (Array.isArray(b.suivies) ? b.suivies : []).filter((s) => typeof s === 'string' && SLUG.test(s)).slice(0, 2000);
   const st = suivies.map((s) => env.DB.prepare('INSERT OR IGNORE INTO follows (user, serie, added) VALUES (?, ?, ?)').bind(u.id, s, iso()));
   if (b.coll && typeof b.coll === 'object') {
-    const txt = JSON.stringify(b.coll);
+    // Par défaut, fusion avec la collection déjà enregistrée (import d'un autre appareil : rien n'est perdu) ;
+    // « remplacer » vient d'un changement fait à l'instant sur cet appareil (tome décoché…), qui fait foi.
+    let coll = b.coll;
+    if (!b.remplacer && u.coll) { try { coll = fusionColl(JSON.parse(u.coll), b.coll); } catch { /* ancienne valeur illisible : on garde la nouvelle */ } }
+    const txt = JSON.stringify(coll);
     if (txt.length < 50000) st.push(env.DB.prepare('UPDATE users SET coll = ? WHERE id = ?').bind(txt, u.id));
   }
   for (let i = 0; i < st.length; i += 50) await env.DB.batch(st.slice(i, i + 50));
   return moi(env, u);
+}
+
+/** Fusion de deux collections { 'mc-own': { serie: [n…] }, 'mc-tome': { serie: { n: statut } }, 'mc-statut': {…} } : union, la plus récente l'emporte en cas de conflit. */
+export function fusionColl(ancien, neuf) {
+  const o = { ...ancien, ...neuf };
+  const own = { ...(ancien['mc-own'] || {}) };
+  for (const [k, v] of Object.entries(neuf['mc-own'] || {})) if (Array.isArray(v)) own[k] = [...new Set([...(Array.isArray(own[k]) ? own[k] : []), ...v])];
+  o['mc-own'] = own;
+  for (const cle of ['mc-tome', 'mc-statut']) {
+    const r = { ...(ancien[cle] || {}) };
+    for (const [k, v] of Object.entries(neuf[cle] || {})) r[k] = v && typeof v === 'object' && r[k] && typeof r[k] === 'object' ? { ...r[k], ...v } : v;
+    o[cle] = r;
+  }
+  return o;
 }
 
 async function prefs(request, env, u) {

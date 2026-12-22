@@ -169,6 +169,14 @@
     if (window.mcPaint) window.mcPaint();
   }
 
+  // partagés avec le carrousel des séries suivies (suivies.js) : un seul chargement des données, clic = carte réponse
+  window.ptRepLoad = load;
+  window.repChoisir = function (k) {
+    load().then(function () {
+      for (var i = 0; i < data.r.length; i++) if (data.r[i].k === k) { choose(data.r[i]); break; }
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  };
   input.addEventListener('focus', load, { once: true });
   input.addEventListener('input', function () { load().then(renderSug); });
   input.addEventListener('keydown', function (e) {

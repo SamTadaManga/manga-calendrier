@@ -1,5 +1,5 @@
-/* Ma collection : vue d'ensemble de la bibliothèque personnelle (tomes possédés, lus, à acheter, précommandés).
-   Les données restent dans le navigateur (localStorage) : mc-own, mc-tome, mc-suivi, mc-statut. Rien n'est envoyé. */
+/* Ma collection (dans Mon compte) : vue d'ensemble de la bibliothèque personnelle (tomes possédés, lus, à acheter, précommandés).
+   Données dans le navigateur (localStorage : mc-own, mc-tome, mc-suivi, mc-statut) ; connecté, elles sont aussi enregistrées sur le compte (suivi.js, ptCollSync). */
 (function () {
   'use strict';
   var root = document.getElementById('coll-app');
@@ -184,6 +184,7 @@
       if (code) { (tm[k] = tm[k] || {})[t] = code; }
     });
     try { localStorage.setItem('mc-own', JSON.stringify(own)); localStorage.setItem('mc-tome', JSON.stringify(tm)); } catch (e) { return -1; }
+    if (window.ptCollSync) window.ptCollSync();
     return n;
   }
 
@@ -267,7 +268,7 @@
       h('p', { class: 'muted' }, ['Format CSV (colonnes serie ; tome ; possede ; statut), lisible dans un tableur : ', exp, msg]),
       h('p', { class: 'muted' }, ['Importer un CSV du même format (fusionne avec ta collection actuelle) : ', file]),
       h('p', { class: 'muted', id: 'c-msg', role: 'status' }),
-      h('p', { class: 'muted' }, ['Pour une sauvegarde complète (séries suivies, animes, statuts) ou le transfert vers un autre appareil, utilise la page ', h('a', { href: '/mon-planning/', text: 'Mon planning' }), '.']),
+      h('p', { class: 'muted', text: 'Connecté à ton compte, ta collection est enregistrée avec lui et te suit sur tous tes appareils.' }),
     ]);
   }
 

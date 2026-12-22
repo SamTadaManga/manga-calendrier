@@ -1790,7 +1790,7 @@ test('Visibilité IA/moteurs : réponse datée sur les séries et les mois, tome
   const lire = (...p) => readFileSync(path.join(dist, ...p), 'utf8');
   const home = lire('index.html');
   assert.match(home, /"sameAs":\["https:\/\/x\.com\/Tada_Ebook"/, 'profils déclarés dans le JSON-LD');
-  assert.match(lire('changements', 'index.html'), /<h1>Tomes reportés et changements de date<\/h1>/);
+  assert.match(lire('changements', 'index.html'), /<h1 class="logo pg-logo"><span class="lg-a">Tomes<\/span> <span class="lg-b"><b>reportés<\/b><\/span> <span class="lg-c">et changements de date<\/span><\/h1>/);
   const series = readdirSync(path.join(dist, 'serie')).map((k) => lire('serie', k, 'index.html')).find((h) => h.includes('faq-serie') && h.includes('Plannings des éditeurs vérifiés'));
   assert.ok(series && /Plannings des éditeurs vérifiés le <time datetime="\d{4}-\d{2}-\d{2}">/.test(series) && /Quand sort le prochain tome de/.test(series) && /"dateModified":"\d{4}-\d{2}-\d{2}"/.test(series), 'page série : question, réponse, date de vérification');
   const cat = lire('serie', 'imperatrice-remariee-l', 'index.html');
@@ -2080,4 +2080,15 @@ test('comptes inactifs : prévenance vers 23 mois, suppression 30 jours après, 
   assert.deepEqual(restants, ['actif@exemple.fr', 'revenu@exemple.fr']);
   assert.equal(DB.raw.prepare('SELECT COUNT(*) AS n FROM follows').get().n, 0, 'ses séries suivies sont effacées aussi');
   assert.equal(DB.raw.prepare('SELECT COUNT(*) AS n FROM purge').get().n, 0, 'la prévenance du compte revenu est oubliée');
+});
+
+test('collection du compte : fusion sans perte entre appareils', async () => {
+  const { fusionColl } = await import(path.join(ROOT, 'worker/compte.js'));
+  const a = { 'mc-own': { 'blue-box': [1, 2] }, 'mc-tome': { 'blue-box': { 3: 'p' } }, 'mc-statut': {} };
+  const b = { 'mc-own': { 'blue-box': [2, 3], frieren: [1] }, 'mc-tome': { 'blue-box': { 4: 'a' } }, 'mc-statut': { frieren: 'en-cours' } };
+  const f = fusionColl(a, b);
+  assert.deepEqual(f['mc-own']['blue-box'].sort(), [1, 2, 3]);
+  assert.deepEqual(f['mc-own'].frieren, [1]);
+  assert.deepEqual(f['mc-tome']['blue-box'], { 3: 'p', 4: 'a' });
+  assert.equal(f['mc-statut'].frieren, 'en-cours');
 });

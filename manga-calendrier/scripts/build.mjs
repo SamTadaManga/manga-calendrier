@@ -113,6 +113,8 @@ const write = (rel, content) => {
 
 /* ----------------------------------------------------------------- layout */
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+/** Titre de page au style de l'accueil : une première ligne, un mot surligné en jaune, une ligne en petites capitales. */
+const heroH1 = (a, b, c) => `<h1 class="logo pg-logo"><span class="lg-a">${esc(a)}</span> <span class="lg-b"><b>${esc(b)}</b></span>${c ? ` <span class="lg-c">${esc(c)}</span>` : ''}</h1>`;
 const NAV = [['/', 'Accueil'], ['/manga/', 'Sorties manga'], ['/changements/', 'Reports'], ['/series/', 'Séries'], ['/mon-compte/', 'Mon compte']];
 // pages rattachées à une entrée du menu (pour la mettre en évidence)
 const NAV_ALIAS = { '/mon-planning/': '/mon-compte/', '/ma-collection/': '/mon-compte/', '/genre/': '/series/', '/genres/': '/series/', '/series-terminees/': '/series/', '/serie/': '/series/', '/editeur/': '/manga/', '/editeurs/': '/manga/', '/sorties-manga/': '/manga/', '/semaine/': '/manga/' };
@@ -204,7 +206,7 @@ ${body}
 <p><a href="/manga.ics">Agenda manga (.ics)</a>${siteUrlOk ? '<a href="/feed.xml">Flux RSS</a>' : ''}<a href="/nouveautes/">Nouveautés</a><a href="/changements/">Changements</a><a href="/mon-compte/">Mes séries suivies</a>${NL.on ? '<a href="/newsletter/">Newsletter</a>' : ''}${reportLink()}<a href="/editeurs/">Éditeurs</a><a href="/genres/">Genres</a><a href="/partager/">Visuels à partager</a><a href="/etat/">État des données</a><a href="/a-propos/">À propos et méthode</a><a href="/mentions-legales/">Mentions légales</a></p>
 </div></footer>
 <script src="${av('suivi.js')}" defer></script>
-${pathname === '/' ? `<script src="${av('reponse.js')}" defer></script>\n` : ''}<script src="${av('mesure.js')}" defer></script>
+${pathname === '/' ? `<script src="${av('reponse.js')}" defer></script>\n` : ''}${pathname === '/' ? `<script src="${av('suivies.js')}" defer></script>\n` : ''}<script src="${av('mesure.js')}" defer></script>
 <script src="${av('jour.js')}" defer></script>
 <script src="${av('visite.js')}" defer></script>
 <script src="${av('clic.js')}" defer></script>
@@ -515,6 +517,7 @@ const dots = (rows) => [...new Set(rows.map((r) => pubKey(r.editeur)))]
 <ul id="rep-sug" class="rep-sug" role="listbox" hidden></ul>
 </form>
 <div id="rep-card" class="rep-card panel" aria-live="polite" hidden></div>
+<div id="rep-suivies" hidden></div>
 </div>
 </section>
 <section class="rep-after">
@@ -649,9 +652,9 @@ var _ap2=apply;apply=function(){if(tpl&&((q.value||'').trim()||nAct())){loadMore
   const curM = monthKeys[0];
   const monthJump = `<p class="monthjump"><label class="muted" for="mj">Mois :</label> <select id="mj" class="sel" onchange="if(this.value)location.href=this.value"><option value="/sorties-manga/" selected>Tous les mois</option>${allMonths.map((mk) => `<option value="/sorties-manga/${mSlug(mk)}/">${esc(frMonth(`${mk}-01`))}</option>`).join('')}</select><noscript> ${allMonths.map((mk) => `<a href="/sorties-manga/${mSlug(mk)}/">${esc(frMonth(`${mk}-01`))}</a>`).join(' · ')}</noscript></p>`;
   const body = `
-<h1>Manga à paraître : calendrier des sorties</h1>
+${heroH1('Manga', 'à paraître', 'le calendrier des sorties')}
 <p class="lead">Sorties en France relevées sur les plannings officiels des éditeurs. Les dates peuvent bouger : la fiche de l'éditeur fait foi.${mangaUpdatedIso ? ` <span class="muted">Mis à jour ${esc(agoFr(mangaUpdatedIso))}. <a href="/etat/">État des données</a></span>` : ''}</p>
-${rows.length ? `<div class="filters" id="filtres" hidden><input type="search" id="f" data-gs placeholder="Chercher une série, un anime, un auteur, un éditeur" aria-label="Chercher sur le site" autocomplete="off"><details class="fdet" id="fdet"><summary>Filtres <span class="n" id="fcount" hidden></span></summary><div class="fpanel"><p class="fgrp"><span class="muted fsep">Éditeur</span>${chips}</p>${stChips ? `<p class="fgrp"><span class="muted fsep">Statut</span>${stChips}</p>` : ''}${tyChips.split('data-chip').length > 2 ? `<p class="fgrp"><span class="muted fsep">Type</span>${tyChips}</p>` : ''}</div></details></div>
+${rows.length ? `<div class="filters" id="filtres" hidden><input type="search" id="f" data-gs placeholder="Chercher une série, un auteur, un éditeur" aria-label="Chercher sur le site" autocomplete="off"><details class="fdet" id="fdet"><summary>Filtres <span class="n" id="fcount" hidden></span></summary><div class="fpanel"><p class="fgrp"><span class="muted fsep">Éditeur</span>${chips}</p>${stChips ? `<p class="fgrp"><span class="muted fsep">Statut</span>${stChips}</p>` : ''}${tyChips.split('data-chip').length > 2 ? `<p class="fgrp"><span class="muted fsep">Type</span>${tyChips}</p>` : ''}</div></details></div>
 ${monthJump}
 <div class="views" id="vues" role="group" aria-label="Affichage" hidden><span class="muted">Affichage :</span>
 <button type="button" class="chip" data-view="jour" aria-pressed="true">Par jour</button><button type="button" class="chip" data-view="editeur" aria-pressed="false">Par éditeur</button><button type="button" class="chip" data-view="serie" aria-pressed="false">Par série</button><button type="button" class="chip jump-today" id="auj">Aujourd'hui</button></div>
@@ -1217,10 +1220,10 @@ ${nav}<ul class="sgrid">${slice.map(lcard).join('')}</ul>${pager}<p class="more"
   page('/series/', {
     title: catalogueHub ? 'Catalogue des séries manga : tous les tomes' : 'Toutes les séries manga : prochain tome',
     description: `Date du prochain tome de ${seriesList.length} séries manga publiées en France par Glénat, Kana, Pika, Ki-oon, Akata, Delcourt, Soleil, Kazé, Kurokawa, Meian, Mangetsu et Panini Manga.`,
-    body: `<h1>Séries manga</h1>
+    body: `${heroH1('Séries', 'manga', 'tout le catalogue en français')}
 <p class="lead">${catalogueHub ? `${esc(plural(catalogueHub.total, 'série', 'séries').replace(/^\d+/, (n) => Number(n).toLocaleString('fr-FR')))} de manga publiées en français, avec la liste de leurs tomes. ` : ''}${esc(plural(seriesList.length, 'série est suivie', 'séries sont suivies'))} dans les plannings des éditeurs : clique dessus pour voir la date de son prochain tome.</p>
 ${catalogueHub ? `<h2>Tout le catalogue, de A à Z</h2><p class="chiprow" aria-label="Lettres">${catalogueHub.letters.map((x) => `<a class="chip" href="/series/lettre/${x.l}/">${esc(x.l === '0-9' ? '0-9' : x.l.toUpperCase())} <span class="n">${x.n}</span></a>`).join('')}</p><h2>Séries à suivre, lettre par lettre</h2>` : ''}
-${seriesList.length ? `<div class="filters" id="filtres" hidden><input type="search" id="f" data-gs placeholder="Chercher une série, un anime, un auteur, un éditeur" aria-label="Chercher sur le site" autocomplete="off"></div>
+${seriesList.length ? `<div class="filters" id="filtres" hidden><input type="search" id="f" data-gs placeholder="Chercher une série, un auteur, un éditeur" aria-label="Chercher sur le site" autocomplete="off"></div>
 <p class="empty" id="aucun" hidden>Aucune série ne correspond.</p>${az}${FILTER_JS}` : '<p class="empty">Les séries apparaîtront après la première collecte.</p>'}`,
   });
   /* ------------------------------------------------------------- pages de genres et sélection « séries terminées » (sélections éditoriales construites à partir des données AniList) */
@@ -1525,7 +1528,7 @@ ${IND.complets.length > 1 ? `<h2>Éditions précédentes</h2><ul>${[...IND.compl
   page('/changements/', {
     title: 'Tomes reportés : changements de date des sorties manga',
     description: `${reports.length ? `${plural(reports.length, 'tome reporté', 'tomes reportés')} cette semaine. ` : ''}Tomes reportés, avancés, nouvellement annoncés ou retirés des plannings des éditeurs, relevés chaque jour.`,
-    body: `<h1>Tomes reportés et changements de date</h1>
+    body: `${heroH1('Tomes', 'reportés', 'et changements de date')}
 ${recents.length ? `<p class="lead"><strong>Ces 7 derniers jours</strong> : ${[reports.length ? `${plural(reports.length, 'tome reporté', 'tomes reportés')}` : '', avances.length ? `${plural(avances.length, 'tome avancé', 'tomes avancés')}` : '', nvx.length ? `${plural(nvx.length, 'tome annoncé', 'tomes annoncés')}` : '', retires.length ? `${plural(retires.length, 'tome retiré du planning', 'tomes retirés du planning')}` : ''].filter(Boolean).map(esc).join(', ')}.${reports.length ? (() => { const vus = new Set(); const u = reports.filter((e) => { const k = nomTome(e); if (vus.has(k)) return false; vus.add(k); return true; }); return ` Reportés : ${u.slice(0, 5).map((e) => `${esc(nomTome(e))} (au ${esc(frShort(e.to))})`).join(', ')}${u.length > 5 ? ' et d\'autres' : ''}.`; })() : ''}</p>` : ''}
 <p class="muted verif">Mis à jour le <time datetime="${majIso}">${esc(majFr)}</time>.</p>
 ${INDICE_OK ? '<p class="estim">Quels éditeurs tiennent le mieux leurs dates ? <a href="/indice-des-reports/">Voir l\'indice des reports</a>, mis à jour chaque mois.</p>' : ''}
@@ -1561,7 +1564,7 @@ ${events.length ? content : `<p class="empty">Aucun changement détecté pour le
 <p class="chiprow"><a class="chip" href="/anime/saison/">Anime de la saison</a><a class="chip" href="/semaine/">La semaine en détail</a></p>
 ${animeNotice()}
 ${eps.length ? `<nav class="jumps" aria-label="Aller à un jour">${jump}</nav>
-<div class="filters" id="filtres" hidden><input type="search" id="f" data-gs placeholder="Chercher une série, un anime, un auteur, un éditeur" aria-label="Chercher sur le site" autocomplete="off">${platChips}</div>
+<div class="filters" id="filtres" hidden><input type="search" id="f" data-gs placeholder="Chercher une série, un auteur, un éditeur" aria-label="Chercher sur le site" autocomplete="off">${platChips}</div>
 <p class="empty" id="aucun" hidden>Aucun épisode ne correspond à cette recherche.</p>
 ${sections}` : '<p class="empty">Les données apparaîtront après la première mise à jour automatique.</p>'}
 <p class="more muted">${updated ? `Mis à jour le ${esc(updated)}. ` : ''}<a href="/anime/saison/">Anime de la saison</a> · <a href="/anime.ics">Ajouter à mon agenda (anime.ics)</a></p>
@@ -1714,7 +1717,7 @@ page('/recherche/', {
   description: 'Chercher une série manga, un anime ou un article.',
   noindex: true,
   body: `<h1>Recherche</h1>
-<form class="home-search" action="/recherche/" method="get" role="search"><input type="search" name="q" id="rq" placeholder="Chercher une série, un anime, un article" aria-label="Recherche" autocomplete="off"><button class="btn" type="submit">Chercher</button></form>
+<form class="home-search" action="/recherche/" method="get" role="search"><input type="search" name="q" id="rq" placeholder="Chercher une série, un auteur, un éditeur" aria-label="Recherche" autocomplete="off"><button class="btn" type="submit">Chercher</button></form>
 <div id="rres" aria-live="polite"></div>
 <noscript><p>La recherche a besoin de JavaScript. Tu peux parcourir la <a href="/series/">liste des séries</a> ou les <a href="/articles/">articles</a>.</p></noscript>
 <script src="${av('resultats.js')}" defer></script>`,
@@ -1832,10 +1835,13 @@ else{msg.select();done('Sélectionne et copie le texte.');}});
     title: 'Mon compte : alertes de sortie par e-mail',
     description: 'Crée ton compte gratuit pour recevoir un e-mail quand le prochain tome de tes séries est daté, change de date ou sort.',
     noindex: true,
-    body: `<h1>Mon compte</h1>
+    body: `${heroH1('Mon', 'compte', '')}
 <p class="lead">Suis tes séries et reçois un e-mail quand leur prochain tome est daté, change de date, peut être précommandé ou sort.</p>
 <div id="compte-app" class="compte"><noscript><p>Cette page a besoin de JavaScript.</p></noscript><p class="muted">Chargement…</p></div>
-<script src="${av('compte.js')}" defer></script>`,
+<section id="coll-box" class="panel compte-box coll-box" aria-labelledby="t-coll"><h2 id="t-coll">Ma collection</h2>
+<p class="muted">Les tomes que tu possèdes, ceux qui te manquent, à acheter, précommandés ou à lire, série par série. Coche tes tomes depuis les fiches séries ou importe un fichier.</p>
+<div id="coll-app"><p class="muted">Chargement…</p></div></section>
+<script src="${av('suivies.js')}" defer></script><script src="${av('compte.js')}" defer></script><script src="${av('collection.js')}" defer></script>`,
   });
   page('/mentions-legales/', {
     title: 'Mentions légales',
@@ -1969,7 +1975,7 @@ write('data/recent.json', JSON.stringify({
     articles: articles.map((a) => ({ n: a.title, u: `/articles/${a.slug}/`, d: frShort(a.date), x: a.description || '' })),
   }));
 }
-for (const f of ['compte.js', 'reponse.js', 'jour.js', 'collection.js', 'mesure.js', 'visite.js', 'clic.js', 'fiche-tome.js', 'recherche.js', 'resultats.js', 'partager.js', 'theme.js', 'sw.js', 'icon.svg']) write(f, readFileSync(path.join(SCRIPTS, f === 'icon.svg' ? 'assets' : '.', f), 'utf8'));
+for (const f of ['compte.js', 'suivies.js', 'reponse.js', 'jour.js', 'collection.js', 'mesure.js', 'visite.js', 'clic.js', 'fiche-tome.js', 'recherche.js', 'resultats.js', 'partager.js', 'theme.js', 'sw.js', 'icon.svg']) write(f, readFileSync(path.join(SCRIPTS, f === 'icon.svg' ? 'assets' : '.', f), 'utf8'));
 // Vérification de domaine Pinterest : fichier fourni par Pinterest, à la racine du site (en plus de la balise <meta name="p:domain_verify"> de chaque page)
 write('pinterest-f9e3e.html', readFileSync(path.join(SCRIPTS, 'assets', 'pinterest-f9e3e.html'), 'utf8'));
 // IndexNow : fichier-clé à la racine (la clé est publique par conception ; voir scripts/indexnow.mjs)

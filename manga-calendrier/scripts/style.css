@@ -856,3 +856,25 @@ ul.hscroll .tile-body>.t-shops{padding-top:4px}
 /* Accueil : tout ce qui suit le premier écran est centré sur la même largeur que le titre et la carte */
 .rep-hero ~ *{width:min(100%,52rem);margin-left:auto;margin-right:auto}
 .rep-after{max-width:none}
+/* Accueil : carrousel des séries suivies sous la recherche */
+#rep-suivies{margin:.4rem 0 1rem}
+.cs-home{padding:0;border:0;background:none;box-shadow:none}
+.cs-home h2{font-size:1.05rem;margin:.2rem 0 .5rem}
+.cs-home .cs-card{flex-basis:104px}
+.cs-home .cs-cov{width:104px}
+.cs-home .cs-cov .cov-ini{font-size:1.7rem}
+.cs-home .cs-nom{font-size:.82rem}
+.cs-home .cs-info{font-size:.74rem}
+/* ---------- Nouveau style étendu aux pages Sorties manga, Reports, Séries, Mon compte */
+h1.pg-logo{font-size:clamp(2.2rem,6.4vw,4.2rem);margin:.2rem 0 .45em}
+h1.pg-logo .lg-c{font-size:.4em;letter-spacing:.12em}
+main input[type=search]{max-width:560px;min-height:52px;padding:.7rem 1rem;font-size:1.05rem;border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink)}
+main input[type=search]:focus{outline:3px solid var(--brand);outline-offset:2px}
+main select{min-height:44px;border:3px solid var(--ink)!important;border-radius:10px!important;box-shadow:3px 3px 0 var(--ink)}
+.chip{border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);transition:transform .08s}
+.chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.chip[aria-pressed=true]{box-shadow:3px 3px 0 var(--brand)}
+.chip.jump-today{background:var(--brand);color:#111}
+.fdet summary{border:3px solid var(--ink)!important;border-radius:10px!important;box-shadow:3px 3px 0 var(--ink)}
+main .list.panel{border:3px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.chip-day{border-radius:8px}

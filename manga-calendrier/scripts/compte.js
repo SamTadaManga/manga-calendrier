@@ -47,6 +47,7 @@
     app.appendChild(form);
     var loc = ls('mc-suivi', []);
     if (loc.length) app.appendChild(carrousel(loc.slice(), function (k) { retirerLocal(k); return Promise.resolve(); }));
+    placerCollection();
   }
 
   function importerLocal() {
@@ -61,61 +62,36 @@
     });
   }
 
-  /* ------------------------------------------------ séries suivies : carrousel des couvertures */
-  var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-  function court(d) { var p = d.split('-'); return +p[2] + ' ' + MOIS[+p[1] - 1] + ' ' + p[0]; }
-  function mois(ym) { var p = ym.split('-'); return MOIS[+p[1] - 1] + ' ' + p[0]; }
-  var donnees = null;
-  function charger() { if (!donnees) donnees = fetch('/data/reponses.json').then(function (r) { return r.json(); }).then(function (j) { var m = {}; j.r.forEach(function (x) { m[x.k] = x; }); return m; }).catch(function () { return {}; }); return donnees; }
-  function vignette(x, nom) {
-    var box = h('span', { cls: 'cs-cov' });
-    var urls = [x && x.c, x && x.c2].filter(function (u) { return u && /^(https:\/\/|\/cdn-cgi\/)/.test(u); });
-    function sans() { box.classList.add('no-cov'); var mots = nom.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean); box.appendChild(h('span', { cls: 'cov-ini', text: (mots.length > 1 ? mots[0][0] + mots[1][0] : (mots[0] || '?').slice(0, 2)).toUpperCase() })); box.appendChild(h('span', { cls: 'cov-nm', text: nom })); }
-    if (!urls.length) { sans(); return box; }
-    var im = h('img', { alt: 'Couverture de ' + nom, width: '120', height: '180', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' }), i = 0;
-    im.onerror = function () { i++; if (i < urls.length) im.src = urls[i]; else { im.remove(); sans(); } };
-    im.src = urls[0]; box.appendChild(im);
-    return box;
-  }
-  function infoTome(x) {
-    if (!x) return '';
-    if (x.x) return (x.x.t ? (/^\d/.test(x.x.t) ? 'T.' + x.x.t : x.x.t) + ' · ' : '') + court(x.x.d);
-    if (x.es && x.l && /^\d+$/.test(String(x.l.t || ''))) return 'T.' + (+x.l.t + 1) + ' estimé ' + (x.es.a === x.es.b ? mois(x.es.a) : mois(x.es.a) + ' – ' + mois(x.es.b));
-    if (x.l && x.l.t) return 'Dernier : ' + (/^\d/.test(x.l.t) ? 'T.' + x.l.t : x.l.t);
-    return 'Aucun tome annoncé';
-  }
-  function carrousel(liste, retirer) {
-    var sec = h('section', { cls: 'panel compte-box cs-box', 'aria-labelledby': 'cs-t' });
-    sec.appendChild(h('h2', { id: 'cs-t', text: 'Mes séries suivies' }));
-    var corps = h('div'); sec.appendChild(corps);
-    function dessiner() {
-      corps.textContent = '';
-      if (!liste.length) { corps.appendChild(h('p', { cls: 'muted' }, ['Tu ne suis aucune série pour le moment. Cherche une série depuis l\'', h('a', { href: '/', text: 'accueil' }), ' et clique sur « Suivre ».'])); return; }
-      corps.appendChild(h('p', { cls: 'muted', text: liste.length + (liste.length > 1 ? ' séries suivies, la prochaine sortie en premier.' : ' série suivie.') }));
-      charger().then(function (m) {
-        var tri = liste.slice().sort(function (a, b) {
-          var xa = m[a], xb = m[b], da = xa && xa.x ? xa.x.d : '9999', db = xb && xb.x ? xb.x.d : '9999';
-          return da < db ? -1 : da > db ? 1 : String(xa ? xa.n : a).localeCompare(String(xb ? xb.n : b), 'fr');
-        });
-        var piste = h('ul', { cls: 'cs-track', tabindex: '0', 'aria-label': 'Couvertures de mes séries suivies' });
-        tri.forEach(function (k) {
-          var x = m[k], nom = x ? x.n : k.replace(/-/g, ' ');
-          var suppr = h('button', { type: 'button', cls: 'cs-x', 'aria-label': 'Ne plus suivre ' + nom, title: 'Ne plus suivre', text: '×' });
-          suppr.addEventListener('click', function () { suppr.disabled = true; retirer(k).then(function () { liste.splice(liste.indexOf(k), 1); dessiner(); }); });
-          var lien = h('a', { href: '/?s=' + encodeURIComponent(k), cls: 'cs-lien' }, [vignette(x, nom), h('strong', { cls: 'cs-nom', text: nom }), h('span', { cls: 'cs-info' + (x && x.x ? ' cs-date' : ''), text: infoTome(x) })]);
-          piste.appendChild(h('li', { cls: 'cs-card' }, [lien, suppr]));
-        });
-        var prev = h('button', { type: 'button', cls: 'cs-nav', 'aria-label': 'Séries précédentes', text: '‹' });
-        var next = h('button', { type: 'button', cls: 'cs-nav', 'aria-label': 'Séries suivantes', text: '›' });
-        prev.addEventListener('click', function () { piste.scrollBy({ left: -piste.clientWidth * 0.8, behavior: 'smooth' }); });
-        next.addEventListener('click', function () { piste.scrollBy({ left: piste.clientWidth * 0.8, behavior: 'smooth' }); });
-        corps.appendChild(h('div', { cls: 'cs-car' }, [prev, piste, next]));
-      });
-    }
-    dessiner();
-    return sec;
-  }
+  var carrousel = function (liste, retirer) { return window.ptCarrousel(liste, retirer, {}); };
   function retirerLocal(k) { var loc = ls('mc-suivi', []), i = loc.indexOf(k); if (i > -1) { loc.splice(i, 1); try { localStorage.setItem('mc-suivi', JSON.stringify(loc)); } catch (e) { /* plein */ } } }
+
+  // Section « Ma collection » (rendue par collection.js) : placée juste sous le carrousel des séries suivies
+  function placerCollection() { var c = document.getElementById('coll-box'); if (c) app.appendChild(c); }
+  // Collection enregistrée sur le compte : fusionnée avec celle du navigateur (rien n'est perdu d'un côté ni de l'autre)
+  function fusionnerCollection(coll) {
+    if (!coll || typeof coll !== 'object') return;
+    var change = false;
+    var own = ls('mc-own', {}), srvOwn = coll['mc-own'] || {};
+    if (Array.isArray(own) || typeof own !== 'object') own = {};
+    Object.keys(srvOwn).forEach(function (k) {
+      if (!Array.isArray(srvOwn[k])) return;
+      var a = Array.isArray(own[k]) ? own[k] : [];
+      srvOwn[k].forEach(function (n) { if (a.indexOf(n) < 0) { a.push(n); change = true; } });
+      own[k] = a;
+    });
+    ['mc-tome', 'mc-statut'].forEach(function (cle) {
+      var loc = ls(cle, {}), srv = coll[cle] || {};
+      if (typeof loc !== 'object' || !loc) loc = {};
+      Object.keys(srv).forEach(function (k) {
+        if (loc[k] == null) { loc[k] = srv[k]; change = true; }
+        else if (typeof loc[k] === 'object' && typeof srv[k] === 'object') Object.keys(srv[k]).forEach(function (n) { if (loc[k][n] == null) { loc[k][n] = srv[k][n]; change = true; } });
+      });
+      try { localStorage.setItem(cle, JSON.stringify(loc)); } catch (e) { /* plein */ }
+    });
+    try { localStorage.setItem('mc-own', JSON.stringify(own)); } catch (e) { /* plein */ }
+    if (change && window.mcRender) window.mcRender();
+    if (window.ptCollSync) window.ptCollSync();
+  }
 
   function tableau(me) {
     app.textContent = '';
@@ -141,6 +117,7 @@
       pForm,
     ]));
     app.appendChild(carrousel(me.suivies.slice(), function (k) { retirerLocal(k); return api('suivre', { s: k, on: false }); }));
+    placerCollection();
     // Alertes e-mail : rien n'est enregistré tant qu'on n'a pas cliqué sur « Enregistrer mes réglages »
     var prefBox = h('form', { cls: 'panel compte-box compte-prefs' }, [h('h2', { text: 'M\'envoyer un e-mail quand…' })]);
     var etat = h('p', { cls: 'muted', 'aria-live': 'polite' });
@@ -178,6 +155,7 @@
 
   api('moi').then(function (me) {
     if (me._status === 401 || !me.ok) { connexion(); return; }
+    fusionnerCollection(me.coll); // d'abord la collection du compte dans le navigateur, puis l'import (qui fusionne aussi côté serveur)
     (q.get('connecte') ? importerLocal() : Promise.resolve(me)).then(function (r) { tableau(r.ok ? r : me); });
   }).catch(function () { app.textContent = ''; app.appendChild(msg('Le service des comptes ne répond pas pour le moment. Réessaie plus tard.', 'err')); });
 })();

@@ -29,6 +29,16 @@
      et la liste du navigateur est fusionnée avec celle du compte une fois par session.
      Pas connecté : après un premier « Suivre », une invitation discrète à créer un compte (une fois par session). */
   var connecte = /(?:^|;\s*)pt_c=1/.test(document.cookie);
+  // Collection (tomes possédés, statuts) : connecté, chaque changement est enregistré sur le compte, 1,5 s après le dernier clic
+  var collT = null;
+  window.ptCollSync = function () {
+    if (!connecte) return;
+    clearTimeout(collT);
+    collT = setTimeout(function () {
+      var g = function (key) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? {} : v; } catch (e) { return {}; } };
+      post('importer', { suivies: [], remplacer: true, coll: { 'mc-own': g('mc-own'), 'mc-tome': g('mc-tome'), 'mc-statut': g('mc-statut') } });
+    }, 1500);
+  };
   function post(chemin, body) {
     return fetch('/api/compte/' + chemin, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
@@ -105,7 +115,7 @@
     } catch (e) { return {}; }
   }
   var own = loadOwn();
-  function saveOwn() { try { localStorage.setItem(OWN_KEY, JSON.stringify(own)); } catch (e) { stored = false; } }
+  function saveOwn() { try { localStorage.setItem(OWN_KEY, JSON.stringify(own)); } catch (e) { stored = false; } if (window.ptCollSync) window.ptCollSync(); }
   /* statut par tome : { slug : { numéro : 'a' (à acheter) | 'p' (précommandé) | 'l' (lu) } } */
   var TM_KEY = 'mc-tome', TM = { a: 'À acheter', p: 'Précommandé', r: 'À lire', l: 'Lu' };
   function loadTm() {
@@ -119,7 +129,7 @@
     } catch (e) { return {}; }
   }
   var tm = loadTm();
-  function saveTm() { try { localStorage.setItem(TM_KEY, JSON.stringify(tm)); } catch (e) { stored = false; } }
+  function saveTm() { try { localStorage.setItem(TM_KEY, JSON.stringify(tm)); } catch (e) { stored = false; } if (window.ptCollSync) window.ptCollSync(); }
   function tmOf(k, t) { var n = tnum(t); return n !== null && tm[k] && tm[k][n] || ''; }
   function setTm(k, t, c) {
     var n = tnum(t); if (n === null) return;
@@ -137,7 +147,7 @@
     } catch (e) { return {}; }
   }
   var statut = loadSt();
-  function saveSt() { try { localStorage.setItem(ST_KEY, JSON.stringify(statut)); } catch (e) { stored = false; } }
+  function saveSt() { try { localStorage.setItem(ST_KEY, JSON.stringify(statut)); } catch (e) { stored = false; } if (window.ptCollSync) window.ptCollSync(); }
   var byNum = function (a, b) { return a - b; };
   function tnum(t) {
     if (t === '' || t == null) return 0; // one-shot
