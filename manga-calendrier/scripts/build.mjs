@@ -38,7 +38,8 @@ const isPrivate = isPreview || config.launched === false; // site privé : non i
 const manga = loadAllManga(P.dataDir);
 const anime = readAnime(P.dataDir);
 /* Fraîcheur des données (data/status.json, écrit par les collecteurs) */
-const STATUS = readStatus(P.dataDir).sources;
+// anime arrêté (refonte) : ses anciennes sources ne sont plus affichées ni surveillées
+const STATUS = Object.fromEntries(Object.entries(readStatus(P.dataDir).sources || {}).filter(([k]) => !/^Anime\b/.test(k)));
 const hoursSince = (iso) => (iso ? (now().getTime() - new Date(iso).getTime()) / 36e5 : Infinity);
 const agoFr = (iso) => {
   const h = hoursSince(iso);
@@ -151,7 +152,7 @@ const ANALYTICS = /^[a-f0-9]{32}$/i.test(CF_TOKEN)
 const clampDesc = (t, max = 158) => { const x = String(t || '').replace(/\s+/g, ' ').trim(); if (x.length <= max) return x; const c = x.slice(0, max - 1); return `${c.slice(0, Math.max(c.lastIndexOf(' '), 60)).replace(/[\s,;:(–-]+$/, '')}…`; };
 function layout({ title, description, pathname, body, noindex = false, extraHead = '', image = '' }) {
   description = clampDesc(description);
-  const ogImage = /^https:\/\//.test(image) ? image : (siteUrlOk ? `${base}/og.png?v=2` : '/og.png?v=2');
+  const ogImage = /^https:\/\//.test(image) ? image : (siteUrlOk ? `${base}/og.png?v=3` : '/og.png?v=3');
   // Titre de la page d'accueil court (≈60 caractères max, sinon Google le coupe) ; le nom du site n'est ajouté aux autres pages que s'il tient
   const fullTitle = pathname === '/' ? (config.homeTitle || `${config.siteName} : quand sort le prochain tome ?`) : (`${title} | ${config.siteName}`.length <= 62 ? `${title} | ${config.siteName}` : title);
   const canonical = siteUrlOk ? `${base}${pathname}` : '';
@@ -266,7 +267,8 @@ function editionOf(r) {
   return t;
 }
 
-const updatedIso = (anime.generatedAt ? new Date(anime.generatedAt) : now()).toISOString();
+// heure de la dernière collecte réussie des plannings éditeurs (l'anime, arrêté, ne sert plus de référence)
+const updatedIso = (mangaUpdatedIso ? new Date(mangaUpdatedIso) : now()).toISOString();
 const majIso = updatedIso.slice(0, 10);
 const majFr = frDate(parisKey(new Date(updatedIso)));
 const changes = readChanges(path.join(P.dataDir, 'changes.json'));
@@ -1665,7 +1667,7 @@ ${eps.length ? FILTER_JS : ''}`;
 
   page('/etat/', {
     title: 'État des données',
-    description: 'Dernière mise à jour réussie de chaque source du site (plannings des éditeurs, programme anime) et contrôles de qualité.',
+    description: 'Dernière mise à jour réussie de chaque source du site (plannings des éditeurs, catalogue, couvertures) et contrôles de qualité.',
     body: `<h1>État des données</h1>
 <p class="lead">Le site se met à jour chaque nuit. Cette page montre, pour chaque source, la dernière fois où elle a répondu correctement. Quand une source échoue, le site garde ses dernières données valides et ne les remplace jamais par du vide.</p>
 ${names.length ? `<h2>Sources</h2><div class="tbl-wrap"><table class="status-table"><thead><tr><th scope="col">Source</th><th scope="col">État</th><th scope="col">Dernière réussite</th><th scope="col">Éléments</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>` : '<p class="empty">Aucune mise à jour enregistrée pour le moment. Le tableau se remplit après la prochaine exécution automatique.</p>'}
@@ -1886,7 +1888,7 @@ ${Object.keys(FIAB.mois).sort().reverse().map((m) => `<tr><td>${esc(frMonth(`${m
 <h2>Hébergeur</h2>
 <p>${v(L.hostName)}<br>${v(L.hostAddress)}</p>
 <h2>Données et contenus</h2>
-<p>Les horaires des épisodes d'anime proviennent de l'API AniList. Les dates de sortie des mangas sont relevées auprès des sources officielles des éditeurs et peuvent évoluer. Les titres, marques et visuels cités appartiennent à leurs propriétaires respectifs. Ce site n'est affilié à aucun éditeur ni à aucune plateforme.</p>
+<p>Les informations sur les séries (auteurs, genres, statut au Japon) proviennent en partie de l'API AniList. Les dates de sortie des mangas sont relevées auprès des sources officielles des éditeurs et peuvent évoluer. Les titres, marques et visuels cités appartiennent à leurs propriétaires respectifs. Ce site n'est affilié à aucun éditeur ni à aucune plateforme.</p>
 <h2 id="donnees">Comptes et alertes e-mail</h2>
 <p>Créer un compte est facultatif : le site s'utilise entièrement sans. Le compte sert à une seule chose, t'envoyer un e-mail quand un tome d'une série que tu suis est daté, change de date, peut être précommandé ou sort.</p>
 <p>Données enregistrées : ton adresse e-mail, la date et la version de ton consentement, les séries que tu suis, tes réglages d'alertes, ta collection si tu l'as renseignée, et la liste des alertes déjà envoyées (pour ne jamais envoyer deux fois la même). Ni nom, ni adresse postale, ni adresse IP. Les données sont stockées chez Cloudflare (base D1) ; les e-mails partent par Resend (Resend, Inc., États-Unis, données hébergées dans l'Union européenne), qui ne reçoit que l'adresse et le contenu du message.</p>

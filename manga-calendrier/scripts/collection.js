@@ -196,7 +196,7 @@
       root.appendChild(h('div', { class: 'panel empty-coll' }, [
         h('h2', { text: 'Ta collection est vide pour le moment' }),
         h('p', { text: 'Commence en cliquant sur « Je l’ai » ou en choisissant un statut sur un tome, ou suis une série avec le bouton « Suivre ». Tu peux aussi indiquer d’un coup jusqu’à quel tome tu possèdes une série.' }),
-        h('p', {}, [h('a', { class: 'chip', href: '/series/', text: 'Parcourir les séries' }), ' ', h('a', { class: 'chip', href: '/manga/', text: 'Calendrier manga' }), ' ', h('a', { class: 'chip', href: '/mon-planning/', text: 'Mon planning' })]),
+        h('p', {}, [h('a', { class: 'chip', href: '/series/', text: 'Parcourir les séries' }), ' ', h('a', { class: 'chip', href: '/manga/', text: 'Calendrier manga' })]),
       ]));
       root.appendChild(tools(S, keys));
       return;

@@ -28,7 +28,7 @@ body{position:relative;background:#ffd21f;color:#111;font-family:Zen,sans-serif;
 .u{font-family:Dela;font-size:${p(54)};letter-spacing:.01em}
 </style><div class="rays"></div><div class="dots"></div>
 <img class="logo" src="${svg('logo-clair.svg')}" alt="">
-<div class="txt"><div class="h">Le calendrier des sorties manga et anime</div><span class="pill">En France · jour par jour · gratuit</span><div class="u">prochaintome.fr</div></div>`;
+<div class="txt"><div class="h">Le prochain tome de tes séries manga</div><span class="pill">En France · jour par jour · gratuit</span><div class="u">prochaintome.fr</div></div>`;
 };
 const avatar = (S) => `<!doctype html><meta charset="utf-8"><style>*{margin:0}html,body{width:${S}px;height:${S}px;overflow:hidden}img{width:${S}px;height:${S}px;display:block}</style><img src="${svg('icone-app.svg')}" alt="">`;
 
