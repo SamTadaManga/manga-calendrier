@@ -2153,3 +2153,9 @@ test('nettoyage des données : Akata sans couverture, « Édition originale » q
   assert.ok(!b.byK.has('serie-x-edition-originale') && b.byK.get('serie-x').v.length === 3, 'tome 3 réintégré dans la série principale');
   assert.ok(b.byK.has('serie-y-edition-originale'), 'une vraie réédition (tome 1 à nouveau) reste à part');
 });
+
+test('IndexNow : le plan du site complet ne garde que les adresses du site', async () => {
+  const { urlsDuPlan, urlsAEnvoyer } = await import('../scripts/indexnow.mjs');
+  assert.deepEqual(urlsDuPlan('<urlset><url><loc>https://prochaintome.fr/</loc></url><url><loc>https://ailleurs.fr/x/</loc></url><url><loc> https://prochaintome.fr/serie/one-piece/ </loc></url></urlset>'), ['https://prochaintome.fr/', 'https://prochaintome.fr/serie/one-piece/']);
+  assert.ok(!urlsAEnvoyer({ dossier: null }).some((u) => u.includes('/anime/')), 'plus de page anime envoyée');
+});

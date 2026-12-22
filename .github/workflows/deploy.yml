@@ -53,7 +53,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Prévenir Bing et les moteurs IndexNow
         continue-on-error: true # un échec ici ne doit jamais faire échouer le déploiement
-        run: node scripts/indexnow.mjs
+        # lancement manuel (« Run workflow ») : envoie tout le plan du site ; sinon seulement les pages qui ont bougé (et tout le plan le 1er du mois)
+        run: node scripts/indexnow.mjs ${{ github.event_name == 'workflow_dispatch' && '--tout' || '' }}
   alerte:
     needs: deploy
     if: failure()

@@ -12,8 +12,13 @@ const HOST = 'prochaintome.fr';
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const mois = (d) => `${slugify(MOIS[d.getUTCMonth()])}-${d.getUTCFullYear()}`;
 
+// Le 1er de chaque mois (ou avec --tout) : tout le plan du site, pour que chaque moteur IndexNow ait l'ensemble des pages.
+export function urlsDuPlan(xml) {
+  return [...String(xml).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()).filter((u) => u.startsWith(`https://${HOST}/`));
+}
+
 export function urlsAEnvoyer({ dossier = path.join(ROOT, 'dist'), events = [], maintenant = new Date() } = {}) {
-  const urls = ['/', '/semaine/', '/manga/', '/anime/', '/changements/', '/sorties-manga/'];
+  const urls = ['/', '/semaine/', '/manga/', '/changements/', '/sorties-manga/'];
   const suivant = new Date(Date.UTC(maintenant.getUTCFullYear(), maintenant.getUTCMonth() + 1, 1));
   urls.push(`/sorties-manga/${mois(maintenant)}/`, `/sorties-manga/${mois(suivant)}/`);
   const depuis = new Date(maintenant.getTime() - 2 * 864e5).toISOString().slice(0, 10);
@@ -27,7 +32,12 @@ async function main() {
   if (!/^[a-f0-9]{16,128}$/.test(cle)) throw new Error('Clé IndexNow invalide.');
   let events = [];
   try { events = JSON.parse(readFileSync(path.join(ROOT, 'data/changes.json'), 'utf8')).events || []; } catch { /* pas de changements connus */ }
-  const urlList = urlsAEnvoyer({ events });
+  let urlList = urlsAEnvoyer({ events });
+  const plan = path.join(ROOT, 'dist', 'sitemap.xml');
+  if ((process.argv.includes('--tout') || new Date().getUTCDate() === 1) && existsSync(plan)) {
+    urlList = [...new Set([...urlList, ...urlsDuPlan(readFileSync(plan, 'utf8'))])].slice(0, 10000);
+    console.log('Envoi complet du plan du site.');
+  }
   console.log(`IndexNow : ${urlList.length} adresses.`);
   if (process.argv.includes('--essai')) { console.log(urlList.join('\n')); return; }
   const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host: HOST, key: cle, keyLocation: `https://${HOST}/${cle}.txt`, urlList }), signal: AbortSignal.timeout(30000) });
