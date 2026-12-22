@@ -14,7 +14,10 @@
   "durable_objects": { "bindings": [{ "name": "AUDIENCE", "class_name": "Audience" }] },
   "migrations": [{ "tag": "audience-v1", "new_sqlite_classes": ["Audience"] }],
   // Déclencheurs horaires (UTC) : reconstruction du site après minuit à Paris, publication du matin. Voir worker/planification.js.
-  "triggers": { "crons": ["5 22,23 * * *", "12 6 * * *"] },
+  // Comptes et alertes (refonte, étape 3) : base D1 créée automatiquement au premier déploiement (liaison DB).
+  // Secrets à ajouter dans Cloudflare (Workers > manga-calendrier > Paramètres > Variables) : BREVO_API_KEY ; facultatif EMAIL_FROM.
+  "d1_databases": [{ "binding": "DB", "database_name": "prochaintome-comptes" }],
+  "triggers": { "crons": ["5 22,23 * * *", "12 6 * * *", "30 6 * * *"] },
   // Copie de travail privée de la refonte (wrangler deploy --env preview) : Worker séparé « manga-calendrier-preview »,
   // servi uniquement sur son adresse workers.dev, sans domaine, sans déclencheur horaire (aucune publication ni reconstruction du site en ligne),
   // avec ses propres compteurs (stockages distincts de ceux du site en ligne).
@@ -23,6 +26,9 @@
       "workers_dev": true,
       "kv_namespaces": [{ "binding": "CLICS" }],
       "durable_objects": { "bindings": [{ "name": "AUDIENCE", "class_name": "Audience" }] },
+      "d1_databases": [{ "binding": "DB", "database_name": "prochaintome-comptes-preview" }],
+      // sans service d'e-mails : le lien de connexion est affiché à l'écran pour pouvoir tester (jamais sur le site en ligne)
+      "vars": { "DEV_MAGIC_LINK": "1" },
       "triggers": { "crons": [] }
     }
   }

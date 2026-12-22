@@ -770,3 +770,20 @@ ul.hscroll .tile-body>.t-shops{padding-top:4px}
 .shops-more>summary::after{content:" ▾"}
 .shops-more[open]>summary::after{content:" ▴"}
 .shops-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+/* Refonte, étape 3 : Mon compte et invitation */
+.compte{max-width:40rem}
+.compte-form,.compte-box{padding:1.1rem;margin:0 0 1.2rem}
+.compte-form h2,.compte-box h2{margin-top:0}
+.compte-form label{display:block;margin:.8rem 0 .3rem;font-weight:700}
+.compte-form label.chk,.compte-box label.chk{font-weight:400;display:flex;gap:.5rem;align-items:flex-start;margin:.5rem 0}
+.compte-form input[type=email]{width:100%;font:inherit;font-size:1.05rem;padding:.7rem .8rem;border:2px solid var(--ink);border-radius:8px;background:var(--panel);color:var(--ink)}
+.compte-form button,.compte-act button{font:inherit;font-weight:700;padding:.65rem 1rem;border:2px solid var(--ink);border-radius:8px;background:var(--brand);color:#111;cursor:pointer;margin-top:.8rem}
+.compte-box fieldset,.compte-box{border:2px solid var(--ink)}
+.compte-act{display:flex;flex-wrap:wrap;gap:.6rem}
+.compte-act .btn-sec{background:var(--panel);color:var(--ink)}
+.compte-act .btn-danger{background:#f9bebe}
+.compte-msg{padding:.6rem .8rem;border:2px solid var(--ink);border-radius:8px}
+.compte-msg.ok{background:#caecc8;color:#111}.compte-msg.err{background:#f9bebe;color:#111}
+.pt-invite{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:50;max-width:min(36rem,calc(100% - 2rem));padding:.8rem 2.4rem .8rem 1rem;box-shadow:4px 4px 0 var(--ink)}
+.pt-invite a{font-weight:700}
+.pt-x{position:absolute;right:.4rem;top:.3rem;border:0;background:none;font-size:1.4rem;cursor:pointer;color:var(--ink)}

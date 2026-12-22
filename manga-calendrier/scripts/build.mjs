@@ -112,7 +112,7 @@ const write = (rel, content) => {
 
 /* ----------------------------------------------------------------- layout */
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
-const NAV = [['/', 'Accueil'], ['/manga/', 'Sorties manga'], ['/changements/', 'Reports'], ['/series/', 'Séries'], ['/ma-collection/', 'Ma collection']];
+const NAV = [['/', 'Accueil'], ['/manga/', 'Sorties manga'], ['/changements/', 'Reports'], ['/series/', 'Séries'], ['/ma-collection/', 'Ma collection'], ['/mon-compte/', 'Mon compte']];
 // pages rattachées à une entrée du menu (pour la mettre en évidence)
 const NAV_ALIAS = { '/mon-planning/': '/ma-collection/', '/genre/': '/series/', '/genres/': '/series/', '/series-terminees/': '/series/', '/serie/': '/series/', '/editeur/': '/manga/', '/editeurs/': '/manga/', '/sorties-manga/': '/manga/', '/semaine/': '/manga/' };
 
@@ -1361,6 +1361,29 @@ ${NL.on ? nlForm('nl-page') : '<p class="empty">L\'inscription n\'est pas encore
     mv: (() => { const m = moves.get(keyOf(r)); return m && m.to === r.date ? m.from : undefined; })(),
   }));
   write('data/manga.json', JSON.stringify({ generated: today, covers: showCovers, rows }));
+  // Refonte, étape 3 : ce qui peut déclencher une alerte e-mail aujourd'hui, lu chaque matin par le Worker (worker/alertes.js).
+  // type : nouveau (tome daté), report, avance, edition (édition spéciale annoncée), precommande (sortie dans 30 jours), sortie (aujourd'hui).
+  // Les événements « retiré » n'envoient jamais d'alerte (souvent du bruit de collecte).
+  {
+    const amz = SHOPLIST.find((x) => x.id === 'amazon');
+    const lien = (isbn, d) => (amz && isIsbn13(isbn) && hasLink(amz, isbn) && d && d <= addDays(today, 30) ? buyUrl(amz, isbn) : '');
+    const SPECIAL = /collector|coffret|limit[ée]e|sp[ée]ciale|prestige|deluxe|perfect edition|int[ée]grale/i;
+    const ev = [];
+    for (const e of events) {
+      if (e.day < addDays(today, -1) || !e.s) continue;
+      const isbn = String(e.k || '').startsWith('i:') ? e.k.slice(2) : '';
+      const base = { k: slugify(e.s), n: e.s, t: e.t || '', isbn, d: e.to || '', u: lien(isbn, e.to) };
+      if (e.type === 'nouveau') ev.push({ type: SPECIAL.test(`${e.s} ${e.t} ${e.u || ''}`) ? 'edition' : 'nouveau', ...base });
+      else if (e.type === 'date' && e.from && e.to) ev.push({ type: e.to > e.from ? 'report' : 'avance', ...base, from: e.from });
+    }
+    for (const r of manga) {
+      if (r.statut === 'annule' || !r.date) continue;
+      const base = { k: slugify(r.serie), n: r.serie, t: r.tome || '', isbn: r.isbn || '', d: r.date, u: lien(r.isbn, r.date) };
+      if (r.date === today) ev.push({ type: 'sortie', ...base });
+      else if (r.date === addDays(today, 30)) ev.push({ type: 'precommande', ...base });
+    }
+    write('data/alertes.json', JSON.stringify({ day: today, ev }));
+  }
   write('suivi.js', readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'suivi.js'), 'utf8'));
   page('/ma-collection/', {
     title: 'Ma collection de mangas',
@@ -1747,6 +1770,15 @@ else{msg.select();done('Sélectionne et copie le texte.');}});
 <h2>Un tome manque, une date est fausse ?</h2>
 <p>Écris à <a href="mailto:${esc(config.legal?.contactEmail || '')}">${esc(config.legal?.contactEmail || '')}</a> en indiquant la série, le tome et la source : la correction est faite rapidement. Le site ne vend rien lui-même : les boutons d'achat renvoient vers des boutiques partenaires (liens d'affiliation signalés dans les <a href="/mentions-legales/#affiliation">mentions légales</a>).</p>` });
   }
+  page('/mon-compte/', {
+    title: 'Mon compte : alertes de sortie par e-mail',
+    description: 'Crée ton compte gratuit pour recevoir un e-mail quand le prochain tome de tes séries est daté, change de date ou sort.',
+    noindex: true,
+    body: `<h1>Mon compte</h1>
+<p class="lead">Suis tes séries et reçois un e-mail quand leur prochain tome est daté, change de date, peut être précommandé ou sort.</p>
+<div id="compte-app" class="compte"><noscript><p>Cette page a besoin de JavaScript.</p></noscript><p class="muted">Chargement…</p></div>
+<script src="${av('compte.js')}" defer></script>`,
+  });
   page('/mentions-legales/', {
     title: 'Mentions légales',
     description: `Mentions légales de ${config.siteName} : éditeur du site, hébergement, données personnelles, mesure d'audience et liens d'affiliation.`,
@@ -1757,8 +1789,13 @@ else{msg.select();done('Sélectionne et copie le texte.');}});
 <p>${v(L.hostName)}<br>${v(L.hostAddress)}</p>
 <h2>Données et contenus</h2>
 <p>Les horaires des épisodes d'anime proviennent de l'API AniList. Les dates de sortie des mangas sont relevées auprès des sources officielles des éditeurs et peuvent évoluer. Les titres, marques et visuels cités appartiennent à leurs propriétaires respectifs. Ce site n'est affilié à aucun éditeur ni à aucune plateforme.</p>
+<h2 id="donnees">Comptes et alertes e-mail</h2>
+<p>Créer un compte est facultatif : le site s'utilise entièrement sans. Le compte sert à une seule chose, t'envoyer un e-mail quand un tome d'une série que tu suis est daté, change de date, peut être précommandé ou sort.</p>
+<p>Données enregistrées : ton adresse e-mail, la date et la version de ton consentement, les séries que tu suis, tes réglages d'alertes, ta collection si tu l'as renseignée, et la liste des alertes déjà envoyées (pour ne jamais envoyer deux fois la même). Ni nom, ni adresse postale, ni adresse IP. Les données sont stockées chez Cloudflare (base D1) ; les e-mails partent par Brevo (Sendinblue SAS, France), qui ne reçoit que l'adresse et le contenu du message.</p>
+<p>Base légale : ton consentement, donné à la création du compte et retirable à tout moment. Au plus un e-mail par jour ; chaque e-mail contient un lien pour ne plus rien recevoir en un clic. Depuis <a href="/mon-compte/">Mon compte</a>, tu peux régler les alertes, télécharger toutes tes données (JSON) et supprimer ton compte : tout est effacé immédiatement. Un compte inactif pendant 24 mois est supprimé après un e-mail de prévenance.</p>
+<p>Cookies : seulement si tu te connectes, un cookie de session strictement nécessaire (pt_s, 90 jours) et un indicateur de connexion (pt_c). Pas de cookie publicitaire ni de traçage.</p>
 <h2>Cookies et données personnelles</h2>
-<p>Ce site ne dépose pas de cookies.${ANALYTICS ? ' La fréquentation est aussi mesurée avec Cloudflare Web Analytics, un outil sans cookie qui ne crée aucun profil individuel : il compte les pages vues, les pays et les navigateurs de façon agrégée, sans stocker d’adresse IP.' : ''}</p>
+<p>Sans compte, ce site ne dépose pas de cookies.${ANALYTICS ? ' La fréquentation est aussi mesurée avec Cloudflare Web Analytics, un outil sans cookie qui ne crée aucun profil individuel : il compte les pages vues, les pays et les navigateurs de façon agrégée, sans stocker d’adresse IP.' : ''}</p>
 <h2 id="mesure">Mesure d'audience</h2>
 <p>Pour savoir quelles pages sont utiles, le site mesure sa fréquentation avec son propre outil, sans cookie et sans transmettre de données à des tiers. Pour chaque page vue sont enregistrés : la page, le site d'où tu viens, le pays (déduit par l'hébergeur), le type d'appareil, le navigateur et le système, le temps passé sur la page et la part de la page parcourue, ainsi que les termes tapés dans la recherche du site. Ton adresse IP n'est jamais enregistrée : elle sert seulement, le jour même, à calculer une empreinte anonyme qui permet de compter les visiteurs uniques ; la clé de calcul est détruite chaque jour, si bien qu'il devient impossible de relier une visite à une personne ou à une autre journée. Ces données servent uniquement à produire des statistiques pour l'éditeur du site et sont supprimées au bout de 13 mois. Rien n'est mesuré si ton navigateur envoie « Ne pas me suivre ». Tu peux aussi <a href="/?mesure=non" rel="nofollow">refuser la mesure sur cet appareil</a> (et <a href="/?mesure=oui" rel="nofollow">l'accepter à nouveau</a>).</p>
 ${showCovers ? '<p>Les couvertures des tomes et les affiches d’anime sont affichées depuis les serveurs des éditeurs, de leurs diffuseurs ou d’AniList : en consultant une page qui en contient, votre navigateur leur transmet votre adresse IP, comme pour toute image hébergée ailleurs.</p>' : ''}
@@ -1874,7 +1911,7 @@ write('data/recent.json', JSON.stringify({
     articles: articles.map((a) => ({ n: a.title, u: `/articles/${a.slug}/`, d: frShort(a.date), x: a.description || '' })),
   }));
 }
-for (const f of ['reponse.js', 'jour.js', 'collection.js', 'mesure.js', 'visite.js', 'clic.js', 'fiche-tome.js', 'recherche.js', 'resultats.js', 'partager.js', 'theme.js', 'sw.js', 'icon.svg']) write(f, readFileSync(path.join(SCRIPTS, f === 'icon.svg' ? 'assets' : '.', f), 'utf8'));
+for (const f of ['compte.js', 'reponse.js', 'jour.js', 'collection.js', 'mesure.js', 'visite.js', 'clic.js', 'fiche-tome.js', 'recherche.js', 'resultats.js', 'partager.js', 'theme.js', 'sw.js', 'icon.svg']) write(f, readFileSync(path.join(SCRIPTS, f === 'icon.svg' ? 'assets' : '.', f), 'utf8'));
 // Vérification de domaine Pinterest : fichier fourni par Pinterest, à la racine du site (en plus de la balise <meta name="p:domain_verify"> de chaque page)
 write('pinterest-f9e3e.html', readFileSync(path.join(SCRIPTS, 'assets', 'pinterest-f9e3e.html'), 'utf8'));
 // IndexNow : fichier-clé à la racine (la clé est publique par conception ; voir scripts/indexnow.mjs)

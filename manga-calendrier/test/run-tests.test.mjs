@@ -918,7 +918,7 @@ test('accueil et navigation : menu demandé, ordre des blocs, raccourcis et sél
   const h = readFileSync(path.join(out, 'index.html'), 'utf8');
   const nav = h.match(/<nav aria-label="Navigation principale">(.*?)<\/nav>/s)[1];
   const labels = [...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
-  assert.deepEqual(labels, ['Accueil', 'Sorties manga', 'Reports', 'Séries', 'Ma collection']);
+  assert.deepEqual(labels, ['Accueil', 'Sorties manga', 'Reports', 'Séries', 'Ma collection', 'Mon compte']);
   const pos = (t) => h.indexOf(t);
   assert.match(h, /role="search"/);
   assert.ok(pos('id="rep-form"') < pos('id="pour-toi"') && pos('id="pour-toi"') < pos('id="t-days"') && pos('Anime du jour') === -1 && pos('Derniers articles') === -1, 'refonte : la recherche en tête, puis tes séries, puis les sorties de la semaine');
@@ -1909,4 +1909,109 @@ test('estimation du prochain tome : série régulière estimée, série en pause
   assert.deepEqual(get('serie-reguliere').es, { a: '2026-11', b: '2026-12' }, 'fourchette autour de 90 jours après le dernier tome');
   assert.equal(get('serie-pause').es, undefined, 'série en pause : pas d\'estimation');
   assert.equal(get('serie-courte').es, undefined, 'moins de 3 tomes datés : pas d\'estimation');
+});
+
+/* ---------- Refonte, étape 3 : comptes et alertes (base D1 simulée avec SQLite en mémoire) ---------- */
+async function faussD1() {
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(':memory:');
+  const stmt = (q, args = []) => ({
+    bind: (...a) => stmt(q, a),
+    first: async () => db.prepare(q).get(...args) ?? null,
+    all: async () => ({ results: db.prepare(q).all(...args) }),
+    run: async () => { db.prepare(q).run(...args); return { success: true }; },
+    exec() { db.prepare(q).run(...args); },
+  });
+  return { prepare: (q) => stmt(q), batch: async (list) => { for (const s of list) s.exec(); return []; }, raw: db };
+}
+
+test('comptes : lien magique, session, séries suivies, préférences, export, suppression', async () => {
+  const { compte } = await import(path.join(ROOT, 'worker/compte.js'));
+  const DB = await faussD1();
+  const env = { DB, DEV_MAGIC_LINK: '1' };
+  const base = 'https://prochaintome.test';
+  let cookie = '';
+  const req = (chemin, { method = 'GET', body, origin = base } = {}) => compte(new Request(base + chemin, {
+    method, headers: { 'content-type': 'application/json', Origin: origin, ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined,
+  }), env, new URL(base + chemin));
+
+  assert.equal((await req('/api/compte/lien', { method: 'POST', body: { email: 'Lea@Exemple.fr' } })).status, 400, 'nouvelle adresse : consentement obligatoire');
+  assert.equal((await req('/api/compte/lien', { method: 'POST', body: { email: 'pas-une-adresse' , consent: true } })).status, 400);
+  assert.equal((await req('/api/compte/lien', { method: 'POST', body: { email: 'lea@exemple.fr', consent: true }, origin: 'https://ailleurs.test' })).status, 403, 'autre site : refusé');
+  const r1 = await (await req('/api/compte/lien', { method: 'POST', body: { email: 'Lea@Exemple.fr', consent: true, retour: '/serie/blue-box/' } })).json();
+  assert.ok(r1.ok && /\/api\/compte\/connexion\?t=[0-9a-f]{64}$/.test(r1.dev_lien), 'copie de travail : lien rendu pour tester');
+  assert.equal((await req('/api/compte/moi')).status, 401, 'pas encore connecté');
+
+  const r2 = await req(new URL(r1.dev_lien).pathname + new URL(r1.dev_lien).search);
+  assert.equal(r2.status, 302);
+  assert.match(r2.headers.get('Location'), /\/serie\/blue-box\/\?connecte=nouveau$/, 'retour sur la série après inscription');
+  const sc = r2.headers.getSetCookie();
+  assert.ok(sc.some((c) => /^pt_s=[0-9a-f]{64}; Path=\/; HttpOnly; SameSite=Lax; Max-Age=7776000; Secure$/.test(c)), 'cookie de session HttpOnly');
+  cookie = sc.map((c) => c.split(';')[0]).join('; ');
+  assert.equal((await req(new URL(r1.dev_lien).pathname + new URL(r1.dev_lien).search)).headers.get('Location'), `${base}/mon-compte/?erreur=expire`, 'lien à usage unique');
+
+  let moi = await (await req('/api/compte/moi')).json();
+  assert.equal(moi.email, 'lea@exemple.fr');
+  assert.deepEqual(moi.suivies, []);
+  moi = await (await req('/api/compte/importer', { method: 'POST', body: { suivies: ['blue-box', 'frieren', '../piege', 'blue-box'], coll: { 'mc-own': { frieren: 3 } } } })).json();
+  assert.deepEqual(moi.suivies.sort(), ['blue-box', 'frieren'], 'import : doublons et adresses invalides ignorés');
+  assert.deepEqual(moi.coll, { 'mc-own': { frieren: 3 } });
+  await req('/api/compte/suivre', { method: 'POST', body: { s: 'frieren', on: false } });
+  await req('/api/compte/prefs', { method: 'POST', body: { prefs: { report: 1, sortie: 0, inconnu: 1 } } });
+  moi = await (await req('/api/compte/moi')).json();
+  assert.deepEqual(moi.suivies, ['blue-box']);
+  assert.equal(moi.prefs.sortie, 0); assert.equal(moi.prefs.report, 1); assert.equal(moi.prefs.inconnu, undefined);
+  const ex = await (await req('/api/compte/export')).json();
+  assert.ok(ex.email === 'lea@exemple.fr' && ex.series_suivies.length === 1 && ex.consentement.version, 'export complet');
+
+  const del = await req('/api/compte/supprimer', { method: 'POST' });
+  assert.ok(del.headers.getSetCookie().some((c) => c.startsWith('pt_s=;')));
+  for (const t of ['users', 'follows', 'sessions', 'alerts_log', 'login_tokens']) assert.equal(DB.raw.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n, 0, `table ${t} vide après suppression`);
+});
+
+test('alertes du matin : un seul e-mail par personne et par jour, jamais deux fois la même alerte, désinscription', async () => {
+  const { compte } = await import(path.join(ROOT, 'worker/compte.js'));
+  const { envoyerAlertes, preparer } = await import(path.join(ROOT, 'worker/alertes.js'));
+  const DB = await faussD1();
+  const base = 'https://prochaintome.test';
+  const day = '2026-12-22'; // un mardi
+  let alertes = { day, ev: [
+    { type: 'report', k: 'blue-box', n: 'Blue Box', t: '14', isbn: '9782413090205', d: '2027-01-28', from: '2027-01-21', u: '' },
+    { type: 'precommande', k: 'blue-box', n: 'Blue Box', t: '15', isbn: '9782413090212', d: '2027-01-21', u: 'https://www.amazon.fr/dp/x' },
+    { type: 'sortie', k: 'frieren', n: 'Frieren', t: '18', isbn: '9782505000001', d: day, u: '' },
+  ] };
+  const env = { DB, DEV_MAGIC_LINK: '1', ASSETS: { fetch: async (r) => Response.json(new URL(r.url).pathname === '/data/alertes.json' ? alertes : { rows: [] }) } };
+  // deux comptes : Léa suit Blue Box ; Hugo suit Frieren mais a coupé les alertes « sortie »
+  const inscrire = async (email, suivies, prefs) => {
+    const call = (chemin, opts = {}) => compte(new Request(base + chemin, { method: opts.method || 'GET', headers: { Origin: base, 'content-type': 'application/json', ...(opts.cookie ? { Cookie: opts.cookie } : {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined }), env, new URL(base + chemin));
+    const l = await (await call('/api/compte/lien', { method: 'POST', body: { email, consent: true } })).json();
+    const r = await call(new URL(l.dev_lien).pathname + new URL(l.dev_lien).search);
+    const cookie = r.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+    await call('/api/compte/importer', { method: 'POST', body: { suivies }, cookie });
+    if (prefs) await call('/api/compte/prefs', { method: 'POST', body: { prefs }, cookie });
+  };
+  await inscrire('lea@exemple.fr', ['blue-box']);
+  await inscrire('hugo@exemple.fr', ['frieren'], { nouveau: 1, report: 1, precommande: 1, sortie: 0, edition: 1, hebdo: 1 });
+
+  const now = new Date(`${day}T06:30:00Z`);
+  const essai = await envoyerAlertes(env, { now, origin: base, essai: true });
+  assert.equal(essai.destinataires, 1, 'Hugo ne reçoit rien (alerte sortie coupée)');
+  assert.equal(essai.envoyes, 0, 'essai : rien envoyé');
+  const b1 = await envoyerAlertes(env, { now, origin: base });
+  assert.equal(b1.envoyes, 1, 'Léa : un seul e-mail pour ses 2 alertes');
+  const b2 = await envoyerAlertes(env, { now, origin: base });
+  assert.equal(b2.envoyes, 0, 'pas de second e-mail le même jour');
+  alertes = { ...alertes, day: '2026-12-23' };
+  const b3 = await envoyerAlertes(env, { now: new Date('2026-12-23T06:30:00Z'), origin: base });
+  assert.equal(b3.envoyes, 0, 'le lendemain : les mêmes alertes ne repartent pas');
+  alertes = { day: '2026-12-21', ev: [] };
+  assert.equal((await envoyerAlertes(env, { now: new Date('2026-12-23T06:30:00Z'), origin: base })).ok, false, 'fichier de la veille : rien n\'est envoyé');
+
+  // désinscription en un clic : plus aucune alerte
+  const unsub = DB.raw.prepare("SELECT unsub FROM users WHERE email = 'lea@exemple.fr'").get().unsub;
+  const r = await compte(new Request(`${base}/api/compte/desinscription?u=${unsub}`), env, new URL(`${base}/api/compte/desinscription?u=${unsub}`));
+  assert.equal(r.headers.get('Location'), `${base}/mon-compte/?desinscrit=1`);
+  const m = preparer({ day: '2026-12-24', ev: [{ type: 'nouveau', k: 'blue-box', n: 'Blue Box', t: '16', isbn: '1', d: '2027-03-01' }], semaine: [] },
+    DB.raw.prepare('SELECT f.user, f.serie, u.email, u.prefs, u.unsub FROM follows f JOIN users u ON u.id = f.user').all(), new Set(), false);
+  assert.equal(m.length, 0, 'après désinscription : aucune alerte');
 });

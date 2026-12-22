@@ -21,6 +21,47 @@
     var i = list.indexOf(k);
     if (i > -1) list.splice(i, 1); else list.push(k);
     save();
+    synchro(k, i < 0);
+  }
+
+  /* ------------------------------------------------ compte (refonte, étape 3)
+     Connecté (drapeau pt_c) : chaque « Suivre » est aussi enregistré sur le compte, pour les alertes e-mail,
+     et la liste du navigateur est fusionnée avec celle du compte une fois par session.
+     Pas connecté : après un premier « Suivre », une invitation discrète à créer un compte (une fois par session). */
+  var connecte = /(?:^|;\s*)pt_c=1/.test(document.cookie);
+  function post(chemin, body) {
+    return fetch('/api/compte/' + chemin, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function synchro(k, on) {
+    if (connecte) { post('suivre', { s: k, on: on }); return; }
+    if (!on) return;
+    try { if (sessionStorage.getItem('pt-invite')) return; sessionStorage.setItem('pt-invite', '1'); } catch (e) { return; }
+    var d = document.createElement('div');
+    d.className = 'pt-invite panel'; d.setAttribute('role', 'status');
+    var a = document.createElement('a');
+    a.href = '/mon-compte/?retour=' + encodeURIComponent(location.pathname);
+    a.textContent = 'Créer un compte gratuit';
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'pt-x'; x.setAttribute('aria-label', 'Fermer'); x.textContent = '×';
+    x.addEventListener('click', function () { d.remove(); });
+    d.appendChild(document.createTextNode('Série suivie ! Pour recevoir un e-mail dès que son prochain tome est daté : '));
+    d.appendChild(a); d.appendChild(x);
+    document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.remove(); }, 12000);
+  }
+  if (connecte) {
+    var dejaSync = false;
+    try { dejaSync = !!sessionStorage.getItem('pt-sync') && !/[?&]connecte=/.test(location.search); } catch (e) { /* navigation privée */ }
+    if (!dejaSync) {
+      var lsj = function (key, fb) { try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fb : v; } catch (e) { return fb; } };
+      post('importer', { suivies: list, coll: { 'mc-own': lsj('mc-own', {}), 'mc-tome': lsj('mc-tome', {}), 'mc-statut': lsj('mc-statut', {}) } }).then(function (r) {
+        if (!r || !Array.isArray(r.suivies)) return;
+        r.suivies.forEach(function (s) { if (list.indexOf(s) < 0) list.push(s); });
+        save();
+        try { sessionStorage.setItem('pt-sync', '1'); } catch (e) { /* sans importance */ }
+        if (window.mcPaint) window.mcPaint();
+      });
+    }
   }
 
   /* ------------------------------------------------ boutons « Suivre » */
