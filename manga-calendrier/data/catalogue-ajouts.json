@@ -1,4 +1,4 @@
-{"maj":"2026-12-23","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
+{"maj":"2026-12-24","ajouts":[{"k":"isekai-samurai","n":"Isekai samurai","e":"Meian","t":"5","isbn":"9782385039080","y":2026,"src":"bnf","statut":"ok"},
 {"k":"the-new-gate","n":"The new gate","e":"Meian","t":"9","isbn":"9782385031190","y":0,"src":"bnf","statut":"ok"},
 {"k":"today-she-is-not-here","n":"Today, she is not here","e":"Meian","t":"5","isbn":"9782386585456","y":2026,"src":"bnf","statut":"ok"},
 {"k":"grand-blue","n":"Grand blue","e":"Meian","t":"24","isbn":"9782385036973","y":0,"src":"bnf","statut":"ok"},
@@ -2205,4 +2205,6 @@
 {"k":"tani-suzuki","n":"Tani & Suzuki","e":"Nobi Nobi !","t":"7","isbn":"9782384966080","y":0,"src":"bdfugue","motif":"suite","statut":"ok"},
 {"k":"xxxholic","n":"XXXholic","e":"Pika","t":"11","isbn":"9791043311192","y":0,"src":"bdfugue","motif":"suite","statut":"ok"},
 {"k":"xxxholic","n":"XXXholic","e":"Pika","t":"12","isbn":"9791043313592","y":0,"src":"bdfugue","motif":"suite","statut":"ok"},
-{"k":"blue-lock","n":"Blue Lock","e":"Pika","t":"37","isbn":"9791043312540","y":0,"src":"ludum","motif":"suite","statut":"ok"}]}
+{"k":"blue-lock","n":"Blue Lock","e":"Pika","t":"37","isbn":"9791043312540","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"mao","n":"Mao","e":"Glénat","t":"25","isbn":"9782344077511","y":0,"src":"cultura","motif":"suite","statut":"ok"},
+{"k":"shadows-house","n":"Shadows House","e":"Glénat","t":"21","isbn":"9782344077290","y":0,"src":"cultura","motif":"suite","statut":"ok"}]}
