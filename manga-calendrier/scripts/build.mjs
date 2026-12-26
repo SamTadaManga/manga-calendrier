@@ -691,6 +691,12 @@ function serieMeta(S, n) {
   if (title.length > 58) title = `${what} : sortie le ${when}`;
   if (title.length > 62) title = `${what} : date de sortie`; // garde le numéro du tome, que les gens tapent
   if (title.length > 62) title = fallbackTitle;
+  if (title.length > 70) { // nom très long : on le coupe à un mot entier pour que le titre tienne dans les résultats de recherche
+    const suffixe = ' : date de sortie', debut = 'Prochain tome de ';
+    let nom = S.name.slice(0, 70 - debut.length - suffixe.length - 1);
+    nom = nom.slice(0, Math.max(nom.lastIndexOf(' '), 10)).replace(/[\s:,;.\-–]+$/, '');
+    title = `${debut}${nom}…${suffixe}`;
+  }
   const pub = n.editeur ? ` chez ${n.editeur}` : '';
   let description = `Prochain tome de ${S.name} : ${n.tome ? `le tome ${n.tome} sort` : 'sortie'} le ${when}${pub}. Dates des tomes suivants, ISBN et où l'acheter.`;
   if (description.length > 155) description = `Prochain tome de ${S.name} : ${n.tome ? `tome ${n.tome}` : 'sortie'} le ${when}${pub}. Toutes les dates de sortie.`;
@@ -859,7 +865,7 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
   const TROUS_EX = loadExceptions(P.dataDir);
   const holesOf = (c, known = []) => { const g = gapsOf(c, known, TROUS_EX); return g && g.kind === 'petit' ? g.miss : []; };
   const missCard = (c, n) => {
-    const href = reportUrl || (reportEmail ? `/signaler/?p=${encodeURIComponent(`/serie/${c.k}/`)}&m=${encodeURIComponent(`Tome ${n} de « ${c.n} » : ISBN `)}` : '');
+    const href = reportUrl || (reportEmail ? `/signaler/?p=${encodeURIComponent(`/serie/${c.page || c.k}/`)}&m=${encodeURIComponent(`Tome ${n} de « ${c.n} » : ISBN `)}` : '');
     return `<li class="scard vcard vmiss"><strong>Tome ${n}</strong><span class="muted">Référence en cours</span>${href ? `<a class="vmiss-l" href="${esc(href)}"${reportUrl ? ' rel="noopener" target="_blank"' : ''}>Tu as l'ISBN ? Signale-le</a>` : ''}</li>`;
   };
   const volList = (c, vols, holes = []) => {
@@ -871,7 +877,7 @@ ${days.map((d) => `<div class="daygroup"><h2 class="chip-day ${wdc(d)}">${esc(uc
       const [u, alt] = isbnCovers(main[1]);
       const more = rest.length ? `<details class="cv-ed"><summary>${esc(plural(eds.length, 'édition', 'éditions'))}</summary>${rest.map((v) => `<div class="cv-e"><span class="muted">${v[2] ? `${v[2]} · ` : ''}${esc(v[1])}</span>${buyBox(volRow(c, v), 'sm')}</div>`).join('')}</details>` : '';
       const tn = main[0] ? String(main[0]).replace(/\D/g, '') : '';
-      const fiche = tn ? `/serie/${c.k}/?tome=${tn}#tome` : '';
+      const fiche = tn ? `/serie/${c.page || c.k}/?tome=${tn}#tome` : '';
       const lab = tn ? `<a class="vlink" href="${fiche}" aria-label="Voir la fiche du ${esc(volLabel(main))} de ${esc(c.n)}">${esc(volLabel(main))}</a>` : esc(volLabel(main));
       return `<li class="scard vcard${u ? '' : ' vnc'}"${tn ? ` data-t="${tn}" data-sn="${esc(c.n)}"${c.e ? ` data-ed="${esc(c.e)}"` : ''}` : ''}>${u ? `<a class="cover vcov" href="${fiche || '#'}"${fiche ? '' : ' tabindex="-1" aria-hidden="true"'}><span class="ph" aria-hidden="true">${esc(volLabel(main))}</span><img class="cover-img" src="${esc(u)}" alt="Couverture : ${esc(c.n)}, ${esc(volLabel(main))}" width="200" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer"${alt ? ` data-alt="${esc(alt)}"` : ''} onload="if(this.naturalWidth<50)this.onerror()" onerror="var a=this.dataset.alt;if(a){this.dataset.alt='';this.src=a}else{this.closest('.vcard').classList.add('vnc');this.parentNode.remove()}"></a>` : ''}<strong>${lab}</strong><span class="muted">${main[2] ? `${main[2]} · ` : ''}ISBN ${esc(main[1])}</span>${buyBox(volRow(c, main), 'sm')}${more}</li>`;
     };
@@ -1071,14 +1077,14 @@ ${AFFILIATE_ON && (GOODIES_ON || S.rows.some((r) => isIsbn13(r.isbn))) ? `<p cla
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${base}/` },
           { '@type': 'ListItem', position: 2, name: 'Séries', item: `${base}/series/` },
-          { '@type': 'ListItem', position: 3, name: c.n, item: `${base}/serie/${c.k}/` }] },
-        { '@context': 'https://schema.org', '@type': 'ComicSeries', name: c.n, inLanguage: 'fr', url: `${base}/serie/${c.k}/`, numberOfEpisodes: n,
+          { '@type': 'ListItem', position: 3, name: c.n, item: `${base}/serie/${c.page || c.k}/` }] },
+        { '@context': 'https://schema.org', '@type': 'ComicSeries', name: c.n, inLanguage: 'fr', url: `${base}/serie/${c.page || c.k}/`, numberOfEpisodes: n,
           ...(c.e ? { publisher: { '@type': 'Organization', name: c.e } } : {}),
           ...(bnfCover(c) ? { image: bnfCover(c) } : {}),
           ...((infoOf(c.n) || {}).au?.length ? { author: infoOf(c.n).au.map((x) => ({ '@type': 'Person', name: x })) } : {}),
           hasPart: sortis.slice(0, 30).map((v) => ({ '@type': 'Book', name: `${c.n}${v[0] ? ` tome ${v[0]}` : ''}`, isbn: v[1], inLanguage: 'fr', ...(v[2] ? { datePublished: String(v[2]) } : {}), ...(c.e ? { publisher: { '@type': 'Organization', name: c.e } } : {}) })) },
       ]).replace(/</g, '\\u003c')}</script>` : '';
-      page(`/serie/${c.k}/`, {
+      page(`/serie/${c.page || c.k}/`, {
         extraHead: ld,
         noindex: n < CAT_MIN, // pages très proches les unes des autres : seules les longues séries sont proposées à Google
         title: `${c.n} : tous les tomes en français`,
@@ -1098,7 +1104,7 @@ ${AFFILIATE_ON && CATALOGUE_BUY ? `<p class="muted affil-note">Certains liens d'
 <p class="chiprow">${prev ? `<a class="chip" href="/serie/${prev.k}/">← ${esc(prev.n)}</a>` : ''}${next ? `<a class="chip" href="/serie/${next.k}/">${esc(next.n)} →</a>` : ''}</p>
 <p class="more"><a href="/series/lettre/${L}/">Séries en ${esc(L === '0-9' ? '0-9' : L.toUpperCase())}</a> · <a href="/series/">Toutes les séries</a>${c.e && trackedPub(c.e) ? ` · <a href="/editeur/${slugify(c.e)}/">Sorties ${esc(c.e)}</a>` : ''}</p>`,
       });
-      if (n >= CAT_MIN) SEO_URLS.push(`/serie/${c.k}/`);
+      if (n >= CAT_MIN) SEO_URLS.push(`/serie/${c.page || c.k}/`);
     }
     // index de recherche : [nom, adresse, éditeur, nombre de tomes]
     searchCatalogue = byName.map((c) => [c.n, c.k, c.e || '', nbTomes(enAttente(c.v).sortis)]);

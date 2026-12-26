@@ -57,6 +57,6 @@ Des séries déjà portées à l'écran, avec un nouveau tome ce mois-ci :
 - **Ki-oon** : 2 sorties
 - **Panini Manga** : 1 sortie
 
-La liste complète, jour par jour, est sur la page [sorties manga de décembre 2026](/sorties-manga/decembre-2026/). Pour suivre tes séries et ton budget du mois, utilise le bouton « Suivre » : elles apparaissent dans [Mon planning](/mon-planning/).
+La liste complète, jour par jour, est sur la page [sorties manga de décembre 2026](/sorties-manga/decembre-2026/). Pour suivre tes séries et ton budget du mois, utilise le bouton « Suivre » : elles apparaissent dans [Mon planning](/mon-compte/).
 
 Sources : plannings officiels des éditeurs, relevés le mercredi 25 novembre 2026.
