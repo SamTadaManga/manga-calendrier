@@ -23,7 +23,7 @@ Un report peut venir de l'impression, de la logistique, d'un choix de calendrier
 
 ## Quelques réflexes utiles
 
-1. Suis la série : elle apparaît dans [Mon planning](/mon-planning/) et tu vois tout de suite si une date bouge.
+1. Suis la série : elle apparaît dans [Mon planning](/mon-compte/) et tu vois tout de suite si une date bouge.
 2. Consulte la fiche de l'éditeur, liée sur chaque sortie : c'est elle qui fait foi.
 3. Pour ne rien rater, ajoute l'[agenda manga](/manga.ics) à ton calendrier : les dates se mettent à jour toutes seules.
 4. Regarde le [calendrier des sorties](/manga/) filtré par éditeur ou par statut si tu veux isoler les dates déjà sûres.

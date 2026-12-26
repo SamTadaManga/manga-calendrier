@@ -93,6 +93,6 @@ Références sans numéro de tome dans les plannings, avec leur prix quand il es
 - **Ki-oon** : 14 sorties
 - **Kana** : 14 sorties
 
-La liste complète, jour par jour, est sur la page [sorties manga de novembre 2026](/sorties-manga/novembre-2026/). Pour suivre tes séries et ton budget du mois, utilise le bouton « Suivre » : elles apparaissent dans [Mon planning](/mon-planning/).
+La liste complète, jour par jour, est sur la page [sorties manga de novembre 2026](/sorties-manga/novembre-2026/). Pour suivre tes séries et ton budget du mois, utilise le bouton « Suivre » : elles apparaissent dans [Mon planning](/mon-compte/).
 
 Sources : plannings officiels des éditeurs, relevés le lundi 26 octobre 2026.

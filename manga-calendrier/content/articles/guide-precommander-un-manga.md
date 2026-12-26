@@ -22,7 +22,7 @@ Précommander un tome, c'est le réserver avant sa sortie. C'est utile dans cert
 
 ## Suivre ses précommandes
 
-Sur chaque tome, le sélecteur de statut permet de marquer « Précommandé », « À acheter » ou « Lu ». Ton [planning](/mon-planning/) regroupe ensuite les précommandes avec leur budget total. Ces informations restent dans ton navigateur : tu peux les sauvegarder dans un fichier depuis la même page.
+Sur chaque tome, le sélecteur de statut permet de marquer « Précommandé », « À acheter » ou « Lu ». Ton [planning](/mon-compte/) regroupe ensuite les précommandes avec leur budget total. Ces informations restent dans ton navigateur : tu peux les sauvegarder dans un fichier depuis la même page.
 
 ## Où précommander
 
