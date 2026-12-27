@@ -181,7 +181,7 @@ export function parseMangaCSV(text) {
       prix: Number.isFinite(prixNum) ? prixNum : null,
       statut: normStatut(get('statut')),
       source: safeHttp(get('source')),
-      cover: /^https:\/\//i.test(get('cover')) ? get('cover') : '',
+      cover: couvertureValable(get('cover')) ? get('cover') : '',
       notes: get('notes'),
     });
   }
@@ -248,6 +248,9 @@ export const displayTitle = (t) => t?.english || t?.romaji || t?.native || 'Titr
 /* --------------------------------------------------------------- Markdown */
 export const esc = (s) =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+// Images « pas de couverture » des éditeurs (Kana, Akata…) : traitées comme une absence, pour afficher la vignette du site.
+export const couvertureValable = (u) => /^https:\/\//i.test(u || '') && !/kana-default|no-?couv|default_images|placeholder|image-?non-?disponible/i.test(u);
 
 export const slugify = (s) =>
   String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');

@@ -2159,3 +2159,11 @@ test('IndexNow : le plan du site complet ne garde que les adresses du site', asy
   assert.deepEqual(urlsDuPlan('<urlset><url><loc>https://prochaintome.fr/</loc></url><url><loc>https://ailleurs.fr/x/</loc></url><url><loc> https://prochaintome.fr/serie/one-piece/ </loc></url></urlset>'), ['https://prochaintome.fr/', 'https://prochaintome.fr/serie/one-piece/']);
   assert.ok(!urlsAEnvoyer({ dossier: null }).some((u) => u.includes('/anime/')), 'plus de page anime envoyée');
 });
+
+test('Couvertures : les images « pas de couverture » des éditeurs sont ignorées', async () => {
+  const { couvertureValable } = await import('../scripts/lib.mjs');
+  assert.equal(couvertureValable('https://www.kana.fr/wp-content/themes/kana/assets/images/kana-default.png?x70010'), false);
+  assert.equal(couvertureValable('https://www.akata.fr/sites/default/files/styles/x/public/default_images/no-couv_2_0.jpg'), false);
+  assert.equal(couvertureValable('https://www.editions-delcourt.fr/sites/default/files/styles/catalogue/public/product/9782413092445.jpg'), true);
+  assert.equal(couvertureValable('http://exemple.fr/a.jpg'), false);
+});
