@@ -2,7 +2,9 @@
 // Stockage : base Cloudflare D1 (liaison DB). Aucune autre donnée personnelle que l'adresse e-mail : ni nom, ni adresse IP stockée.
 //
 // POST /api/compte/lien          { email, consent, retour }  -> envoie le lien de connexion (valable 15 minutes)
-// GET  /api/compte/connexion?t=  -> ouvre la session (cookie HttpOnly 90 jours) et renvoie vers /mon-compte/ ou « retour »
+// GET  /api/compte/connexion?t=  -> page « Me connecter » (ne consomme pas le lien : les antivirus et messageries le visitent avant toi)
+// POST /api/compte/connexion?t=  -> ouvre la session (cookie HttpOnly 90 jours) et renvoie vers /mon-compte/ ou « retour »
+// POST /api/compte/code          { email, code } -> même chose avec le code à 6 chiffres de l'e-mail (autre appareil que celui du lien)
 // GET  /api/compte/moi           -> { email, suivies, prefs, coll } (401 si non connecté)
 // POST /api/compte/suivre        { s, on }            -> ajoute ou retire une série suivie
 // POST /api/compte/importer      { suivies, coll }    -> fusionne ce que le navigateur contenait déjà (première connexion)
@@ -40,6 +42,8 @@ export function schema(db) {
   if (!prets.has(db)) prets.set(db, db.batch(SCHEMA.map((q) => db.prepare(q)))
     // colonne ajoutée après coup (pseudo) : sans effet si elle existe déjà
     .then(() => db.prepare('ALTER TABLE users ADD COLUMN pseudo TEXT').run().catch(() => null))
+    // code à 6 chiffres (empreinte), pour se connecter depuis un autre appareil que celui qui a reçu l'e-mail
+    .then(() => db.prepare('ALTER TABLE login_tokens ADD COLUMN code TEXT').run().catch(() => null))
     .then(() => db.prepare('CREATE UNIQUE INDEX IF NOT EXISTS users_pseudo ON users (pseudo COLLATE NOCASE)').run())
     .catch((e) => { prets.delete(db); throw e; }));
   return prets.get(db);
@@ -99,7 +103,9 @@ export async function compte(request, env, url) {
   if (m === 'POST' && !memeOrigine(request, url)) return json({ ok: false, erreur: 'origine' }, 403);
   try {
     if (route === 'lien' && m === 'POST') return await lien(request, env, url);
-    if (route === 'connexion' && m === 'GET') return await connexion(env, url);
+    if (route === 'connexion' && m === 'GET') return await confirmation(url);
+    if (route === 'connexion' && m === 'POST') return await connexion(env, url);
+    if (route === 'code' && m === 'POST') return await codeSaisi(request, env, url);
     if (route === 'desinscription' && m === 'GET') return await desinscription(env, url);
     const u = await utilisateur(request, env);
     if (!u) return json({ ok: false, erreur: 'non connecté' }, 401);
@@ -123,42 +129,57 @@ async function lien(request, env, url) {
   const email = String(b.email || '').trim().toLowerCase();
   if (!EMAIL.test(email)) return json({ ok: false, erreur: 'adresse e-mail invalide' }, 400);
   const ip = request.headers.get('CF-Connecting-IP') || 'local';
-  if (!(await limite(env.DB, `e:${await empreinte(email)}`, 3, 3600e3)) || !(await limite(env.DB, `ip:${await empreinte(ip)}`, 10, 3600e3))) {
+  if (!(await limite(env.DB, `e:${await empreinte(email)}`, 5, 3600e3)) || !(await limite(env.DB, `ip:${await empreinte(ip)}`, 10, 3600e3))) {
     return json({ ok: false, erreur: 'trop de demandes, réessaie dans une heure' }, 429);
   }
   const existe = await env.DB.prepare('SELECT id FROM users WHERE email = ?').bind(email).first();
   if (!existe && !b.consent) return json({ ok: false, erreur: 'consentement requis pour créer un compte' }, 400);
   const token = aleatoire();
-  await env.DB.prepare('INSERT INTO login_tokens (token, email, consent, retour, expires) VALUES (?, ?, ?, ?, ?)')
-    .bind(await empreinte(token), email, b.consent ? 1 : 0, retourSur(b.retour), plus(LIEN_MINUTES * 60e3)).run();
+  const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
+  await env.DB.prepare('INSERT INTO login_tokens (token, email, consent, retour, expires, code) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(await empreinte(token), email, b.consent ? 1 : 0, retourSur(b.retour), plus(LIEN_MINUTES * 60e3), await empreinte(`${email}:${code}`)).run();
   const lienUrl = `${url.origin}/api/compte/connexion?t=${token}`;
-  const r = await envoyer(env, {
+  let r;
+  try {
+    r = await envoyer(env, {
     type: 'connexion',
     to: email,
     subject: existe ? 'Ton lien de connexion à Prochain Tome' : 'Confirme ton compte Prochain Tome',
     ...gabarit({
       titre: existe ? 'Connexion à Prochain Tome' : 'Bienvenue sur Prochain Tome',
-      lignes: [`Clique sur le bouton pour ${existe ? 'te connecter' : 'confirmer ton adresse et créer ton compte'}. Ce lien est valable ${LIEN_MINUTES} minutes et ne sert qu'une fois.`],
+      lignes: [`Clique sur le bouton pour ${existe ? 'te connecter' : 'confirmer ton adresse et créer ton compte'}. Ce lien est valable ${LIEN_MINUTES} minutes et ne sert qu'une fois.`,
+        `Tu lis cet e-mail sur un autre appareil que celui où tu veux te connecter ? Saisis ce code dans la page Mon compte : ${code}`],
       bouton: { texte: existe ? 'Me connecter' : 'Créer mon compte', url: lienUrl },
       pied: 'Tu n\'as rien demandé ? Ignore cet e-mail : aucun compte ne sera créé.',
     }),
-  });
+    });
+  } catch (e) {
+    // l'e-mail n'est pas parti : on le dit à la personne au lieu de la laisser attendre un message qui ne viendra pas
+    await env.DB.prepare('DELETE FROM login_tokens WHERE token = ?').bind(await empreinte(token)).run();
+    console.error('compte lien : envoi impossible', e && e.message);
+    return json({ ok: false, erreur: 'l\'e-mail n\'a pas pu partir, réessaie dans quelques minutes' }, 502);
+  }
   // Copie de travail sans service d'e-mails : le lien est rendu à la page pour pouvoir tester (jamais sur le site en ligne)
-  return json({ ok: true, ...(r.dev ? { dev_lien: lienUrl } : {}) });
+  return json({ ok: true, ...(r.dev ? { dev_lien: lienUrl, dev_code: code } : {}) });
 }
 
-async function connexion(env, url) {
+/** Page intermédiaire : ouvrir le lien ne connecte pas tout seul. Les messageries et antivirus « visitent » les liens pour les vérifier, ce qui consommait le lien avant que la personne ne clique. */
+function confirmation(url) {
   const t = url.searchParams.get('t') || '';
-  const echec = (raison) => Response.redirect(`${url.origin}/mon-compte/?erreur=${raison}`, 302);
-  if (!/^[0-9a-f]{64}$/.test(t)) return echec('lien');
-  const h = await empreinte(t);
-  const row = await env.DB.prepare('SELECT * FROM login_tokens WHERE token = ?').bind(h).first();
-  await env.DB.prepare('DELETE FROM login_tokens WHERE token = ? OR expires < ?').bind(h, iso()).run(); // usage unique + ménage
-  if (!row || row.expires < iso()) return echec('expire');
+  if (!/^[0-9a-f]{64}$/.test(t)) return Response.redirect(`${url.origin}/mon-compte/?erreur=lien`, 302);
+  const page = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Connexion à Prochain Tome</title>
+<style>body{font-family:system-ui,sans-serif;background:#f6f3ec;color:#111;margin:0;display:grid;place-items:center;min-height:100vh}main{background:#fff;border:2px solid #111;border-radius:10px;padding:24px;max-width:420px;margin:16px}button{background:#ffd21f;border:2px solid #111;border-radius:8px;font-weight:800;font-size:16px;padding:12px 18px;cursor:pointer}</style></head>
+<body><main><h1 style="font-size:20px;margin-top:0">Connexion à Prochain Tome</h1><p>Un clic pour terminer ta connexion sur cet appareil.</p>
+<form method="post" action="/api/compte/connexion?t=${t}"><button type="submit">Me connecter</button></form></main></body></html>`;
+  return new Response(page, { headers: { 'content-type': 'text/html; charset=utf-8', ...NOSTORE } });
+}
+
+/** Ouvre une session pour une ligne de login_tokens valide (déjà supprimée par l'appelant) : crée le compte si besoin. */
+async function ouvrirSession(env, url, row) {
   let u = await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(row.email).first();
   const nouveau = !u;
   if (!u) {
-    if (!row.consent) return echec('consentement');
+    if (!row.consent) return { erreur: 'consentement' };
     await env.DB.prepare('INSERT INTO users (email, created, consent, consent_v, prefs, unsub, last_seen) VALUES (?, ?, ?, ?, ?, ?, ?)')
       .bind(row.email, iso(), iso(), CONSENT_VERSION, JSON.stringify(PREFS_DEFAUT), aleatoire(16), iso()).run();
     u = await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(row.email).first();
@@ -171,9 +192,39 @@ async function connexion(env, url) {
   ]);
   const dest = new URL(retourSur(row.retour), url.origin);
   dest.searchParams.set('connecte', nouveau ? 'nouveau' : '1');
-  const headers = new Headers({ Location: dest.toString(), ...NOSTORE });
+  const headers = new Headers(NOSTORE);
   for (const c of cookieSession(session, url, SESSION_JOURS * 86400)) headers.append('Set-Cookie', c);
-  return new Response(null, { status: 302, headers });
+  return { dest: dest.toString(), headers };
+}
+
+async function connexion(env, url) {
+  const t = url.searchParams.get('t') || '';
+  const echec = (raison) => Response.redirect(`${url.origin}/mon-compte/?erreur=${raison}`, 303);
+  if (!/^[0-9a-f]{64}$/.test(t)) return echec('lien');
+  const h = await empreinte(t);
+  const row = await env.DB.prepare('SELECT * FROM login_tokens WHERE token = ?').bind(h).first();
+  await env.DB.prepare('DELETE FROM login_tokens WHERE token = ? OR expires < ?').bind(h, iso()).run(); // usage unique + ménage
+  if (!row || row.expires < iso()) return echec('expire');
+  const r = await ouvrirSession(env, url, row);
+  if (r.erreur) return echec(r.erreur);
+  r.headers.set('Location', r.dest);
+  return new Response(null, { status: 303, headers: r.headers });
+}
+
+/** Connexion par code à 6 chiffres reçu par e-mail : pour ouvrir la session sur l'appareil où l'on a demandé le lien (PC, téléphone…). */
+async function codeSaisi(request, env, url) {
+  const b = await corps(request, 500);
+  const email = String(b.email || '').trim().toLowerCase();
+  const code = String(b.code || '').replace(/\s/g, '');
+  if (!EMAIL.test(email) || !/^\d{6}$/.test(code)) return json({ ok: false, erreur: 'code invalide' }, 400);
+  if (!(await limite(env.DB, `c:${await empreinte(email)}`, 8, LIEN_MINUTES * 60e3))) return json({ ok: false, erreur: 'trop d\'essais, demande un nouveau code' }, 429);
+  const { results } = await env.DB.prepare('SELECT * FROM login_tokens WHERE email = ? AND code = ? AND expires > ?').bind(email, await empreinte(`${email}:${code}`), iso()).all();
+  const row = results && results[0];
+  if (!row) return json({ ok: false, erreur: 'code incorrect ou expiré' }, 400);
+  await env.DB.prepare('DELETE FROM login_tokens WHERE email = ?').bind(email).run(); // un code utilisé annule les autres liens en attente
+  const r = await ouvrirSession(env, url, row);
+  if (r.erreur) return json({ ok: false, erreur: 'il faut accepter la création du compte : redemande un code en cochant la case' }, 400);
+  return Response.json({ ok: true, retour: r.dest }, { headers: r.headers });
 }
 
 async function moi(env, u0) {

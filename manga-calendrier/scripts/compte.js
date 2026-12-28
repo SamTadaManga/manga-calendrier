@@ -19,7 +19,7 @@
   }
   function msg(texte, cls) { var p = h('p', { cls: 'compte-msg ' + (cls || ''), role: 'status', text: texte }); return p; }
 
-  var ERREURS = { lien: 'Ce lien de connexion n\'est pas valide.', expire: 'Ce lien a expiré ou a déjà servi : demande-en un nouveau.', consentement: 'Il faut accepter la création du compte.' };
+  var ERREURS = { lien: 'Ce lien de connexion n\'est pas valide.', expire: 'Ce lien a expiré ou a déjà servi : demande-en un nouveau, ou saisis le code à 6 chiffres reçu dans l\'e-mail.', consentement: 'Il faut accepter la création du compte.' };
 
   function connexion() {
     app.textContent = '';
@@ -40,7 +40,8 @@
       out.textContent = '';
       api('lien', { email: email.value, consent: consent.checked, retour: q.get('retour') || '/mon-compte/' }).then(function (r) {
         if (!r.ok) { out.appendChild(msg(r.erreur === 'consentement requis pour créer un compte' ? 'Première visite ? Coche la case pour créer ton compte.' : (r.erreur || 'Erreur, réessaie.'), 'err')); return; }
-        out.appendChild(msg('C\'est parti : ouvre l\'e-mail envoyé à ' + email.value + ' et clique sur le lien (valable 15 minutes).', 'ok'));
+        out.appendChild(msg('C\'est parti : ouvre l\'e-mail envoyé à ' + email.value + ' et clique sur le lien (valable 15 minutes). Pense à regarder dans les courriers indésirables.', 'ok'));
+        out.appendChild(boiteCode(email.value, r.dev_code));
         if (r.dev_lien) out.appendChild(h('p', { cls: 'muted' }, ['Copie de travail, pas d\'e-mail envoyé : ', h('a', { href: r.dev_lien, text: 'ouvrir le lien de connexion' })]));
       });
     });
@@ -48,6 +49,26 @@
     var loc = ls('mc-suivi', []);
     if (loc.length) app.appendChild(carrousel(loc.slice(), function (k) { retirerLocal(k); return Promise.resolve(); }));
     placerCollection();
+  }
+
+  // Saisie du code à 6 chiffres de l'e-mail : permet de se connecter ici même si l'e-mail est lu sur un autre appareil
+  function boiteCode(adresse, devCode) {
+    var champ = h('input', { type: 'text', id: 'c-code', inputmode: 'numeric', pattern: '[0-9]{6}', maxlength: '6', autocomplete: 'one-time-code', placeholder: '123456', required: 'required' });
+    var etat = h('div', { 'aria-live': 'polite' });
+    var f = h('form', { cls: 'compte-code' }, [
+      h('p', { text: 'Tu lis l\'e-mail sur un autre appareil ? Saisis ici le code à 6 chiffres qu\'il contient pour te connecter sur celui-ci.' }),
+      h('label', { for: 'c-code', text: 'Code de l\'e-mail' }), champ,
+      h('button', { type: 'submit', text: 'Valider le code' }), etat,
+    ]);
+    if (devCode) champ.value = devCode;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); etat.textContent = '';
+      api('code', { email: adresse, code: champ.value }).then(function (r) {
+        if (r.ok && r.retour) { location.href = r.retour; return; }
+        etat.appendChild(msg(r.erreur || 'Erreur, réessaie.', 'err'));
+      });
+    });
+    return f;
   }
 
   function importerLocal() {
