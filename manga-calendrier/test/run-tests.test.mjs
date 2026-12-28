@@ -1945,13 +1945,17 @@ test('comptes : lien magique, session, séries suivies, préférences, export, s
   assert.ok(r1.ok && /\/api\/compte\/connexion\?t=[0-9a-f]{64}$/.test(r1.dev_lien), 'copie de travail : lien rendu pour tester');
   assert.equal((await req('/api/compte/moi')).status, 401, 'pas encore connecté');
 
-  const r2 = await req(new URL(r1.dev_lien).pathname + new URL(r1.dev_lien).search);
-  assert.equal(r2.status, 302);
+  const chemin1 = new URL(r1.dev_lien).pathname + new URL(r1.dev_lien).search;
+  const visite = await req(chemin1); // un antivirus ou une messagerie « visite » le lien : il ne doit pas être consommé
+  assert.equal(visite.status, 200); assert.match(await visite.text(), /method="post"/);
+  assert.equal((await req('/api/compte/moi')).status, 401, 'visiter le lien ne connecte pas');
+  const r2 = await req(chemin1, { method: 'POST' });
+  assert.equal(r2.status, 303);
   assert.match(r2.headers.get('Location'), /\/serie\/blue-box\/\?connecte=nouveau$/, 'retour sur la série après inscription');
   const sc = r2.headers.getSetCookie();
   assert.ok(sc.some((c) => /^pt_s=[0-9a-f]{64}; Path=\/; HttpOnly; SameSite=Lax; Max-Age=7776000; Secure$/.test(c)), 'cookie de session HttpOnly');
   cookie = sc.map((c) => c.split(';')[0]).join('; ');
-  assert.equal((await req(new URL(r1.dev_lien).pathname + new URL(r1.dev_lien).search)).headers.get('Location'), `${base}/mon-compte/?erreur=expire`, 'lien à usage unique');
+  assert.equal((await req(chemin1, { method: 'POST' })).headers.get('Location'), `${base}/mon-compte/?erreur=expire`, 'lien à usage unique');
 
   let moi = await (await req('/api/compte/moi')).json();
   assert.equal(moi.email, 'lea@exemple.fr');
@@ -1976,6 +1980,46 @@ test('comptes : lien magique, session, séries suivies, préférences, export, s
   for (const t of ['users', 'follows', 'sessions', 'alerts_log', 'login_tokens']) assert.equal(DB.raw.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n, 0, `table ${t} vide après suppression`);
 });
 
+test('comptes : connexion depuis un autre appareil avec le code à 6 chiffres, essais limités, e-mail non parti signalé', async () => {
+  const { compte } = await import(path.join(ROOT, 'worker/compte.js'));
+  const DB = await faussD1();
+  const base = 'https://prochaintome.test';
+  const env = { DB, DEV_MAGIC_LINK: '1' };
+  const appel = (e, chemin, { method = 'GET', body, cookie = '' } = {}) => compte(new Request(base + chemin, { method, headers: { 'content-type': 'application/json', Origin: base, ...(cookie ? { Cookie: cookie } : {}) }, body: body ? JSON.stringify(body) : undefined }), e, new URL(base + chemin));
+  // premier appareil (PC) : création du compte
+  const l1 = await (await appel(env, '/api/compte/lien', { method: 'POST', body: { email: 'lea@exemple.fr', consent: true } })).json();
+  assert.match(l1.dev_code, /^\d{6}$/);
+  assert.equal((await appel(env, '/api/compte/code', { method: 'POST', body: { email: 'lea@exemple.fr', code: '000000' } })).status, 400, 'mauvais code');
+  const ok1 = await appel(env, '/api/compte/code', { method: 'POST', body: { email: 'lea@exemple.fr', code: l1.dev_code } });
+  const j1 = await ok1.json();
+  assert.ok(j1.ok && /connecte=nouveau/.test(j1.retour));
+  assert.ok(ok1.headers.getSetCookie().some((c) => c.startsWith('pt_s=')), 'session ouverte par le code');
+  assert.equal((await appel(env, '/api/compte/code', { method: 'POST', body: { email: 'lea@exemple.fr', code: l1.dev_code } })).status, 400, 'code à usage unique');
+  // second appareil (téléphone) : même adresse, sans case de consentement, compte existant
+  const l2 = await (await appel(env, '/api/compte/lien', { method: 'POST', body: { email: 'LEA@exemple.fr' } })).json();
+  assert.ok(l2.ok && l2.dev_code, 'compte existant : pas besoin de consentement');
+  const r2 = await appel(env, '/api/compte/code', { method: 'POST', body: { email: 'lea@exemple.fr', code: l2.dev_code } });
+  assert.ok((await r2.json()).ok);
+  assert.equal(DB.raw.prepare('SELECT COUNT(*) AS n FROM users').get().n, 1, 'un seul compte pour les deux appareils');
+  assert.equal(DB.raw.prepare('SELECT COUNT(*) AS n FROM sessions').get().n, 2, 'une session par appareil');
+  // essais limités
+  const l3 = await (await appel(env, '/api/compte/lien', { method: 'POST', body: { email: 'lea@exemple.fr' } })).json();
+  let dernier = 0;
+  for (let i = 0; i < 9; i++) dernier = (await appel(env, '/api/compte/code', { method: 'POST', body: { email: 'lea@exemple.fr', code: '111111' } })).status;
+  assert.equal(dernier, 429, 'trop d\'essais');
+  assert.equal((await appel(env, '/api/compte/code', { method: 'POST', body: { email: 'lea@exemple.fr', code: l3.dev_code } })).status, 429, 'même le bon code est refusé après trop d\'essais');
+  // e-mail qui ne part pas : erreur claire et pas de lien orphelin
+  const DB2 = await faussD1();
+  const env2 = { DB: DB2, RESEND_API_KEY: 'x' };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response('refus', { status: 403 });
+  try {
+    const r = await appel(env2, '/api/compte/lien', { method: 'POST', body: { email: 'hugo@exemple.fr', consent: true } });
+    assert.equal(r.status, 502); assert.match((await r.json()).erreur, /pas pu partir/);
+    assert.equal(DB2.raw.prepare('SELECT COUNT(*) AS n FROM login_tokens').get().n, 0);
+  } finally { globalThis.fetch = realFetch; }
+});
+
 test('alertes du matin : un seul e-mail par personne et par jour, jamais deux fois la même alerte, désinscription', async () => {
   const { compte } = await import(path.join(ROOT, 'worker/compte.js'));
   const { envoyerAlertes, preparer } = await import(path.join(ROOT, 'worker/alertes.js'));
@@ -1992,7 +2036,7 @@ test('alertes du matin : un seul e-mail par personne et par jour, jamais deux fo
   const inscrire = async (email, suivies, prefs) => {
     const call = (chemin, opts = {}) => compte(new Request(base + chemin, { method: opts.method || 'GET', headers: { Origin: base, 'content-type': 'application/json', ...(opts.cookie ? { Cookie: opts.cookie } : {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined }), env, new URL(base + chemin));
     const l = await (await call('/api/compte/lien', { method: 'POST', body: { email, consent: true } })).json();
-    const r = await call(new URL(l.dev_lien).pathname + new URL(l.dev_lien).search);
+    const r = await call(new URL(l.dev_lien).pathname + new URL(l.dev_lien).search, { method: 'POST' });
     const cookie = r.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
     await call('/api/compte/importer', { method: 'POST', body: { suivies }, cookie });
     if (prefs) await call('/api/compte/prefs', { method: 'POST', body: { prefs }, cookie });
