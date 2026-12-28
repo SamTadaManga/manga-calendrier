@@ -41,7 +41,36 @@ const r2 = env.R2_ACCOUNT_ID && env.R2_BUCKET && env.R2_ACCESS_KEY_ID && env.R2_
 // Couverture de secours quand l'éditeur n'en fournit pas : image du tome déjà rangée dans R2, sinon couverture de la série au catalogue.
 const bnf = loadBnf(P.dataDir);
 let isbnDone = new Set(); try { isbnDone = new Set(JSON.parse(readFileSync(path.join(P.dataDir, 'couvertures-isbn.json'), 'utf8')).done || []); } catch {}
-const coverFor = (r) => !imgBase ? '' : (isbnDone.has(r.isbn) ? `${imgBase}/isbn/${r.isbn}.webp` : bnf.byK.has(slugify(r.serie)) ? `${imgBase}/series/${slugify(r.serie)}.webp` : '');
+// Les lignes du calendrier n'ont souvent ni ISBN ni couverture : on retrouve la série dans la base ISBN / le catalogue
+// par son nom, en essayant des variantes (« Série - Sous-titre », « Série. Sous-titre », « Série Deluxe Edition »…).
+const isbnBySerie = new Map(); // slug de série (base ISBN) -> [{ isbn, tome, ed }]
+try {
+  const lines = readFileSync(path.join(P.dataDir, 'base-isbn.csv'), 'utf8').split(/\r?\n/);
+  for (const ln of lines) {
+    const c = ln.split(';'); if (!/^978\d{10}$/.test(c[0]) || !isbnDone.has(c[0])) continue;
+    (isbnBySerie.get(c[2]) || isbnBySerie.set(c[2], []).get(c[2])).push({ isbn: c[0], tome: Number(c[3]) || 0, ed: slugify(c[4] || '') });
+  }
+} catch {}
+const nameVariants = (name) => {
+  const out = new Set(); const add = (t) => { const k = slugify(t); if (k) out.add(k); };
+  const base = String(name || '');
+  const cuts = [base, base.split(/\s+[-–:]\s+/)[0], base.split(/\.\s/)[0], base.replace(/\b(deluxe|edition|édition|collector|perfect|ultimate|integrale|intégrale)\b/gi, ' ').replace(/\s+/g, ' ').trim()];
+  for (const t of cuts) { add(t); const w = t.split(/\s+/); for (let n = w.length - 1; n >= 1; n--) add(w.slice(0, n).join(' ')); }
+  return [...out];
+};
+const coverFor = (r) => {
+  if (!imgBase) return '';
+  if (isbnDone.has(r.isbn)) return `${imgBase}/isbn/${r.isbn}.webp`;
+  const full = slugify(r.serie), ed = slugify(r.editeur || '');
+  if (bnf.byK.has(full)) return `${imgBase}/series/${full}.webp`;
+  for (const k of nameVariants(r.serie)) {
+    const rows = isbnBySerie.get(k);
+    if (rows && (k === full || rows.some((x) => x.ed === ed))) { const best = rows.filter((x) => x.ed === ed || k === full).sort((a, b) => b.tome - a.tome)[0]; if (best) return `${imgBase}/isbn/${best.isbn}.webp`; }
+    const c = k !== full && bnf.byK.get(k);
+    if (c && slugify(c.e || '') === ed) { const t = (c.v || []).filter((v) => isbnDone.has(v[1])).sort((x, y) => (Number(y[0]) || 0) - (Number(x[0]) || 0))[0]; return t ? `${imgBase}/isbn/${t[1]}.webp` : `${imgBase}/series/${k}.webp`; }
+  }
+  return '';
+};
 let failures = 0;
 const packs = []; // ce qui a été dessiné aujourd'hui, pour l'e-mail récapitulatif
 
