@@ -2240,4 +2240,5 @@
 {"k":"angel-heart","n":"Angel Heart","e":"Panini Manga","t":"18","isbn":"9782845389366","y":2007,"src":"bnf","statut":"ok"},
 {"k":"angel-heart","n":"Angel Heart","e":"Panini Manga","t":"20","isbn":"9782809400342","y":2007,"src":"bnf","statut":"ok"},
 {"k":"medusa","n":"Medusa","e":"Panini","t":"5","isbn":"9791070250655","y":0,"src":"ludum","motif":"suite","statut":"ok"},
-{"k":"nano-machine","n":"Nano machine","e":"Pika","t":"6","isbn":"9791043309243","y":0,"src":"ludum","motif":"suite","statut":"ok"}]}
+{"k":"nano-machine","n":"Nano machine","e":"Pika","t":"6","isbn":"9791043309243","y":0,"src":"ludum","motif":"suite","statut":"ok"},
+{"k":"crows","n":"Crows","e":"Kana","t":"10","isbn":"9782505127635","y":0,"src":"ludum","motif":"suite","statut":"ok"}]}
