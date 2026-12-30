@@ -2672,7 +2672,7 @@
    "i": null
   },
   "la-13e-piste": {
-   "c": "2026-10-26",
+   "c": "2026-12-30",
    "a": [],
    "i": null
   },
@@ -2909,7 +2909,7 @@
    }
   },
   "gaslight-stray-dog-detectives": {
-   "c": "2026-11-16",
+   "c": "2026-12-30",
    "a": [],
    "i": {
     "au": [
@@ -2928,7 +2928,8 @@
     ],
     "st": "RELEASING",
     "y": 2023,
-    "v": 2
+    "p": 383,
+    "v": 3
    }
   },
   "jujutsu-kaisen": {
@@ -36414,7 +36415,60 @@
    "c": "2026-12-26",
    "a": [],
    "i": null
+  },
+  "aria-the-masterpiece": {
+   "c": "2026-12-30",
+   "a": [
+    {
+     "id": 962,
+     "t": "ARIA The NATURAL",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/962",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/aria-the-animation"
+      }
+     ]
+    },
+    {
+     "id": 3297,
+     "t": "ARIA The ORIGINATION",
+     "st": "FINISHED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/3297",
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/aria-the-animation"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Kozue Amano"
+    ],
+    "sc": [
+     "Kozue Amano"
+    ],
+    "ar": [
+     "Kozue Amano"
+    ],
+    "g": [
+     "Adventure",
+     "Comedy",
+     "Drama",
+     "Fantasy",
+     "Sci-Fi"
+    ],
+    "st": "FINISHED",
+    "y": 2002,
+    "p": 18786,
+    "v": 3
+   }
   }
  },
- "generatedAt": "2026-12-29T11:01:26.280Z"
+ "generatedAt": "2026-12-30T10:46:45.884Z"
 }

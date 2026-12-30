@@ -280,7 +280,7 @@
   }
  },
  "/manga/baki-gaiden-scarface-7": {
-  "vu": "2026-11-27",
+  "vu": "2026-12-30",
   "row": {
    "date": "2027-02-24",
    "editeur": "Meian",
@@ -420,7 +420,7 @@
   }
  },
  "/manga/baki-gaiden-scarface-8": {
-  "vu": "2026-11-27",
+  "vu": "2026-12-30",
   "row": {
    "date": "2027-02-24",
    "editeur": "Meian",
@@ -742,7 +742,7 @@
   }
  },
  "/manga/ace-of-diamond-9": {
-  "vu": "2026-12-22",
+  "vu": "2026-12-30",
   "row": {
    "date": "2027-01-06",
    "editeur": "Mangetsu",
@@ -756,7 +756,7 @@
   }
  },
  "/manga/ao-ashi-playmaker-38": {
-  "vu": "2026-12-22",
+  "vu": "2026-12-30",
   "row": {
    "date": "2027-01-06",
    "editeur": "Mangetsu",
@@ -770,7 +770,7 @@
   }
  },
  "/manga/ikusa-no-ko-la-legende-d-oda-nobunaga-13": {
-  "vu": "2026-12-22",
+  "vu": "2026-12-30",
   "row": {
    "date": "2027-01-06",
    "editeur": "Mangetsu",
@@ -1820,7 +1820,7 @@
   }
  },
  "/manga/salaryman-z-le-bureau-des-morts-vivants-vol-7": {
-  "vu": "2026-12-22",
+  "vu": "2026-12-30",
   "row": {
    "date": "2027-01-27",
    "editeur": "Panini Manga",
@@ -1858,6 +1858,34 @@
    "isbn": "",
    "prix": null,
    "source": "https://www.bdbase.fr/manga/deep-3-13",
+   "cover": ""
+  }
+ },
+ "/manga/loner-life-in-another-world-24": {
+  "vu": "2026-12-30",
+  "row": {
+   "date": "2027-01-22",
+   "editeur": "Meian",
+   "serie": "loner life in another world",
+   "tome": "24",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/loner-life-in-another-world-24",
+   "cover": ""
+  }
+ },
+ "/manga/the-condemned-villainess-goes-back-in-time-5": {
+  "vu": "2026-12-30",
+  "row": {
+   "date": "2027-02-24",
+   "editeur": "Meian",
+   "serie": "The Condemned Villainess Goes Back in Time",
+   "tome": "5",
+   "titre": "",
+   "isbn": "",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/the-condemned-villainess-goes-back-in-time-5",
    "cover": ""
   }
  }
