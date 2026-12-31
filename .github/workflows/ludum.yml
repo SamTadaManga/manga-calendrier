@@ -1,5 +1,5 @@
 name: Liens Ludum (flux produits)
-# Télécharge le flux produits public de Ludum (https://www.ludum.fr/flux-mangas-ludum, mis à jour chaque jour vers 5 h heure de Paris) et met à jour :
+# Télécharge le flux produits public de Ludum (https://www.ludum.fr/modules/ludfeedmanager/feed.php?lfm_id=mangas, mis à jour chaque jour vers 3 h 15 heure de Paris) et met à jour :
 # data/ludum-produits.json (titre, éditeur, date, état et prix de chaque fiche, repris par data/base-isbn.csv), data/ludum-liens.json (lien direct vers la fiche de chaque tome disponible), data/catalogue-ajouts.json (tomes absents du catalogue : trous de numérotation et tomes suivants)
 # et data/ludum-images.json (images pour les couvertures manquantes ; utilisées tant que ce fichier contient "autorise": true).
 # Aucun secret nécessaire. Le bouton Ludum du site dépend de shops.ludum dans site.config.json ({ "enabled": true, "aff": "<numéro d'affilié, facultatif>" }).
