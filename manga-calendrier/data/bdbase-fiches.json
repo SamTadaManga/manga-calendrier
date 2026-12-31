@@ -1638,7 +1638,7 @@
   }
  },
  "/manga/loner-life-in-another-world-23": {
-  "vu": "2026-12-23",
+  "vu": "2026-12-31",
   "row": {
    "date": "2027-01-22",
    "editeur": "Meian",
@@ -1886,6 +1886,20 @@
    "isbn": "",
    "prix": null,
    "source": "https://www.bdbase.fr/manga/the-condemned-villainess-goes-back-in-time-5",
+   "cover": ""
+  }
+ },
+ "/manga/red-blue-11": {
+  "vu": "2026-12-31",
+  "row": {
+   "date": "2027-01-20",
+   "editeur": "Mangetsu",
+   "serie": "Red blue",
+   "tome": "11",
+   "titre": "",
+   "isbn": "9782382813706",
+   "prix": null,
+   "source": "https://www.bdbase.fr/manga/red-blue-11",
    "cover": ""
   }
  }
