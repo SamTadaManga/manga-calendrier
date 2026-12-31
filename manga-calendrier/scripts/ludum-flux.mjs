@@ -1,4 +1,4 @@
-// Flux produits Ludum (https://www.ludum.fr/flux-mangas-ludum, public, mis à jour chaque jour vers 5 h)
+// Flux produits Ludum (https://www.ludum.fr/modules/ludfeedmanager/feed.php?lfm_id=mangas, public, mis à jour chaque jour vers 3 h 15)
 //   -> data/ludum-liens.json  : lien direct vers la fiche Ludum de chaque tome disponible,
 //   -> data/ludum-images.json : images pour les couvertures manquantes (utilisées seulement si « autorise » vaut true, voir ci-dessous),
 //   -> data/catalogue-ajouts.json : tomes absents du catalogue (trous de numérotation et tomes suivants).
@@ -19,7 +19,7 @@ import { chargerAdulte, estAdulte } from './adulte.mjs';
 import { lignesCsv, completerCatalogue, imagesManquantes, isbnVoulus } from './cultura-flux.mjs';
 import { editionLudum } from './isbn-ludum.mjs';
 
-export const LUDUM_FLUX = 'https://www.ludum.fr/flux-mangas-ludum';
+export const LUDUM_FLUX = 'https://www.ludum.fr/modules/ludfeedmanager/feed.php?lfm_id=mangas';
 export const LUDUM_BASE = 'https://www.ludum.fr/mangas/';
 export const LUDUM_IMG = 'https://images.centprod.com/';
 
