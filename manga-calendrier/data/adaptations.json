@@ -24,7 +24,7 @@
    }
   },
   "a-villainess-for-the-tyrant": {
-   "c": "2026-11-16",
+   "c": "2027-01-01",
    "a": [],
    "i": {
     "au": [
@@ -46,7 +46,8 @@
     ],
     "st": "FINISHED",
     "y": 2020,
-    "v": 2
+    "p": 9333,
+    "v": 3
    }
   },
   "air-gear-unlimited": {
@@ -60,7 +61,7 @@
    "i": null
   },
   "and-yet-you-are-so-sweet": {
-   "c": "2026-11-20",
+   "c": "2027-01-01",
    "a": [],
    "i": {
     "au": [
@@ -77,12 +78,12 @@
     ],
     "st": "FINISHED",
     "y": 2017,
-    "v": 2
-   },
-   "cat": 1
+    "p": 3165,
+    "v": 3
+   }
   },
   "angel-sanctuary": {
-   "c": "2026-11-16",
+   "c": "2027-01-01",
    "a": [],
    "i": {
     "au": [
@@ -102,7 +103,8 @@
     ],
     "st": "FINISHED",
     "y": 1994,
-    "v": 2
+    "p": 6240,
+    "v": 3
    }
   },
   "anyway-i-m-falling-in-love-with-you": {
@@ -299,7 +301,7 @@
    "cat": 1
   },
   "blade-bastard": {
-   "c": "2026-10-26",
+   "c": "2027-01-01",
    "a": [
     {
      "id": 183272,
@@ -325,7 +327,8 @@
     ],
     "st": "RELEASING",
     "y": 2022,
-    "v": 2
+    "p": 782,
+    "v": 3
    }
   },
   "blades-of-the-guardians": {
@@ -799,7 +802,7 @@
    "cat": 1
   },
   "fungus-and-iron": {
-   "c": "2026-11-30",
+   "c": "2027-01-01",
    "a": [
     {
      "id": 208610,
@@ -829,7 +832,8 @@
     ],
     "st": "RELEASING",
     "y": 2021,
-    "v": 2
+    "p": 1145,
+    "v": 3
    }
   },
   "gachiakuta": {
@@ -879,7 +883,7 @@
    }
   },
   "galaxias": {
-   "c": "2026-10-26",
+   "c": "2027-01-01",
    "a": [],
    "i": {
     "au": [
@@ -898,7 +902,8 @@
     ],
     "st": "RELEASING",
     "y": 2024,
-    "v": 2
+    "p": 7991,
+    "v": 3
    }
   },
   "gamaran-le-tournoi-ultime": {
@@ -1021,7 +1026,7 @@
    }
   },
   "kaijin-fugeki-kindled-spirits": {
-   "c": "2026-11-16",
+   "c": "2027-01-01",
    "a": [],
    "i": {
     "au": [
@@ -1041,7 +1046,8 @@
     ],
     "st": "RELEASING",
     "y": 2024,
-    "v": 2
+    "p": 3289,
+    "v": 3
    }
   },
   "kohva": {
@@ -1185,12 +1191,12 @@
    "i": null
   },
   "la-vraie-c-est-moi": {
-   "c": "2026-10-26",
+   "c": "2027-01-01",
    "a": [],
    "i": null
   },
   "le-harem-de-l-imperatrice": {
-   "c": "2026-10-26",
+   "c": "2027-01-01",
    "a": [],
    "i": null
   },
@@ -1225,7 +1231,7 @@
    "cat": 1
   },
   "manga-issho": {
-   "c": "2026-11-16",
+   "c": "2027-01-01",
    "a": [],
    "i": null
   },
@@ -1385,7 +1391,7 @@
    }
   },
   "mujina-into-the-deep": {
-   "c": "2026-11-16",
+   "c": "2027-01-01",
    "a": [],
    "i": {
     "au": [
@@ -1403,11 +1409,12 @@
     ],
     "st": "RELEASING",
     "y": 2023,
-    "v": 2
+    "p": 8858,
+    "v": 3
    }
   },
   "my-ex-husband-s-mad-dog": {
-   "c": "2026-10-26",
+   "c": "2027-01-01",
    "a": [],
    "i": null
   },
@@ -1644,7 +1651,7 @@
    }
   },
   "quatre-freres-pour-moi": {
-   "c": "2026-11-16",
+   "c": "2027-01-01",
    "a": [],
    "i": null
   },
@@ -1824,7 +1831,7 @@
    }
   },
   "shimazaki-in-the-land-of-peace": {
-   "c": "2026-11-16",
+   "c": "2027-01-01",
    "a": [],
    "i": {
     "au": [
@@ -1843,7 +1850,8 @@
     ],
     "st": "RELEASING",
     "y": 2022,
-    "v": 2
+    "p": 2294,
+    "v": 3
    }
   },
   "show-ha-shoten": {
@@ -1944,7 +1952,7 @@
    "i": null
   },
   "sss-class-revival-hunter": {
-   "c": "2026-11-30",
+   "c": "2027-01-01",
    "a": [
     {
      "id": 216624,
@@ -1952,7 +1960,12 @@
      "st": "NOT_YET_RELEASED",
      "f": "TV",
      "u": "https://anilist.co/anime/216624",
-     "s": []
+     "s": [
+      {
+       "n": "Crunchyroll",
+       "u": "https://www.crunchyroll.com/series/GT00392347"
+      }
+     ]
     }
    ],
    "i": {
@@ -1974,7 +1987,8 @@
     ],
     "st": "RELEASING",
     "y": 2020,
-    "v": 2
+    "p": 73940,
+    "v": 3
    }
   },
   "stranger-case": {
@@ -2107,7 +2121,7 @@
    }
   },
   "the-world-after-the-fall": {
-   "c": "2026-11-20",
+   "c": "2027-01-01",
    "a": [],
    "i": {
     "au": [
@@ -2128,9 +2142,9 @@
     ],
     "st": "RELEASING",
     "y": 2022,
-    "v": 2
-   },
-   "cat": 1
+    "p": 47613,
+    "v": 3
+   }
   },
   "togen-anki-la-legende-du-sang-maudit": {
    "c": "2026-12-28",
@@ -2162,7 +2176,7 @@
    }
   },
   "tower-dungeon": {
-   "c": "2026-10-26",
+   "c": "2027-01-01",
    "a": [
     {
      "id": 210115,
@@ -2190,7 +2204,8 @@
     ],
     "st": "RELEASING",
     "y": 2023,
-    "v": 2
+    "p": 17307,
+    "v": 3
    }
   },
   "trillion-game": {
@@ -3125,7 +3140,7 @@
    "i": null
   },
   "agents-of-the-four-seasons": {
-   "c": "2026-11-16",
+   "c": "2027-01-01",
    "a": [],
    "i": null
   },
@@ -6965,7 +6980,7 @@
    "i": null
   },
   "hedgehog": {
-   "c": "2026-12-11",
+   "c": "2027-01-01",
    "a": [],
    "i": null
   },
@@ -21586,7 +21601,7 @@
    "cat": 1
   },
   "blush": {
-   "c": "2026-11-20",
+   "c": "2027-01-01",
    "a": [],
    "i": {
     "au": [
@@ -21604,9 +21619,9 @@
     ],
     "st": "FINISHED",
     "y": 2022,
-    "v": 2
-   },
-   "cat": 1
+    "p": 1893,
+    "v": 3
+   }
   },
   "cesare": {
    "c": "2026-11-20",
@@ -32699,7 +32714,7 @@
    "i": null
   },
   "level-e": {
-   "c": "2026-12-01",
+   "c": "2027-01-01",
    "a": [
     {
      "id": 9834,
@@ -32727,7 +32742,8 @@
     ],
     "st": "FINISHED",
     "y": 1995,
-    "v": 2
+    "p": 4312,
+    "v": 3
    }
   },
   "overgeared": {
@@ -36137,12 +36153,12 @@
    }
   },
   "l-elixir-de-la-cour": {
-   "c": "2026-12-11",
+   "c": "2027-01-01",
    "a": [],
    "i": null
   },
   "ma-copine-me-fait-flipper": {
-   "c": "2026-12-11",
+   "c": "2027-01-01",
    "a": [],
    "i": null
   },
@@ -36185,7 +36201,7 @@
    }
   },
   "un-parfum-bleu-azur": {
-   "c": "2026-12-11",
+   "c": "2027-01-01",
    "a": [],
    "i": null
   },
@@ -36468,7 +36484,198 @@
     "p": 18786,
     "v": 3
    }
+  },
+  "apple-age": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": {
+    "au": [
+     "Arata"
+    ],
+    "sc": [
+     "Arata"
+    ],
+    "ar": [
+     "Arata"
+    ],
+    "g": [
+     "Adventure",
+     "Mystery",
+     "Sci-Fi",
+     "Slice of Life",
+     "Supernatural"
+    ],
+    "st": "RELEASING",
+    "y": 2025,
+    "p": 107,
+    "v": 3
+   }
+  },
+  "blue-giant-momentum": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": {
+    "au": [
+     "Shinichi Ishizuka",
+     "NUMBER 8"
+    ],
+    "sc": [
+     "Shinichi Ishizuka",
+     "NUMBER 8"
+    ],
+    "ar": [
+     "Shinichi Ishizuka"
+    ],
+    "g": [
+     "Drama",
+     "Music",
+     "Slice of Life"
+    ],
+    "st": "RELEASING",
+    "y": 2023,
+    "p": 563,
+    "v": 3
+   }
+  },
+  "bonne-nuit-punpun-deluxe": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": null
+  },
+  "d-ici-et-d-ailleurs": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": null
+  },
+  "doom-breaker": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": {
+    "au": [
+     "Cheong-Dam"
+    ],
+    "sc": [
+     "Cheong-Dam"
+    ],
+    "ar": [
+     "Cheong-Dam"
+    ],
+    "g": [
+     "Action",
+     "Fantasy"
+    ],
+    "st": "RELEASING",
+    "y": 2021,
+    "p": 44121,
+    "v": 3
+   }
+  },
+  "face-aux-etoiles": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": null
+  },
+  "l-heritiere-du-dragon": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": null
+  },
+  "le-the-de-la-favorite": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": null
+  },
+  "les-nations-du-soleil-sanglant": {
+   "c": "2027-01-01",
+   "a": [
+    {
+     "id": 206914,
+     "t": "NIPPON SANGOKU: The Three Nations of the Crimson Sun",
+     "st": "FINISHED",
+     "f": "ONA",
+     "u": "https://anilist.co/anime/206914",
+     "s": [
+      {
+       "n": "Prime Video",
+       "u": "https://www.amazon.com/dp/B0GKZDKSJW"
+      }
+     ]
+    }
+   ],
+   "i": {
+    "au": [
+     "Ikka Matsuki"
+    ],
+    "sc": [
+     "Ikka Matsuki"
+    ],
+    "ar": [
+     "Ikka Matsuki"
+    ],
+    "g": [
+     "Action",
+     "Drama",
+     "Sci-Fi"
+    ],
+    "st": "RELEASING",
+    "y": 2021,
+    "p": 2671,
+    "v": 3
+   }
+  },
+  "luca-veterinaire-draconique": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": null
+  },
+  "one-piece-magazine": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": null
+  },
+  "star-next-to-me": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": null
+  },
+  "tenkaichi-the-greatest-warrior-under-the-rising-sun": {
+   "c": "2027-01-01",
+   "a": [
+    {
+     "id": 193296,
+     "t": "Tenkaichi: The Greatest Warrior Under the Rising Sun",
+     "st": "NOT_YET_RELEASED",
+     "f": "TV",
+     "u": "https://anilist.co/anime/193296",
+     "s": []
+    }
+   ],
+   "i": {
+    "au": [
+     "Yousuke Nakamaru",
+     "Kyoutarou Azuma"
+    ],
+    "sc": [
+     "Yousuke Nakamaru"
+    ],
+    "ar": [
+     "Kyoutarou Azuma"
+    ],
+    "g": [
+     "Action",
+     "Fantasy"
+    ],
+    "st": "RELEASING",
+    "y": 2021,
+    "p": 8863,
+    "v": 3
+   }
+  },
+  "the-strange-pictures": {
+   "c": "2027-01-01",
+   "a": [],
+   "i": null
   }
  },
- "generatedAt": "2026-12-31T12:57:55.245Z"
+ "generatedAt": "2027-01-01T11:09:04.300Z"
 }
