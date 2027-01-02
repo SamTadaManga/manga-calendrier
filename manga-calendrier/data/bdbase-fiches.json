@@ -503,20 +503,6 @@
    "cover": ""
   }
  },
- "/manga/ultimate-exorcist-kiyoshi-4": {
-  "vu": "2026-11-02",
-  "row": {
-   "date": "2026-11-04",
-   "editeur": "Kazé",
-   "serie": "Ultimate Exorcist Kiyoshi",
-   "tome": "4",
-   "titre": "",
-   "isbn": "9782820355935",
-   "prix": null,
-   "source": "https://www.bdbase.fr/manga/ultimate-exorcist-kiyoshi-4",
-   "cover": ""
-  }
- },
  "/manga/failure-frame-13": {
   "vu": "2026-11-26",
   "row": {
@@ -598,34 +584,6 @@
    "isbn": "9791070250204",
    "prix": null,
    "source": "https://www.bdbase.fr/manga/hima-ten-3",
-   "cover": ""
-  }
- },
- "/manga/la-voie-de-l-assassin-4": {
-  "vu": "2026-11-02",
-  "row": {
-   "date": "2026-11-04",
-   "editeur": "Panini Manga",
-   "serie": "La voie de l'assassin",
-   "tome": "4",
-   "titre": "",
-   "isbn": "9791070250228",
-   "prix": null,
-   "source": "https://www.bdbase.fr/manga/la-voie-de-l-assassin-4",
-   "cover": ""
-  }
- },
- "/manga/salaryman-z-le-bureau-des-morts-vivants-vol-6": {
-  "vu": "2026-11-02",
-  "row": {
-   "date": "2026-11-04",
-   "editeur": "Panini Manga",
-   "serie": "Salaryman Z - Le bureau des Morts-Vivants",
-   "tome": "6",
-   "titre": "Salaryman Z - Le bureau des Morts-Vivants Vol. 6",
-   "isbn": "9791070250341",
-   "prix": null,
-   "source": "https://www.bdbase.fr/manga/salaryman-z-le-bureau-des-morts-vivants-vol-6",
    "cover": ""
   }
  },
